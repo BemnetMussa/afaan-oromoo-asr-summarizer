@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+data/
+checkpoints/
+outputs/
+*.arrow
+*.wav
+*.mp3
+*.mp4
+.env
