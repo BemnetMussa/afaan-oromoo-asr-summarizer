@@ -1,0 +1,18 @@
+{
+  "model": "facebook/mbart-large-50-many-to-many-mmt (Zero-Shot, sw_KE)",
+  "n": 757,
+  "clean_text_input": {
+    "rouge1": 0.55,
+    "rouge2": 0.07,
+    "rougeL": 0.54,
+    "bleu": 0.03,
+    "chrf++": 8.73
+  },
+  "asr_style_input": {
+    "rouge1": 0.5,
+    "rouge2": 0.05,
+    "rougeL": 0.46,
+    "bleu": 0.0,
+    "chrf++": 7.14
+  }
+}

@@ -49,3 +49,19 @@ This log records every strategic choice, empirical observation, and pivot for **
   - `google/fleurs` (`om_et` `test`, `n=41`): **150.42% $\rightarrow$ 68.68% WER** | **86.62% $\rightarrow$ 19.66% CER**
 - **Decision:** Lock `checkpoint-2000` (14 MB LoRA adapter + TensorBoard logs saved in `artifacts/`) and move to **Stage 2 (mBART Summarization)**.
 - **System-Level Principle:** Optimize for the **end-to-end broadcast-to-summary objective**, not individual components in isolation. Specifically, Stage 2 will account for the mismatch between clean cased BBC articles (`XL-Sum`) and lowercased/unpunctuated Whisper ASR transcripts.
+
+---
+
+## Decision 07: Lock Stage 2 (`mBART-50` LoRA) & Inference Decoding Guard
+- **Stage 2 Results (`08_mbart_lora_finetune`, `n=757` `XL-Sum` `oromo` test):**
+  - Zero-Shot `mBART-50`: `ROUGE-1: 0.55` / `ROUGE-L: 0.54` / `chrF++: 8.73` (clean); `0.50` / `0.46` / `7.14` (ASR-style).
+  - Fine-Tuned `mBART-50 + LoRA` (4 epochs, 50/50 clean+ASR mix):
+    - **Clean text:** `ROUGE-1: 18.04` / `ROUGE-2: 6.72` / `ROUGE-L: 16.32` / `BLEU: 2.91` / `chrF++: 23.53`
+    - **ASR-style:** `ROUGE-1: 16.83` / `ROUGE-2: 5.75` / `ROUGE-L: 14.83` / `BLEU: 1.57` / `chrF++: 23.68`
+- **Inference Guard:** Qualitative review showed occasional n-gram repetition with `num_beams=2`; production inference in `src/pipeline.py` / `app.py` will enforce `no_repeat_ngram_size=3` and `repetition_penalty=1.2`, plus sentence-to-bullet formatting.
+
+---
+
+## Decision 08: End-to-End System Optimization & Postpone Dashboard
+- **Decision:** Postpone the Streamlit UI until we establish a **real end-to-end evaluation** `(Audio + Verified Transcript + Reference Summary)`, diagnose cascade bottlenecks (`docs/SYSTEM_LIMITATIONS.md`), and optimize the complete audio-to-summary system against final summary quality & faithfulness.
+- **Rationale:** Optimizing Whisper or mBART in isolation does not guarantee faithful broadcast summaries; every improvement must be measured on end-to-end output.

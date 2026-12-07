@@ -1,0 +1,18 @@
+{
+  "model": "facebook/mbart-large-50-many-to-many-mmt + LoRA (4 epochs, 50/50 clean+ASR)",
+  "n": 757,
+  "clean_text_input": {
+    "rouge1": 18.04,
+    "rouge2": 6.72,
+    "rougeL": 16.32,
+    "bleu": 2.91,
+    "chrf++": 23.53
+  },
+  "asr_style_input": {
+    "rouge1": 16.83,
+    "rouge2": 5.75,
+    "rougeL": 14.83,
+    "bleu": 1.57,
+    "chrf++": 23.68
+  }
+}
