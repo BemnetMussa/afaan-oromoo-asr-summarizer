@@ -1,24 +1,109 @@
-# Group 7: Speech-to-Text & Automatic Transcript Summarizer for Afaan Oromoo Broadcasts
+# Afaan Oromoo Broadcast ASR & Summarizer
 
-NLP Course Final Practical Project (Academic Year 2026)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c.svg)](https://pytorch.org/)
+[![HuggingFace](https://img.shields.io/badge/🤗-Transformers%20%7C%20PEFT-yellow.svg)](https://huggingface.co/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)](https://streamlit.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## Specification (from `docs/NLP_Group_Project_Assignments.docx`)
+An end-to-end **Speech-to-Text (ASR) and Abstractive Summarization** pipeline for **Afaan Oromoo** radio and news broadcasts. The system transcribes broadcast audio with a LoRA-adapted **Whisper** model, applies **Qubee** orthographic normalization, and generates concise bulleted summaries using **mBART-50**, served through an interactive **Streamlit** dashboard.
 
-- **Group:** Group 07
-- **Language Focus:** Afaan Oromoo
-- **Project Objective:** Build a speech recognition and summarization pipeline that transcribes audio clips from radio/news broadcasts and produces concise bulleted text summaries.
-- **Required Stack & Methods:** Whisper (fine-tuned), mBART, PyTorch, Torchaudio, Streamlit dashboard.
+---
 
-## Required End-to-End Pipeline Stages
+## Architecture
 
-1. **Data Collection:** Scrape news archives, audio broadcasts, Telegram channels, or official repositories; source local benchmarks from EthioNLP / Hugging Face.
-2. **Normalization & Cleaning:** Latin Qubee normalization for Afaan Oromoo, noise stripping, code-switching handling, and text/audio formatting.
-3. **Tokenization:** Train a custom BPE / WordPiece tokenizer or extend/analyze vocabulary of pre-trained backbones.
-4. **Fine-Tuning & Adaptation:** Parameter-Efficient Fine-Tuning (PEFT/LoRA) or seq2seq/ASR fine-tuning using Hugging Face Trainer or PyTorch.
-5. **Evaluation:** Quantitative evaluation (WER/CER for ASR; ROUGE, BLEU, chrF++ for summarization) + qualitative error analysis on morphological failure cases.
-6. **System Deployment:** Interactive Streamlit dashboard (optionally backed by FastAPI or hosted on Hugging Face Spaces).
+```text
+Broadcast Audio (.wav / .mp3)
+       │
+       ▼
+[1. Audio Preprocessing — src/audio.py]
+   • Resample (24/48 kHz → 16 kHz mono), peak-normalize, chunk ≤30s
+       │
+       ▼
+[2. Speech-to-Text — Whisper-small + PEFT/LoRA]
+   • Adapted on turiabu/Sagalee (~100h multi-dialect Oromo speech)
+       │
+       ▼
+[3. Qubee Text Normalization — src/normalize.py]
+   • Unify hudhaa apostrophes (' / ’ / ` / ʼ → ')
+   • Preserve phonemic vowel length (aa, ee, ii, oo, uu) & gemination
+   • Strip URLs, HTML, and non-speech broadcast tags
+       │
+       ▼
+[4. Abstractive Summarization — mBART-50 + PEFT/LoRA]
+   • Fine-tuned on csebuetnlp/xlsum (oromo) → concise bulleted summaries
+       │
+       ▼
+[5. Interactive Dashboard — Streamlit]
+   • Live transcription, raw vs. normalized diff, bulleted summary & tokenizer view
+```
 
-## Milestones
+---
 
-- **Week 1 — Research Proposal Presentation:** Objectives, methodology, benchmarks, and system architecture.
-- **Week 2 — System Deployment & Live Demo:** Working end-to-end pipeline, training logs, tokenizer visualization, and live Streamlit UI.
+## Repository Structure
+
+```text
+afaan-oromoo-asr-summarizer/
+├── artifacts/
+│   └── tokenizers/
+│       └── afaan_oromoo_bpe_12k.json   # Custom 12k-vocab Afaan Oromoo BPE tokenizer
+├── docs/
+│   ├── DECISIONS.md                    # Empirical findings & engineering decision log
+│   ├── RESEARCH_PROPOSAL.md            # Methodology, benchmarks & evaluation design
+│   ├── REQUIREMENTS.md                 # Project specification & delivery checklist
+│   └── ROADMAP.md                      # 6-step execution plan
+├── notebooks/
+│   ├── 01_asr_eda/                     # Audio duration, splits & character audit
+│   ├── 02_asr_data_prep/               # Anomaly audit & Qubee cleaning verification
+│   ├── 03_bpe_tokenizer/               # Custom BPE training & token fertility analysis
+│   └── 04_whisper_baseline/            # Zero-shot Whisper WER/CER evaluation
+├── src/
+│   ├── __init__.py
+│   ├── audio.py                        # 16 kHz mono resampling & ≤30s chunking
+│   └── normalize.py                    # Qubee normalizer (text & ASR scoring modes)
+├── LICENSE
+├── README.md
+└── requirements.txt
+```
+
+---
+
+## Datasets & Benchmarks
+
+| Stage | Dataset | Split Sizes | Role |
+| :--- | :--- | :--- | :--- |
+| **ASR Training** | [`turiabu/Sagalee`](https://huggingface.co/datasets/turiabu/Sagalee) | 50,008 train / 2,387 dev / 1,178 test | Domain & acoustic adaptation (~100h, 24 kHz → 16 kHz) |
+| **ASR External Eval** | [`google/fleurs`](https://huggingface.co/datasets/google/fleurs) (`om_et`) | 1,701 train / 19 val / 41 test | Standardized zero-shot vs. fine-tuned WER / CER |
+| **Summarization** | [`csebuetnlp/xlsum`](https://huggingface.co/datasets/csebuetnlp/xlsum) (`oromo`) | 6,063 train / 757 val / 757 test | BBC Afaan Oromoo abstractive news summarization |
+
+### Evaluation Results *(In Progress)*
+
+| Model / Stage | Dataset | Metric | Score |
+| :--- | :--- | :--- | :--- |
+| Whisper-small (Zero-Shot) | `Sagalee` test | WER / CER | *Pending Kaggle run* |
+| Whisper-small (Zero-Shot) | `FLEURS` `om_et` test | WER / CER | *Pending Kaggle run* |
+| Whisper-small + LoRA | `Sagalee` test | WER / CER | *Stage 1 Step 5* |
+| mBART-50 + LoRA | `XL-Sum` `oromo` test | ROUGE-1 / ROUGE-L / chrF++ | *Stage 2* |
+
+---
+
+## Quickstart
+
+```bash
+git clone https://github.com/BemnetMussa/afaan-oromoo-asr-summarizer.git
+cd afaan-oromoo-asr-summarizer
+pip install -r requirements.txt
+```
+
+### Example: Qubee Normalization
+
+```python
+from src.normalize import normalize_qubee_text, normalize_qubee_asr
+
+raw = "Ka’uun fi dandaʼan: [muuziqaa] https://bbc.com/afaanoromoo ‘addunyaa’"
+print(normalize_qubee_text(raw))
+# -> Ka'uun fi danda'an: 'addunyaa'
+
+print(normalize_qubee_asr(raw))
+# -> ka'uun fi danda'an addunyaa
+```
