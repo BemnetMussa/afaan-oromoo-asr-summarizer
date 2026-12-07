@@ -1,0 +1,10 @@
+{
+  "model": "openai/whisper-small",
+  "native_oromo_token": false,
+  "fleurs_test_n": 41,
+  "fleurs_wer": 150.42,
+  "fleurs_cer": 86.62,
+  "sagalee_test_n": 1178,
+  "sagalee_wer": 236.0,
+  "sagalee_cer": 102.84
+}

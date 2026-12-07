@@ -80,8 +80,8 @@ afaan-oromoo-asr-summarizer/
 
 | Model / Stage | Dataset | Metric | Score |
 | :--- | :--- | :--- | :--- |
-| Whisper-small (Zero-Shot) | `Sagalee` test | WER / CER | *Pending Kaggle run* |
-| Whisper-small (Zero-Shot) | `FLEURS` `om_et` test | WER / CER | *Pending Kaggle run* |
+| Whisper-small (Zero-Shot) | `Sagalee` test (`n=1,178`) | WER / CER | **236.00%** / **102.84%** *(script mismatch)* |
+| Whisper-small (Zero-Shot) | `FLEURS` `om_et` test (`n=41`) | WER / CER | **150.42%** / **86.62%** *(script mismatch)* |
 | Whisper-small + LoRA | `Sagalee` test | WER / CER | *Stage 1 Step 5* |
 | mBART-50 + LoRA | `XL-Sum` `oromo` test | ROUGE-1 / ROUGE-L / chrF++ | *Stage 2* |
 
