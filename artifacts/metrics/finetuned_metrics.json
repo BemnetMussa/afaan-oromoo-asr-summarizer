@@ -1,0 +1,9 @@
+{
+  "model": "openai/whisper-small + LoRA (checkpoint-2000, ~1.15 epochs Sagalee)",
+  "fleurs_test_n": 41,
+  "fleurs_wer": 68.68,
+  "fleurs_cer": 19.66,
+  "sagalee_test_n": 1178,
+  "sagalee_wer": 27.77,
+  "sagalee_cer": 5.99
+}

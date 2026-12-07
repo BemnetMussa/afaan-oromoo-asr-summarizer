@@ -82,8 +82,9 @@ afaan-oromoo-asr-summarizer/
 | :--- | :--- | :--- | :--- |
 | Whisper-small (Zero-Shot) | `Sagalee` test (`n=1,178`) | WER / CER | **236.00%** / **102.84%** *(script mismatch)* |
 | Whisper-small (Zero-Shot) | `FLEURS` `om_et` test (`n=41`) | WER / CER | **150.42%** / **86.62%** *(script mismatch)* |
-| Whisper-small + LoRA | `Sagalee` test | WER / CER | *Stage 1 Step 5* |
-| mBART-50 + LoRA | `XL-Sum` `oromo` test | ROUGE-1 / ROUGE-L / chrF++ | *Stage 2* |
+| Whisper-small + LoRA (`ckpt-2000`) | `Sagalee` test (`n=1,178`) | WER / CER | **27.77%** / **5.99%** |
+| Whisper-small + LoRA (`ckpt-2000`) | `FLEURS` `om_et` test (`n=41`) | WER / CER | **68.68%** / **19.66%** |
+| mBART-50 + LoRA | `XL-Sum` `oromo` test | ROUGE-1 / ROUGE-L / chrF++ | *Stage 2 (In Progress)* |
 
 ---
 

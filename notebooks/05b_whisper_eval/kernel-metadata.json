@@ -1,0 +1,17 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-whisper-eval",
+  "title": "afaan-oromoo-whisper-eval",
+  "code_file": "05b_whisper_eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "bemnetmussa/whisper-lora-om-ckpt2000"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
