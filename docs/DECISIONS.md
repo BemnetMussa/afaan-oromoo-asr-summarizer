@@ -65,3 +65,15 @@ This log records every strategic choice, empirical observation, and pivot for **
 ## Decision 08: End-to-End System Optimization & Postpone Dashboard
 - **Decision:** Postpone the Streamlit UI until we establish a **real end-to-end evaluation** `(Audio + Verified Transcript + Reference Summary)`, diagnose cascade bottlenecks (`docs/SYSTEM_LIMITATIONS.md`), and optimize the complete audio-to-summary system against final summary quality & faithfulness.
 - **Rationale:** Optimizing Whisper or mBART in isolation does not guarantee faithful broadcast summaries; every improvement must be measured on end-to-end output.
+
+---
+
+## Decision 09: Empirical Audit Findings & Controlled Experiment Plan (`09_error_and_cascade_audit`)
+- **Whisper ASR (`Sagalee test`, `n=1,178`, `12,931` words):**
+  - `81.9%` of errors are substitutions (`2,942` subs vs. `256` dels, `393` ins).
+  - `30.4%` (`485`) of 1-to-1 substitutions are **pure vowel-length slips** (`keessa ↔ keessaa`, `irraa ↔ irra`, `dinagdee ↔ diinagdee`).
+  - **Critical faithfulness failure:** Negation prefix `hin-` is dropped in frequent substitutions (`hintaane -> taane` 4x, `hinjiru -> jiru` 3x), flipping sentence polarity.
+- **mBART-50 (`XL-Sum test`, `n=757`):**
+  - Guarded decoding (`num_beams=4, no_repeat_ngram_size=3, repetition_penalty=1.2`) with zero retraining improved ASR-input `ROUGE-1` (`16.95 -> 18.46`), `ROUGE-L` (`14.95 -> 16.16`), `chrF++` (`23.70 -> 24.47`), cut 3-gram repetition from **`13.21% -> 0.26%`**, and cut ungrounded entities from **`15.98% -> 12.02%`**.
+- **Cascade Noise Gap:** Injecting empirically calibrated Whisper noise (`~6%` CER) into `XL-Sum` dropped `ROUGE-1` from `18.46 -> 16.49` (`-1.97` pts) and raised ungrounded entities (`12.02% -> 13.47%`), proving `normalize_qubee_asr` alone under-represents real Whisper errors.
+- **Controlled Experiment 1:** Train `mBART-50 + LoRA` with **1/3 clean + 1/3 `normalize_qubee_asr` + 1/3 empirically calibrated Whisper-noise** inputs on `XL-Sum train`, and evaluate on the exact same held-out `audit_report.json` benchmarks.

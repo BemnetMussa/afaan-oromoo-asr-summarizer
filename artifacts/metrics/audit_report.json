@@ -1,0 +1,140 @@
+{
+  "whisper_audit": {
+    "wer_pct": 27.77,
+    "cer_pct": 5.99,
+    "spaceless_cer_pct": 5.81,
+    "hits": 9733,
+    "substitutions": 2942,
+    "deletions": 256,
+    "insertions": 393,
+    "total_ref_words": 12931,
+    "1to1_sub_breakdown": {
+      "vowel_length_only": 485,
+      "gemination_only": 62,
+      "hudhaa_only": 8,
+      "other_lexical_sub": 1042
+    },
+    "top_20_substitutions": [
+      [
+        "keessa -> keessaa",
+        7
+      ],
+      [
+        "tahe -> ta'e",
+        6
+      ],
+      [
+        "keessaa -> keessa",
+        5
+      ],
+      [
+        "jiruu -> jiru",
+        4
+      ],
+      [
+        "hintaane -> taane",
+        4
+      ],
+      [
+        "irraa -> irra",
+        4
+      ],
+      [
+        "yookiin -> ykn",
+        4
+      ],
+      [
+        "wanti -> waanti",
+        3
+      ],
+      [
+        "ala -> alaa",
+        3
+      ],
+      [
+        "haa -> haata'u",
+        3
+      ],
+      [
+        "tahu -> ta'u",
+        3
+      ],
+      [
+        "kanaa -> kana",
+        3
+      ],
+      [
+        "waraanaa -> waraana",
+        3
+      ],
+      [
+        "misoomaa -> misooma",
+        3
+      ],
+      [
+        "dinagdee -> diinagdee",
+        3
+      ],
+      [
+        "hinjiru -> jiru",
+        3
+      ],
+      [
+        "maree -> marii",
+        3
+      ],
+      [
+        "tokkoo -> tokko",
+        3
+      ],
+      [
+        "omisha -> oomisha",
+        2
+      ],
+      [
+        "miidhaa -> meethaa",
+        2
+      ]
+    ]
+  },
+  "mbart_asr_b2": {
+    "rouge1": 16.95,
+    "rouge2": 5.82,
+    "rougeL": 14.95,
+    "bleu": 1.55,
+    "chrf++": 23.7,
+    "repeat_3gram_pct": 13.21,
+    "ungrounded_cap_entity_pct": 15.98,
+    "high_lead_copy_pct": 39.37
+  },
+  "mbart_asr_guarded": {
+    "rouge1": 18.46,
+    "rouge2": 6.45,
+    "rougeL": 16.16,
+    "bleu": 1.69,
+    "chrf++": 24.47,
+    "repeat_3gram_pct": 0.26,
+    "ungrounded_cap_entity_pct": 12.02,
+    "high_lead_copy_pct": 48.88
+  },
+  "mbart_clean_guarded": {
+    "rouge1": 19.44,
+    "rouge2": 7.38,
+    "rougeL": 17.66,
+    "bleu": 2.88,
+    "chrf++": 24.43,
+    "repeat_3gram_pct": 0.13,
+    "ungrounded_cap_entity_pct": 12.42,
+    "high_lead_copy_pct": 55.22
+  },
+  "mbart_realistic_whisper_noise_guarded": {
+    "rouge1": 16.49,
+    "rouge2": 5.1,
+    "rougeL": 14.49,
+    "bleu": 1.26,
+    "chrf++": 23.88,
+    "repeat_3gram_pct": 0.26,
+    "ungrounded_cap_entity_pct": 13.47,
+    "high_lead_copy_pct": 41.48
+  }
+}
