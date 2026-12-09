@@ -1,0 +1,251 @@
+"""End-to-end Afaan Oromoo broadcast pipeline: audio -> transcript -> bulleted summary.
+
+Stages:
+1. ``src.audio``: Torchaudio load, 16 kHz mono, <=30 s segments.
+2. Whisper-small + LoRA (``language="so"`` proxy, ``num_beams=4``) per segment.
+3. ``normalize_qubee_asr`` on each segment.
+4. Chunk-then-summarize: consecutive segments are grouped into windows of at most
+   ``WINDOW_TOKENS`` mBART tokens; each window is summarized into one sentence by
+   mBART-50 + LoRA with guarded decoding, and each sentence becomes one bullet.
+
+The summarizer never receives a title: broadcasts have none.
+"""
+
+from __future__ import annotations
+
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Sequence
+
+import torch
+
+from .audio import TARGET_SAMPLE_RATE, chunk_waveform, load_and_resample
+from .normalize import normalize_qubee_asr, normalize_qubee_text, script_profile
+
+WHISPER_BASE = "openai/whisper-small"
+WHISPER_LANGUAGE = "so"
+WHISPER_GEN_KWARGS = {"num_beams": 4, "max_new_tokens": 225}
+
+MBART_BASE = "facebook/mbart-large-50-many-to-many-mmt"
+MBART_LANGUAGE = "sw_KE"
+MBART_MAX_INPUT_TOKENS = 512
+MBART_GEN_KWARGS = {
+    "num_beams": 4,
+    "no_repeat_ngram_size": 3,
+    "repetition_penalty": 1.2,
+    "max_new_tokens": 96,
+}
+
+# Must stay under the 512-token input length the mBART adapter was trained with.
+WINDOW_TOKENS = 400
+# A trailing window shorter than this is merged into the previous one when it fits.
+MIN_WINDOW_TOKENS = 120
+DUPLICATE_JACCARD = 0.6
+
+
+def load_whisper(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype = torch.float16):
+    from peft import PeftModel
+    from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+    processor = WhisperProcessor.from_pretrained(WHISPER_BASE, language=WHISPER_LANGUAGE, task="transcribe")
+    base = WhisperForConditionalGeneration.from_pretrained(WHISPER_BASE, torch_dtype=dtype)
+    model = PeftModel.from_pretrained(base, str(adapter_dir)).to(device)
+    model.generation_config.language = WHISPER_LANGUAGE
+    model.generation_config.task = "transcribe"
+    model.generation_config.forced_decoder_ids = processor.get_decoder_prompt_ids(
+        language=WHISPER_LANGUAGE, task="transcribe"
+    )
+    model.eval()
+    return processor, model
+
+
+def load_mbart(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype = torch.float16):
+    from peft import PeftModel
+    from transformers import MBart50TokenizerFast, MBartForConditionalGeneration
+
+    tokenizer = MBart50TokenizerFast.from_pretrained(MBART_BASE, src_lang=MBART_LANGUAGE, tgt_lang=MBART_LANGUAGE)
+    base = MBartForConditionalGeneration.from_pretrained(MBART_BASE, torch_dtype=dtype)
+    model = PeftModel.from_pretrained(base, str(adapter_dir)).to(device)
+    model.eval()
+    return tokenizer, model
+
+
+@torch.no_grad()
+def transcribe_segments(
+    segments: Sequence[torch.Tensor],
+    processor,
+    model,
+    batch_size: int = 8,
+    sample_rate: int = TARGET_SAMPLE_RATE,
+) -> list[str]:
+    """Transcribe <=30 s waveform segments; returns one ``normalize_qubee_asr`` string per segment."""
+    device = next(model.parameters()).device
+    dtype = next(model.parameters()).dtype
+    texts: list[str] = []
+    for i in range(0, len(segments), batch_size):
+        batch = [s.cpu().numpy() for s in segments[i : i + batch_size]]
+        feats = processor.feature_extractor(batch, sampling_rate=sample_rate, return_tensors="pt").input_features
+        gen_ids = model.generate(input_features=feats.to(device, dtype=dtype), **WHISPER_GEN_KWARGS)
+        texts.extend(normalize_qubee_asr(t) for t in processor.tokenizer.batch_decode(gen_ids, skip_special_tokens=True))
+    return texts
+
+
+def split_into_windows(
+    segments: Sequence[str],
+    count_tokens: Callable[[str], int],
+    max_tokens: int = WINDOW_TOKENS,
+    min_tokens: int = MIN_WINDOW_TOKENS,
+) -> list[str]:
+    """Group consecutive text segments into windows of at most ``max_tokens``.
+
+    Segments longer than ``max_tokens`` are split on word boundaries. Input text may be
+    unpunctuated (Whisper output), so segment and word boundaries are the only cut points.
+    """
+    pieces: list[str] = []
+    for seg in segments:
+        seg = seg.strip()
+        if not seg:
+            continue
+        if count_tokens(seg) <= max_tokens:
+            pieces.append(seg)
+            continue
+        words, cur = seg.split(), []
+        for w in words:
+            if cur and count_tokens(" ".join(cur + [w])) > max_tokens:
+                pieces.append(" ".join(cur))
+                cur = []
+            cur.append(w)
+        if cur:
+            pieces.append(" ".join(cur))
+
+    windows: list[str] = []
+    for piece in pieces:
+        if windows and count_tokens(windows[-1] + " " + piece) <= max_tokens:
+            windows[-1] = windows[-1] + " " + piece
+        else:
+            windows.append(piece)
+    if len(windows) > 1 and count_tokens(windows[-1]) < min_tokens:
+        merged = windows[-2] + " " + windows[-1]
+        if count_tokens(merged) <= MBART_MAX_INPUT_TOKENS:
+            windows[-2:] = [merged]
+    return windows
+
+
+def _word_set(text: str) -> set[str]:
+    return set(normalize_qubee_asr(text).split())
+
+
+def dedupe_bullets(bullets: Sequence[str], threshold: float = DUPLICATE_JACCARD) -> list[str]:
+    """Drop bullets whose word-set Jaccard similarity with an earlier bullet is >= ``threshold``."""
+    kept: list[str] = []
+    kept_sets: list[set[str]] = []
+    for b in bullets:
+        ws = _word_set(b)
+        if not ws:
+            continue
+        if any(len(ws & k) / len(ws | k) >= threshold for k in kept_sets):
+            continue
+        kept.append(b)
+        kept_sets.append(ws)
+    return kept
+
+
+def _tidy_bullet(text: str) -> str:
+    text = normalize_qubee_text(text).strip(" -•*")
+    return text[:1].upper() + text[1:] if text else text
+
+
+@torch.no_grad()
+def summarize_texts(texts: Sequence[str], tokenizer, model, batch_size: int = 8, max_input_tokens: int = MBART_MAX_INPUT_TOKENS) -> list[str]:
+    """One guarded-decoding mBART summary per input text (no title)."""
+    device = next(model.parameters()).device
+    forced = tokenizer.lang_code_to_id[MBART_LANGUAGE]
+    out: list[str] = []
+    for i in range(0, len(texts), batch_size):
+        enc = tokenizer(list(texts[i : i + batch_size]), max_length=max_input_tokens, truncation=True, padding=True, return_tensors="pt").to(device)
+        gen = model.generate(**enc, forced_bos_token_id=forced, **MBART_GEN_KWARGS)
+        out.extend(normalize_qubee_text(s) for s in tokenizer.batch_decode(gen, skip_special_tokens=True))
+    return out
+
+
+def summarize_bullets_batch(
+    documents: Sequence[str | Sequence[str]],
+    tokenizer,
+    model,
+    max_tokens: int = WINDOW_TOKENS,
+    batch_size: int = 8,
+) -> list[tuple[list[str], list[str]]]:
+    """Chunk-then-summarize many documents, batching windows across documents.
+
+    Each document is a string or a list of segments. Returns one ``(bullets, windows)`` per document.
+    """
+    count = lambda t: len(tokenizer(t, add_special_tokens=True)["input_ids"])
+    per_doc = [split_into_windows([d] if isinstance(d, str) else d, count, max_tokens=max_tokens) for d in documents]
+    flat = [w for ws in per_doc for w in ws]
+    summaries = summarize_texts(flat, tokenizer, model, batch_size=batch_size)
+    out, i = [], 0
+    for ws in per_doc:
+        out.append((dedupe_bullets([_tidy_bullet(s) for s in summaries[i : i + len(ws)]]), ws))
+        i += len(ws)
+    return out
+
+
+def summarize_bullets(
+    segments: str | Sequence[str],
+    tokenizer,
+    model,
+    max_tokens: int = WINDOW_TOKENS,
+    batch_size: int = 8,
+) -> tuple[list[str], list[str]]:
+    """Chunk-then-summarize one document. Returns ``(bullets, windows)``; one bullet per window after de-duplication."""
+    return summarize_bullets_batch([segments], tokenizer, model, max_tokens=max_tokens, batch_size=batch_size)[0]
+
+
+def format_bullets(bullets: Sequence[str]) -> str:
+    return "\n".join(f"• {b}" for b in bullets)
+
+
+@dataclass
+class PipelineResult:
+    segments: list[str]
+    transcript: str
+    windows: list[str]
+    bullets: list[str]
+    script_check: dict
+    audio_seconds: float
+    timings: dict = field(default_factory=dict)
+
+    @property
+    def summary(self) -> str:
+        return format_bullets(self.bullets)
+
+
+class OromoBroadcastPipeline:
+    """Holds both models; ``run(audio_path)`` returns transcript and bulleted summary."""
+
+    def __init__(self, whisper_adapter: str | Path, mbart_adapter: str | Path, device: str | None = None):
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        dtype = torch.float16 if self.device == "cuda" else torch.float32
+        self.w_processor, self.w_model = load_whisper(whisper_adapter, self.device, dtype)
+        self.m_tokenizer, self.m_model = load_mbart(mbart_adapter, self.device, dtype)
+
+    def run(self, audio_path: str | Path) -> PipelineResult:
+        t0 = time.time()
+        waveform, sr = load_and_resample(audio_path)
+        audio_segments = chunk_waveform(waveform, sr)
+        t1 = time.time()
+        texts = transcribe_segments(audio_segments, self.w_processor, self.w_model)
+        t2 = time.time()
+        bullets, windows = summarize_bullets(texts, self.m_tokenizer, self.m_model)
+        t3 = time.time()
+        transcript = " ".join(t for t in texts if t)
+        return PipelineResult(
+            segments=texts,
+            transcript=transcript,
+            windows=windows,
+            bullets=bullets,
+            script_check=script_profile(transcript),
+            audio_seconds=round(waveform.numel() / sr, 1),
+            timings={"audio_s": round(t1 - t0, 2), "asr_s": round(t2 - t1, 2), "summary_s": round(t3 - t2, 2)},
+        )

@@ -24,7 +24,14 @@ def load_and_resample(
     Returns:
         Tuple of ``(waveform_1d, sample_rate)`` where ``waveform_1d`` is float32 in [-1, 1].
     """
-    waveform, sr = torchaudio.load(str(audio_path))
+    try:
+        waveform, sr = torchaudio.load(str(audio_path))
+    except (ImportError, RuntimeError):
+        # torchaudio >= 2.9 delegates decoding to the optional torchcodec package.
+        import soundfile as sf
+
+        data, sr = sf.read(str(audio_path), dtype="float32", always_2d=True)
+        waveform = torch.from_numpy(data.T.copy())
     if waveform.shape[0] > 1:
         waveform = waveform.mean(dim=0, keepdim=True)
     if sr != target_sr:

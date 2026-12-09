@@ -1,0 +1,132 @@
+"""Faithfulness diagnostics for Afaan Oromoo summaries.
+
+``entity_precision_source`` adapts the precision-source metric of Nan et al. (EACL 2021):
+the share of named entities in a summary that can be found in the source. Afaan Oromoo
+has no off-the-shelf NER, so entities are approximated as runs of capitalised tokens, and
+a token matches the source when it shares a 5-letter prefix with a source token, which
+absorbs case suffixes (``Itoophiyaa`` / ``Itoophiyaan`` / ``Itoophiyaatti``).
+
+The capitalisation heuristic only works on cased summaries; scores on lowercased
+(ASR-style) outputs are not meaningful.
+"""
+
+from __future__ import annotations
+
+import random
+import re
+from typing import Sequence
+
+from .normalize import normalize_qubee_asr
+
+PREFIX_LEN = 5
+_SENT_SPLIT = re.compile(r"(?<=[.!?])\s+")
+_STRIP = ".,:;!?\"'()[]{}"
+
+
+def extract_entities(summary: str) -> list[str]:
+    """Runs of capitalised tokens; a sentence-initial token counts only when the next token is capitalised."""
+    entities: list[str] = []
+    for sent in _SENT_SPLIT.split(summary or ""):
+        toks = [t.strip(_STRIP) for t in sent.split()]
+        caps = [bool(t) and t[0].isupper() and any(c.isalpha() for c in t) and len(t) > 2 for t in toks]
+        i = 0
+        while i < len(toks):
+            if not caps[i]:
+                i += 1
+                continue
+            j = i
+            while j + 1 < len(toks) and caps[j + 1]:
+                j += 1
+            if i == 0 and j == 0:
+                i += 1
+                continue
+            entities.append(" ".join(toks[i : j + 1]))
+            i = j + 1
+    return entities
+
+
+def _token_in_source(tok: str, src_tokens: set[str], src_prefixes: set[str]) -> bool:
+    tok = normalize_qubee_asr(tok)
+    if not tok:
+        return True
+    if len(tok) < PREFIX_LEN:
+        return tok in src_tokens
+    return tok[:PREFIX_LEN] in src_prefixes
+
+
+def unsupported_entities(source: str, summary: str) -> tuple[list[str], list[str]]:
+    """Return ``(all_entities, unsupported)``. An entity is supported if any of its tokens matches the source."""
+    src_tokens = set(normalize_qubee_asr(source).split())
+    src_prefixes = {t[:PREFIX_LEN] for t in src_tokens if len(t) >= PREFIX_LEN}
+    ents = extract_entities(summary)
+    bad = [e for e in ents if not any(_token_in_source(t, src_tokens, src_prefixes) for t in e.split())]
+    return ents, bad
+
+
+def entity_precision_source(sources: Sequence[str], summaries: Sequence[str]) -> dict:
+    """Corpus-level precision-source plus the share of summaries with >=1 unsupported entity."""
+    total = unsupported = with_bad = with_any = 0
+    for src, summ in zip(sources, summaries):
+        ents, bad = unsupported_entities(src, summ)
+        total += len(ents)
+        unsupported += len(bad)
+        with_any += bool(ents)
+        with_bad += bool(bad)
+    n = max(1, len(summaries))
+    return {
+        "entity_precision_source_pct": round(100 * (total - unsupported) / total, 2) if total else None,
+        "entities_total": total,
+        "entities_unsupported": unsupported,
+        "pct_summaries_with_entities": round(100 * with_any / n, 2),
+        "pct_summaries_with_unsupported_entity": round(100 * with_bad / n, 2),
+    }
+
+
+def repeat_3gram_pct(summaries: Sequence[str]) -> float:
+    hits = 0
+    for s in summaries:
+        toks = s.lower().split()
+        tri = [tuple(toks[j : j + 3]) for j in range(max(0, len(toks) - 2))]
+        hits += len(tri) != len(set(tri))
+    return round(100 * hits / max(1, len(summaries)), 2)
+
+
+def lead_copy_pct(sources: Sequence[str], summaries: Sequence[str], lead_chars: int = 300, threshold: float = 0.8) -> float:
+    """Share of summaries whose words come >``threshold`` from the first ``lead_chars`` of the source."""
+    hits = 0
+    for src, summ in zip(sources, summaries):
+        lead = set(normalize_qubee_asr(src[:lead_chars]).split())
+        words = set(normalize_qubee_asr(summ).split())
+        hits += bool(words) and len(words & lead) / len(words) > threshold
+    return round(100 * hits / max(1, len(summaries)), 2)
+
+
+def audit_sample(
+    ids: Sequence[str],
+    sources: Sequence[str],
+    summaries: Sequence[str],
+    n: int = 50,
+    seed: int = 13,
+) -> list[dict]:
+    """Rows for a human faithfulness audit: half flagged by the metric, half not, in random order."""
+    flagged, clean = [], []
+    for i, (src, summ) in enumerate(zip(sources, summaries)):
+        ents, bad = unsupported_entities(src, summ)
+        (flagged if bad else clean).append((i, ents, bad))
+    rng = random.Random(seed)
+    k = n // 2
+    picked = rng.sample(flagged, min(k, len(flagged)))
+    picked += rng.sample(clean, min(n - len(picked), len(clean)))
+    rng.shuffle(picked)
+    return [
+        {
+            "id": ids[i],
+            "summary": summaries[i],
+            "metric_entities": "; ".join(ents),
+            "metric_unsupported": "; ".join(bad),
+            "source": sources[i],
+            "human_label": "",
+            "human_notes": "",
+        }
+        for i, ents, bad in picked
+    ]
