@@ -121,3 +121,23 @@ This log records every strategic choice, empirical observation, and pivot for **
   4. Several top confusions are bidirectional or orthographic variants (`keessa ↔ keessaa`, `kun ↔ kuni`, `tahe -> ta'e`, `yookiin -> ykn`). Hypothesis (untested): part of this residual error is reference-spelling inconsistency in `Sagalee`, not model error.
 - **Decision:** The current best configuration is **`checkpoint-2000` + `num_beams=4` (`29.57%` dev WER / `6.44%` CER)**. All future Whisper experiments are compared against this decoding baseline. Vowel length, `hin-` negation, and dialect variation require model-level changes (training / language-token experiments), not decoding changes.
 - **Limitation:** Notebook 12 saved aggregate metrics only, not per-clip predictions, so beam-vs-greedy examples cannot be inspected without re-running.
+
+---
+
+## Decision 13: Stage 2 Summarization Audit — Task Mismatch & Input Truncation Are the Bottlenecks, Re-Check Decision 10
+- **Scope:** Re-analysis of notebooks `06`–`10` plus new local measurements on the official `XL-Sum v2.0` Oromo files (same normalizers and `rouge_score` package as the notebooks; no model re-run). Full report with figures: [SUMMARIZATION_ANALYSIS.md](SUMMARIZATION_ANALYSIS.md). Data: [summarization_data_audit.json](../artifacts/metrics/mbart/summarization_data_audit.json).
+- **Findings (`XL-Sum test`, `n=757`):**
+  1. **Title-copy baseline beats every model:** title as summary = ROUGE-1/2/L **`24.23` / `10.21` / `22.15`** vs. `08` guarded `19.44` / `7.38` / `17.66`, although `08` receives the title as input. Lead-1 = `12.52`, Lead-2 = `13.62` (the model does beat lead copying). The published mT5 `18.70` used text-only input, so our "on par" comparison is not like-for-like. Broadcasts have no title; title-free performance is **untested**.
+  2. **Truncation:** mBART-50 tokenizes Oromo at `2.79` tokens/word; median test input `876` tokens. **`86.1%`** of test inputs exceed `max_length=512` (train: `86.5%`); the model sees **`60%`** of an article on average (`88%` at `1024`).
+  3. **Weak hallucination metric:** `ungrounded_cap_entity_pct` is a per-summary flag (≥1 capitalized non-initial word >3 letters absent verbatim from the source). Human references fail it **`58.4%`** of the time (`41.7%` with 5-letter prefix matching for suffixes); references average `42.8%` novel words. Our `08` model is far more extractive than its targets (high lead copy `55.2%` vs. references `0.8%`).
+  4. **Invalid comparison:** `08` (`16.49`) vs. `10` (`16.19`) "simulated Whisper noise" scores come from different noise generators (notebook `09` vs. calibrated `10`) and are not comparable.
+  5. **Output shape:** `88.0%` of references are one sentence (median `19` words). Sentence-to-bullet formatting (Decision 07) yields a single bullet.
+- **Decision:**
+  - Keep `08` + guarded decoding as the default summarizer for now.
+  - Treat Decision 10's rejection of the noise-aware adapter as **provisional** until faithfulness is checked with a better method (manual audit of flagged cases or entity-level matching).
+  - Rank Stage 2 bottlenecks as:
+    1. Task/data mismatch: one-sentence, titled, written news vs. bulleted, untitled, spoken broadcast.
+    2. Input truncation.
+    3. Evaluation blind spots: only 10 of 757 predictions saved, weak faithfulness metric, no title-free or broadcast evaluation.
+    4. Upstream ASR noise.
+    5. Untested model choices (`sw_KE` proxy, LoRA capacity).

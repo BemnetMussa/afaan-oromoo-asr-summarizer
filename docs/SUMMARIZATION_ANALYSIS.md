@@ -1,0 +1,109 @@
+# Afaan Oromoo Summarization (Stage 2) Analysis: Results, Assumptions & Bottlenecks
+
+> [!NOTE]
+> **Scope & Epistemic Standard:** Analysis of everything run so far on the `mBART-50` summarizer (notebooks `06`–`10`). No model was retrained or re-run for this report. Model scores come from saved artifacts in [`artifacts/metrics/mbart/`](../artifacts/metrics/mbart/) and [`artifacts/metrics/cascade/audit_report.json`](../artifacts/metrics/cascade/audit_report.json). New numbers (baselines, truncation, reference faithfulness) were computed locally on the official `XL-Sum v2.0` Oromo files with the same normalizers and the same `rouge_score` package used in the notebooks; they are saved in [`summarization_data_audit.json`](../artifacts/metrics/mbart/summarization_data_audit.json). Each claim is marked **measured**, **published** or **untested**.
+
+---
+
+## 1. What We Built
+
+`Transcript -> normalize_qubee_text / normalize_qubee_asr -> mBART-50 + LoRA -> one-sentence summary`
+
+| Item | Value |
+| :--- | :--- |
+| Base model | `facebook/mbart-large-50-many-to-many-mmt` (~610M params) |
+| Language token | `sw_KE` (Swahili proxy; mBART-50 has no Oromo code) |
+| Adapter | LoRA `r=16`, `alpha=32`, `dropout=0.05`, attention only (`q/k/v/out_proj`) |
+| Data | `csebuetnlp/xlsum` `oromo`: `6,063` train / `757` val / `757` test BBC Afaan Oromoo articles; no split overlap (verified in notebook `10`) |
+| Input | `title + ". " + article`, truncated to `512` tokens |
+| Training (`08`) | 4 epochs, `lr=5e-4`, effective batch 32, 50% clean / 50% ASR-style (lowercase, no punctuation) inputs; best epoch picked on 200 val rows by ROUGE-L |
+| Decoding | `08` default `num_beams=2`; adopted "guarded" decoding `num_beams=4, no_repeat_ngram_size=3, repetition_penalty=1.2` (Decision 09) |
+
+## 2. Experiments Run
+
+| Notebook | What | Key measured result | Decision |
+| :--- | :--- | :--- | :--- |
+| `06_summarization_eda_prep` | Data audit | XL-Sum Oromo sizes, mBART has no Oromo token | Use `sw_KE` proxy |
+| `07_mbart_baseline` | Zero-shot mBART-50 | ROUGE-1 `0.55` clean / `0.50` ASR-style: unusable | Fine-tune |
+| `08_mbart_lora_finetune` | LoRA, 50/50 clean+ASR | ROUGE-1 `18.04` clean / `16.83` ASR-style (`beams=2`) | Decision 07: lock as default |
+| `09_error_and_cascade_audit` | Decoding ablation + simulated Whisper noise | Guarded decoding: ASR-style ROUGE-1 `16.95 -> 18.46`, repeated 3-grams `13.21% -> 0.26%`; simulated noise costs `-1.97` ROUGE-1 | Decision 09: adopt guarded decoding |
+| `10_mbart_noise_aware` | 1/3 clean + 1/3 ASR + 1/3 calibrated noise | ROUGE-1 `+0.42` clean / `+0.75` ASR-style, but "ungrounded entity" `12% -> 20–26%` | Decision 10: keep `08` |
+
+## 3. Findings
+
+### 3.1 The title alone beats every model (measured)
+
+![Summarizer vs baselines](figures/summarization/fig1_summarizer_vs_baselines.png)
+
+- Copying the **article title** as the summary scores **ROUGE-1 `24.23`** / ROUGE-2 `10.21` / ROUGE-L `22.15` on the test set. Our best default model (`08`, guarded) scores `19.44` / `7.38` / `17.66`, even though **the title is part of its input**.
+- The model does beat lead-sentence copying (`12.52` for the first sentence, `13.62` for the first two), so it learned more than "copy the opening".
+- Our `19.44` is numerically on par with the published mT5 result (`18.70`, **published**), but that model saw **text only**. Our model also received the title, so the comparison favours us and is not like-for-like.
+- **Why it matters for the product:** a radio broadcast has no title. Our test score therefore probably overstates real performance. The size of that gap is **untested** (the model has never been evaluated without the title).
+
+### 3.2 The model reads only ~60% of each article (measured)
+
+![Input truncation](figures/summarization/fig2_input_truncation.png)
+
+- The mBART-50 tokenizer splits Oromo into **`2.79` tokens per word**, so a median test article (`311` words) is `876` tokens.
+- **`86.1%`** of test articles exceed our `512`-token limit; on average the model sees **60%** of an article. Raising the limit to mBART's maximum of `1024` would raise that to **88%**, with `40.4%` of articles still cut.
+- The training set has the same profile (`86.5%` over 512), so the model was also trained on cut-off articles.
+- A spoken broadcast transcript of a few minutes will be longer than these articles, so it needs chunking or a longer limit.
+
+### 3.3 The hallucination metric mostly measures abstractiveness (measured)
+
+![Faithfulness vs references](figures/summarization/fig3_faithfulness_vs_references.png)
+
+- The "ungrounded entity" metric (notebook `09`) flags a **summary** if it contains **at least one** capitalized word longer than 3 letters (not sentence-initial) that does not appear verbatim in the article. It is a per-summary rate, not a per-name rate.
+- Applied to the **human-written reference summaries**, it flags **`58.4%`** of them (`41.7%` even when a 5-letter prefix match is allowed to absorb Oromo suffixes like `Itoophiyaa -> Itoophiyaan`). References contain on average **`42.8%`** words absent from the article.
+- So the metric cannot separate a real hallucination from (a) an inflected form of a name that is in the article or (b) legitimate abstractive wording, which is what the references do.
+- Decision 10 rejected the noise-aware model mainly because this metric rose `12% -> 20–26%`. That rise may be real hallucination, or the model becoming more abstractive like the references. **The rejection rests on a weak metric and should be re-checked** with a manual audit of flagged cases before being cited as a finding in the paper.
+- Lead copying is the mirror image: **`55.2%`** of our summaries take >80% of their words from the first 300 characters, versus **`0.8%`** of references. Our model is far more extractive than its targets.
+
+### 3.4 Decoding fixed repetition for free; noisy-input comparison is not valid (measured)
+
+![Robustness and decoding](figures/summarization/fig4_robustness_and_decoding.png)
+
+- Guarded decoding is a clear, no-cost win on model `08` (ASR-style input): ROUGE-1 `+1.51`, chrF++ `+0.77`, repeated 3-grams `13.21% -> 0.26%`.
+- Going from clean text to ASR-style text costs about `1` ROUGE-1 point; simulated Whisper errors cost about `3` points in total.
+- **Comparability error:** the "simulated Whisper noise" scores for `08` (`16.49`) and `10` (`16.19`) come from **two different noise generators** (notebook `09`'s generator vs notebook `10`'s calibrated generator at `28.4%` WER / `4.6%` CER). They cannot be compared directly. Only the clean and ASR-style rows are like-for-like between `08` and `10`.
+
+### 3.5 The training targets are single sentences, not bullets (measured)
+
+![Summary shape](figures/summarization/fig5_summary_shape.png)
+
+- **`88.0%`** of reference summaries are one sentence (median `19` words, mean `1.13` sentences). The model learned to write one sentence, which matches the saved samples (10–20 words).
+- The project promises a "concise bulleted summary". With this data, "sentence-to-bullet formatting" (Decision 07) produces one bullet. Multiple bullets need a different method (for example, summarizing transcript chunks separately) or different training data.
+
+## 4. Assumptions Audit
+
+| # | Assumption we made | Status | Evidence |
+| :--- | :--- | :--- | :--- |
+| 1 | 512 input tokens are enough | **Refuted** | 86% of articles truncated; 40% of content unseen on average (3.2) |
+| 2 | Including the title in the input is harmless | **Risky** | Title alone scores 24.23 ROUGE-1; broadcasts have no title (3.1) |
+| 3 | "Ungrounded capitalized word" measures hallucination | **Weak** | Human references fail it 58% of the time (3.3) |
+| 4 | Our score is on par with published work | **Partly** | Numerically yes, but we gave the model extra input (title) (3.1) |
+| 5 | Sentence-to-bullet formatting yields a bulleted summary | **Refuted** | 88% of targets are one sentence (3.5) |
+| 6 | `08` vs `10` on noisy input is a fair comparison | **Refuted** | Different noise generators (3.4) |
+| 7 | `normalize_qubee_asr` simulates Whisper output | **Refuted earlier** | Decision 09: real-like noise costs another ~2 ROUGE-1 |
+| 8 | XL-Sum news articles stand in for broadcast transcripts | **Untested** | Different register (written vs spoken), length, no title |
+| 9 | `sw_KE` is a good proxy language token | **Untested** | No ablation against other tokens |
+| 10 | Attention-only LoRA (`r=16`) has enough capacity | **Untested** | No capacity ablation |
+| 11 | 200 validation rows are enough to pick the best epoch | **Minor risk** | Full validation set is 757 rows |
+
+## 5. Bottlenecks, Ranked
+
+1. **Task mismatch (data).** The training data teaches "one-sentence summary of a written BBC article with its headline". The product needs "bulleted summary of a spoken broadcast with no headline". This limits the demo more than any ROUGE point.
+2. **Input truncation.** The model never sees ~40% of a typical article, and broadcasts will be longer still.
+3. **Evaluation blind spots.**
+   - Only 10 of 757 test predictions were saved, so no per-article error analysis is possible.
+   - The hallucination metric is weak.
+   - No title-free evaluation exists.
+   - No evaluation on real broadcast audio.
+4. **Upstream ASR noise.** It costs about 3 ROUGE-1 points in simulation. Real broadcast audio is **untested**.
+5. **Model choices** (proxy token, LoRA capacity). Effects are unknown, and likely smaller than items 1–3.
+
+## 6. Limits of This Analysis
+
+- ROUGE is computed with `rouge_score`'s default tokenizer, the same one used in the notebooks. It splits on the Oromo apostrophe (`ka'uun -> ka uun`), so absolute numbers differ slightly from the official multilingual XL-Sum scorer. All comparisons inside this report use the same scorer.
+- The token counts use the mBART-50 SentencePiece model directly (+2 special tokens). They match the tokenizer used in training to within a token or two.
+- Model-side diagnostics (lead copying, ungrounded rate) are taken from the saved audit JSONs. They could not be recomputed because full predictions were not persisted.

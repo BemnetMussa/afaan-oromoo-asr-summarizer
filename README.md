@@ -59,6 +59,7 @@ afaan-oromoo-asr-summarizer/
 ├── docs/
 │   ├── DECISIONS.md                    # Empirical findings & engineering decision log
 │   ├── ASR_RESEARCH_ANALYSIS.md        # Whisper error analysis with figures
+│   ├── SUMMARIZATION_ANALYSIS.md       # mBART results, assumptions audit & bottlenecks with figures
 │   ├── ENGINEERING_STRATEGY.md         # Prioritized improvement plan
 │   ├── SYSTEM_LIMITATIONS.md           # Known limitations of the cascade
 │   ├── RESEARCH_PROPOSAL.md            # Methodology, benchmarks & evaluation design

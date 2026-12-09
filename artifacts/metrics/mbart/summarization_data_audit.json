@@ -1,0 +1,64 @@
+{
+  "input_train": {
+    "n": 6063,
+    "words_median": 336,
+    "words_p90": 770,
+    "tokens_median": 944,
+    "tokens_p90": 2124,
+    "pct_over_512": 86.5,
+    "pct_over_1024": 45.1,
+    "mean_pct_tokens_dropped_when_truncated": 48.7,
+    "tokens_per_word": 2.78
+  },
+  "input_test": {
+    "n": 757,
+    "words_median": 311,
+    "words_p90": 642,
+    "tokens_median": 876,
+    "tokens_p90": 1785,
+    "pct_over_512": 86.1,
+    "pct_over_1024": 40.4,
+    "mean_pct_tokens_dropped_when_truncated": 46.2,
+    "tokens_per_word": 2.79
+  },
+  "reference_summary": {
+    "words_median": 19,
+    "words_p90": 26,
+    "pct_one_sentence": 88.0,
+    "sentences_mean": 1.13
+  },
+  "reference_faithfulness": {
+    "ungrounded_cap_entity_pct_exact": 58.39,
+    "ungrounded_cap_entity_pct_prefix5": 41.74,
+    "novel_unigram_pct_mean": 42.8,
+    "high_lead_copy_pct": 0.79,
+    "ungrounded_without_title_pct_exact": 63.67
+  },
+  "baselines_test": {
+    "title_as_summary": {
+      "rouge1": 24.23,
+      "rouge2": 10.21,
+      "rougeL": 22.15
+    },
+    "lead1_first_sentence": {
+      "rouge1": 12.52,
+      "rouge2": 3.26,
+      "rougeL": 10.52
+    },
+    "lead2_first_two_sentences": {
+      "rouge1": 13.62,
+      "rouge2": 3.48,
+      "rougeL": 10.59
+    }
+  },
+  "saved_model_samples": {
+    "n": 10,
+    "note": "only 10 predictions were saved in notebook 08; full 757 not persisted"
+  },
+  "title_overlap_with_reference_pct_mean": 18.7,
+  "split_sizes": {
+    "train": 6063,
+    "val": 757,
+    "test": 757
+  }
+}
