@@ -44,10 +44,15 @@ MIN_WINDOW_TOKENS = 120
 DUPLICATE_JACCARD = 0.6
 
 
-def load_whisper(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype = torch.float16):
+def _default_dtype(device: str) -> torch.dtype:
+    return torch.float16 if device == "cuda" else torch.float32
+
+
+def load_whisper(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype | None = None):
     from peft import PeftModel
     from transformers import WhisperForConditionalGeneration, WhisperProcessor
 
+    dtype = dtype or _default_dtype(device)
     processor = WhisperProcessor.from_pretrained(WHISPER_BASE, language=WHISPER_LANGUAGE, task="transcribe")
     base = WhisperForConditionalGeneration.from_pretrained(WHISPER_BASE, torch_dtype=dtype)
     model = PeftModel.from_pretrained(base, str(adapter_dir)).to(device)
@@ -60,10 +65,11 @@ def load_whisper(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dty
     return processor, model
 
 
-def load_mbart(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype = torch.float16):
+def load_mbart(adapter_dir: str | Path, device: str = "cuda", dtype: torch.dtype | None = None):
     from peft import PeftModel
     from transformers import MBart50TokenizerFast, MBartForConditionalGeneration
 
+    dtype = dtype or _default_dtype(device)
     tokenizer = MBart50TokenizerFast.from_pretrained(MBART_BASE, src_lang=MBART_LANGUAGE, tgt_lang=MBART_LANGUAGE)
     base = MBartForConditionalGeneration.from_pretrained(MBART_BASE, torch_dtype=dtype)
     model = PeftModel.from_pretrained(base, str(adapter_dir)).to(device)
@@ -226,9 +232,8 @@ class OromoBroadcastPipeline:
 
     def __init__(self, whisper_adapter: str | Path, mbart_adapter: str | Path, device: str | None = None):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        dtype = torch.float16 if self.device == "cuda" else torch.float32
-        self.w_processor, self.w_model = load_whisper(whisper_adapter, self.device, dtype)
-        self.m_tokenizer, self.m_model = load_mbart(mbart_adapter, self.device, dtype)
+        self.w_processor, self.w_model = load_whisper(whisper_adapter, self.device)
+        self.m_tokenizer, self.m_model = load_mbart(mbart_adapter, self.device)
 
     def run(self, audio_path: str | Path) -> PipelineResult:
         t0 = time.time()
