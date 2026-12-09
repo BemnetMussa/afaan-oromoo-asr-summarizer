@@ -1,0 +1,260 @@
+{
+  "experiment": "W-Exp 1: Beam-Search Decoding Diagnostic (checkpoint-2000)",
+  "dataset": "turiabu/Sagalee (dev, n=2,387)",
+  "beam4": {
+    "n": 2387,
+    "wer_pct": 29.57,
+    "cer_pct": 6.44,
+    "spaceless_cer_pct": 6.23,
+    "repeat_3gram_pct": 0.54,
+    "hits": 20388,
+    "substitutions": 6760,
+    "deletions": 732,
+    "insertions": 752,
+    "total_ref_words": 27880,
+    "1to1_sub_breakdown": {
+      "vowel_length_only": 1058,
+      "gemination_only": 135,
+      "hudhaa_only": 19,
+      "other_lexical_sub": 2225
+    },
+    "hin_negation_errors": {
+      "hin_prefix_del_subs": 22,
+      "hin_standalone_deletions": 18,
+      "total_hin_deletions": 40
+    },
+    "dialect_breakdown": {
+      "Wallagga-Maccaa": {
+        "n": 2149,
+        "wer_pct": 29.3,
+        "cer_pct": 6.28
+      },
+      "Giddugala (Shawaa)": {
+        "n": 106,
+        "wer_pct": 22.01,
+        "cer_pct": 4.86
+      },
+      "Giddugala/Shawaa-Tuulama": {
+        "n": 106,
+        "wer_pct": 45.64,
+        "cer_pct": 12.2
+      },
+      "Arsii-Baale": {
+        "n": 26,
+        "wer_pct": 19.34,
+        "cer_pct": 3.43
+      }
+    },
+    "top_20_substitutions": [
+      [
+        "keessa -> keessaa",
+        11
+      ],
+      [
+        "keessaa -> keessa",
+        10
+      ],
+      [
+        "tahe -> ta'e",
+        10
+      ],
+      [
+        "kuni -> kun",
+        9
+      ],
+      [
+        "tahuu -> ta'uu",
+        8
+      ],
+      [
+        "kun -> kuni",
+        8
+      ],
+      [
+        "jiruu -> jiru",
+        7
+      ],
+      [
+        "haa -> haata'u",
+        7
+      ],
+      [
+        "ummata -> uummata",
+        7
+      ],
+      [
+        "ta'ee -> ta'e",
+        6
+      ],
+      [
+        "namootni -> namoonni",
+        6
+      ],
+      [
+        "wanti -> waanti",
+        6
+      ],
+      [
+        "kana -> kanaa",
+        6
+      ],
+      [
+        "isaanii -> ni",
+        5
+      ],
+      [
+        "ta'e -> ta'ee",
+        5
+      ],
+      [
+        "yookiin -> ykn",
+        5
+      ],
+      [
+        "jechuu -> jechuudha",
+        5
+      ],
+      [
+        "tokkoo -> tokko",
+        5
+      ],
+      [
+        "isaa -> isa",
+        4
+      ],
+      [
+        "haata'u -> ta'u",
+        4
+      ]
+    ],
+    "runtime_sec": 1017.5
+  },
+  "beam5_no_repeat_3": {
+    "n": 2387,
+    "wer_pct": 30.9,
+    "cer_pct": 6.7,
+    "spaceless_cer_pct": 6.48,
+    "repeat_3gram_pct": 0.04,
+    "hits": 20021,
+    "substitutions": 7097,
+    "deletions": 762,
+    "insertions": 755,
+    "total_ref_words": 27880,
+    "1to1_sub_breakdown": {
+      "vowel_length_only": 1088,
+      "gemination_only": 147,
+      "hudhaa_only": 21,
+      "other_lexical_sub": 2271
+    },
+    "hin_negation_errors": {
+      "hin_prefix_del_subs": 20,
+      "hin_standalone_deletions": 17,
+      "total_hin_deletions": 37
+    },
+    "dialect_breakdown": {
+      "Wallagga-Maccaa": {
+        "n": 2149,
+        "wer_pct": 30.63,
+        "cer_pct": 6.54
+      },
+      "Giddugala (Shawaa)": {
+        "n": 106,
+        "wer_pct": 24.46,
+        "cer_pct": 5.25
+      },
+      "Giddugala/Shawaa-Tuulama": {
+        "n": 106,
+        "wer_pct": 45.9,
+        "cer_pct": 12.23
+      },
+      "Arsii-Baale": {
+        "n": 26,
+        "wer_pct": 19.34,
+        "cer_pct": 3.57
+      }
+    },
+    "top_20_substitutions": [
+      [
+        "keessaa -> keessa",
+        12
+      ],
+      [
+        "keessa -> keessaa",
+        10
+      ],
+      [
+        "kuni -> kun",
+        9
+      ],
+      [
+        "kun -> kuni",
+        9
+      ],
+      [
+        "haa -> haata'u",
+        8
+      ],
+      [
+        "ta'ee -> ta'e",
+        8
+      ],
+      [
+        "tahe -> ta'e",
+        8
+      ],
+      [
+        "yookiin -> ykn",
+        8
+      ],
+      [
+        "keewwata -> keewwaata",
+        8
+      ],
+      [
+        "kana -> kanaa",
+        8
+      ],
+      [
+        "jiruu -> jiru",
+        7
+      ],
+      [
+        "tahuu -> ta'uu",
+        7
+      ],
+      [
+        "isaanii -> ni",
+        6
+      ],
+      [
+        "isaanii -> isaan",
+        6
+      ],
+      [
+        "namaa -> nama",
+        6
+      ],
+      [
+        "ta'e -> ta'ee",
+        6
+      ],
+      [
+        "namootni -> namoonni",
+        5
+      ],
+      [
+        "wanti -> waanti",
+        5
+      ],
+      [
+        "jechuu -> jechuudha",
+        5
+      ],
+      [
+        "tokkoo -> tokko",
+        5
+      ]
+    ],
+    "runtime_sec": 1217.2
+  }
+}

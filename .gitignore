@@ -10,3 +10,8 @@ outputs/
 *.mp3
 *.mp4
 .env
+kaggle.json
+.ipynb_checkpoints/
+wandb/
+*.log
+.DS_Store

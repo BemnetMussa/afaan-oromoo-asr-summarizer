@@ -1,6 +1,6 @@
 # Project Execution Roadmap
 
-**Policy:** Every step below is designed to satisfy [REQUIREMENTS.md](file:///home/voare/Documents/Projects/afaan-oromoo-asr-summarizer/docs/REQUIREMENTS.md) cleanly and on schedule.
+**Policy:** Every step below is designed to satisfy [REQUIREMENTS.md](./REQUIREMENTS.md) cleanly and on schedule.
 
 ---
 

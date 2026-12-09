@@ -45,18 +45,43 @@ Broadcast Audio (.wav / .mp3)
 ```text
 afaan-oromoo-asr-summarizer/
 ├── artifacts/
+│   ├── metrics/
+│   │   ├── whisper/                    # ASR WER/CER: zero-shot, LoRA, Sagalee dev, beam, seen/unseen
+│   │   ├── mbart/                      # Summarization ROUGE/chrF++: zero-shot, LoRA, noise-aware
+│   │   └── cascade/                    # Whisper → mBART error & cascade audit
+│   ├── models/
+│   │   ├── whisper_lora_om/            # Stage 1 Whisper-small LoRA adapter (ckpt-2000)
+│   │   ├── mbart_lora_om/              # Stage 2 mBART-50 LoRA adapter (locked)
+│   │   └── mbart_noise_aware_om/       # Experiment 1 noise-aware mBART adapter (not adopted)
+│   ├── tensorboard/                    # Training curves
 │   └── tokenizers/
 │       └── afaan_oromoo_bpe_12k.json   # Custom 12k-vocab Afaan Oromoo BPE tokenizer
 ├── docs/
 │   ├── DECISIONS.md                    # Empirical findings & engineering decision log
+│   ├── ASR_RESEARCH_ANALYSIS.md        # Whisper error analysis with figures
+│   ├── ENGINEERING_STRATEGY.md         # Prioritized improvement plan
+│   ├── SYSTEM_LIMITATIONS.md           # Known limitations of the cascade
 │   ├── RESEARCH_PROPOSAL.md            # Methodology, benchmarks & evaluation design
 │   ├── REQUIREMENTS.md                 # Project specification & delivery checklist
-│   └── ROADMAP.md                      # 6-step execution plan
-├── notebooks/
+│   ├── ROADMAP.md                      # 6-step execution plan
+│   └── figures/                        # Plots referenced by the docs
+├── notebooks/                          # Kaggle notebooks (each folder has kernel-metadata.json)
 │   ├── 01_asr_eda/                     # Audio duration, splits & character audit
 │   ├── 02_asr_data_prep/               # Anomaly audit & Qubee cleaning verification
 │   ├── 03_bpe_tokenizer/               # Custom BPE training & token fertility analysis
-│   └── 04_whisper_baseline/            # Zero-shot Whisper WER/CER evaluation
+│   ├── 04_whisper_baseline/            # Zero-shot Whisper WER/CER evaluation
+│   ├── 05_whisper_lora_finetune/       # Whisper-small LoRA fine-tuning on Sagalee
+│   ├── 05b_whisper_eval/               # Fine-tuned Whisper test evaluation
+│   ├── 06_summarization_eda_prep/      # XL-Sum Oromo EDA & preprocessing
+│   ├── 07_mbart_baseline/              # Zero-shot mBART-50 summarization
+│   ├── 08_mbart_lora_finetune/         # mBART-50 LoRA fine-tuning (clean + ASR-style)
+│   ├── 09_error_and_cascade_audit/     # Whisper error taxonomy & cascade impact
+│   ├── 10_mbart_noise_aware/           # Experiment 1: noise-aware mBART training
+│   ├── 11_whisper_dev_baseline/        # Whisper Sagalee dev evaluation
+│   ├── 12_whisper_beam_eval/           # Beam-search decoding diagnostic
+│   ├── 13_whisper_seen_unseen_eval/    # Seen vs. unseen sentence evaluation
+│   ├── 14_training_throughput_bench/   # Multi-GPU training throughput benchmark
+│   └── 15_whisper_lora_continue/       # Continued Whisper LoRA training
 ├── src/
 │   ├── __init__.py
 │   ├── audio.py                        # 16 kHz mono resampling & ≤30s chunking

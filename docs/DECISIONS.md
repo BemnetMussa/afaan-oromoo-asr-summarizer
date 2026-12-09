@@ -77,3 +77,47 @@ This log records every strategic choice, empirical observation, and pivot for **
   - Guarded decoding (`num_beams=4, no_repeat_ngram_size=3, repetition_penalty=1.2`) with zero retraining improved ASR-input `ROUGE-1` (`16.95 -> 18.46`), `ROUGE-L` (`14.95 -> 16.16`), `chrF++` (`23.70 -> 24.47`), cut 3-gram repetition from **`13.21% -> 0.26%`**, and cut ungrounded entities from **`15.98% -> 12.02%`**.
 - **Cascade Noise Gap:** Injecting empirically calibrated Whisper noise (`~6%` CER) into `XL-Sum` dropped `ROUGE-1` from `18.46 -> 16.49` (`-1.97` pts) and raised ungrounded entities (`12.02% -> 13.47%`), proving `normalize_qubee_asr` alone under-represents real Whisper errors.
 - **Controlled Experiment 1:** Train `mBART-50 + LoRA` with **1/3 clean + 1/3 `normalize_qubee_asr` + 1/3 empirically calibrated Whisper-noise** inputs on `XL-Sum train`, and evaluate on the exact same held-out `audit_report.json` benchmarks.
+
+---
+
+## Decision 10: Experiment 1 Results (`10_mbart_noise_aware`) — Keep Baseline `08` Adapter, Prioritize Whisper ASR
+- **Setup:** Trained `mBART-50 + LoRA` (`r=16, alpha=32`, 4 epochs, `seed=42`) on `XL-Sum train` (`6,062` rows after removing 1 duplicate `train`/`validation` text) with 1/3 clean (`2,021`) + 1/3 `normalize_qubee_asr` (`2,021`) + 1/3 calibrated Whisper noise (`2,020`, including `1,762` `hin-` negation deletions), clean targets, and model selection strictly on `validation` (`757` rows, best `checkpoint-760`, `eval_rougeL=16.0`).
+- **Held-Out `XL-Sum test` (`n=757`, Guarded Decoding `num_beams=4, nr=3, rp=1.2`):**
+  - **Clean:** `ROUGE-1: 19.86` (+0.42 vs. `08` guarded `19.44`) | `ROUGE-2: 7.53` | `ROUGE-L: 17.91` | `chrF++: 24.69` | `repeat_3gram: 0.00%` | **`ungrounded_cap_entity: 20.08%`** (vs. `12.42%` in `08`).
+  - **ASR-normalized:** `ROUGE-1: 19.21` (+0.75 vs. `08` guarded `18.46`) | `ROUGE-2: 6.74` | `ROUGE-L: 17.11` | `chrF++: 24.39` | `repeat_3gram: 0.13%` | **`ungrounded_cap_entity: 25.50%`** (vs. `12.02%` in `08`).
+  - **Calibrated Whisper Noise (`28.41%` WER / `4.63%` CER):** `ROUGE-1: 16.19` | `ROUGE-2: 4.95` | `ROUGE-L: 14.34` | `chrF++: 23.08` | `repeat_3gram: 0.13%` | **`ungrounded_cap_entity: 32.10%`**.
+- **Conclusion:** While noise-aware training slightly raised ROUGE-1/2/L on clean/ASR inputs and drove 3-gram repetition to `0.00%–0.13%`, training on 28.4% WER corrupted inputs caused mBART to guess/hallucinate capitalized entities at nearly double the rate (`20.08%–32.10%` vs. `12.02%–13.47%` in `08`). We preserve `artifacts/models/mbart_noise_aware_om` as an experimental artifact, **retain `08`'s `mbart_lora_om` as the default summarizer**, and proceed to **Priority 1 (Whisper ASR improvement on `Sagalee dev`)** and **Priority 4 (BBC/VOA end-to-end broadcast evaluation)** per [ENGINEERING_STRATEGY.md](ENGINEERING_STRATEGY.md).
+
+---
+
+## Decision 11: Locked Full `Sagalee dev` Baseline (`11_whisper_dev_baseline`, `n=2,387`)
+- **Purpose:** Replace the speaker/dialect-skewed first-250 `dev` slice (`2` of `12` speakers) with an apples-to-apples baseline on **full `Sagalee dev`** (`n=2,387`, `12` speakers, `4` dialects, `27,880` ref words) under identical conditions (`language="so"`, `task="transcribe"`, greedy `num_beams=1`, `normalize_qubee_asr`), while preserving `Sagalee test` (`27.77%` WER / `5.99%` CER) untouched.
+- **Zero-Shot `openai/whisper-small` (`language="so"`):** **`124.01%` WER / `101.12%` CER** (`0` word hits; outputs Arabic script even with `language="so"`).
+- **Fine-Tuned `checkpoint-2000` (`language="so"`):** **`32.14%` WER / `7.25%` CER** (`6.92%` spaceless CER), `7,239` subs (`80.8%` of errors), `1,031` vowel-length-only 1-to-1 subs (`30.1%`), **`39` `hin-` negation deletions** (`21` prefix + `18` standalone).
+- **Dialect Breakdown (`checkpoint-2000`):** `Wallagga-Maccaa` (`n=2,149`): `31.94%` WER; `Giddugala (Shawaa)` (`n=106`): `23.70%` WER; **`Giddugala/Shawaa-Tuulama` (`n=106`): `46.86%` WER**; `Arsii-Baale` (`n=26`): `27.62%` WER.
+
+---
+
+## Decision 12: W-Exp 1 Beam-Search Diagnostic (`12_whisper_beam_eval`) — Adopt `num_beams=4` as the Decoding Baseline
+- **Research question:** Does `checkpoint-2000` already rank the correct Oromo words highly enough that a wider search (beam search) recovers them, without retraining?
+- **Setup:** `checkpoint-2000`, full `Sagalee dev` (`n=2,387`, `27,880` ref words), `language="so"`, `task="transcribe"`, `max_new_tokens=225`, `normalize_qubee_asr`. Only the decoding strategy changed vs. Decision 11. Results: [sagalee_dev_beam_search.json](../artifacts/metrics/whisper/sagalee_dev_beam_search.json).
+
+| Metric | Greedy (Decision 11) | `num_beams=4` | `num_beams=5` + `no_repeat_ngram_size=3` |
+| :--- | :---: | :---: | :---: |
+| WER | `32.14%` | **`29.57%`** | `30.90%` |
+| CER / spaceless CER | `7.25%` / `6.92%` | **`6.44%` / `6.23%`** | `6.70%` / `6.48%` |
+| Subs / Dels / Ins | `7,239` / `786` / `935` | `6,760` / `732` / `752` | `7,097` / `762` / `755` |
+| 1-to-1 subs (total) | `3,428` | `3,437` | `3,527` |
+| Vowel-length-only subs | `1,031` | `1,058` | `1,088` |
+| `hin-` deletions | `39` | `40` | `37` |
+| 3-gram repetition | — | `0.54%` | `0.04%` |
+| `Giddugala/Shawaa-Tuulama` WER (`n=106`) | `46.86%` | `45.64%` | `45.90%` |
+| Runtime (T4) | — | `1,017 s` | `1,217 s` |
+
+- **Findings:**
+  1. `num_beams=4` gives a free `-2.57` pt WER / `-0.81` pt CER gain. The gain comes from fewer insertions (`-183`) and fewer multi-word garbled spans, **not** from fixing word identity: 1-to-1 substitutions are unchanged (`3,428 -> 3,437`).
+  2. **Decoding does not fix the meaning-critical errors.** Vowel-length slips (`1,031 -> 1,058`) and `hin-` deletions (`39 -> 40`) are flat, and the weakest dialect barely moves (`46.86% -> 45.64%`). These errors live in the model weights / decoder prior, not in the search.
+  3. `num_beams=5 + no_repeat_ngram_size=3` is worse than `num_beams=4` despite near-zero repetition. Two variables changed at once, so the cause is unattributed (hypothesis: `no_repeat_ngram_size=3` blocks legitimate Oromo repetitions).
+  4. Several top confusions are bidirectional or orthographic variants (`keessa ↔ keessaa`, `kun ↔ kuni`, `tahe -> ta'e`, `yookiin -> ykn`). Hypothesis (untested): part of this residual error is reference-spelling inconsistency in `Sagalee`, not model error.
+- **Decision:** The current best configuration is **`checkpoint-2000` + `num_beams=4` (`29.57%` dev WER / `6.44%` CER)**. All future Whisper experiments are compared against this decoding baseline. Vowel length, `hin-` negation, and dialect variation require model-level changes (training / language-token experiments), not decoding changes.
+- **Limitation:** Notebook 12 saved aggregate metrics only, not per-clip predictions, so beam-vs-greedy examples cannot be inspected without re-running.

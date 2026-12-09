@@ -1,0 +1,17 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-whisper-lora-continue",
+  "title": "afaan-oromoo-whisper-lora-continue",
+  "code_file": "15_whisper_lora_continue.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "bemnetmussa/whisper-lora-om-ckpt2000"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

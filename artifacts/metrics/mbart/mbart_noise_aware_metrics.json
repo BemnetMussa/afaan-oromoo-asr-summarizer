@@ -1,0 +1,56 @@
+{
+  "experiment": "Experiment 1: Noise-Aware mBART-50 LoRA (1/3 clean + 1/3 ASR + 1/3 calibrated Whisper noise)",
+  "model": "facebook/mbart-large-50-many-to-many-mmt",
+  "n_test": 757,
+  "guarded_decoding": {
+    "num_beams": 4,
+    "no_repeat_ngram_size": 3,
+    "repetition_penalty": 1.2,
+    "max_new_tokens": 96
+  },
+  "test_noise_profile": {
+    "wer_pct": 28.41,
+    "cer_pct": 4.63,
+    "stats": {
+      "total_words": 279760,
+      "vowel_len_slip": 18359,
+      "lexical_sub": 41823,
+      "clitic_merge": 6759,
+      "word_del": 4207,
+      "hin_neg_del": 570,
+      "clitic_split": 2010,
+      "gem_slip": 1888,
+      "hudhaa_slip": 313
+    }
+  },
+  "clean_guarded": {
+    "rouge1": 19.86,
+    "rouge2": 7.53,
+    "rougeL": 17.91,
+    "bleu": 3.0,
+    "chrf++": 24.69,
+    "repeat_3gram_pct": 0.0,
+    "ungrounded_cap_entity_pct": 20.08,
+    "high_lead_copy_pct": 51.25
+  },
+  "asr_guarded": {
+    "rouge1": 19.21,
+    "rouge2": 6.74,
+    "rougeL": 17.11,
+    "bleu": 1.99,
+    "chrf++": 24.39,
+    "repeat_3gram_pct": 0.13,
+    "ungrounded_cap_entity_pct": 25.5,
+    "high_lead_copy_pct": 42.67
+  },
+  "calibrated_whisper_noise_guarded": {
+    "rouge1": 16.19,
+    "rouge2": 4.95,
+    "rougeL": 14.34,
+    "bleu": 1.28,
+    "chrf++": 23.08,
+    "repeat_3gram_pct": 0.13,
+    "ungrounded_cap_entity_pct": 32.1,
+    "high_lead_copy_pct": 27.34
+  }
+}

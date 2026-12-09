@@ -1,0 +1,252 @@
+{
+  "dataset": "turiabu/Sagalee (dev)",
+  "n_clips": 2387,
+  "n_speakers": 12,
+  "eval_conditions": {
+    "language": "so",
+    "task": "transcribe",
+    "decoding": "greedy (num_beams=1, max_new_tokens=225)",
+    "normalizer": "normalize_qubee_asr",
+    "sample_rate": 16000
+  },
+  "zero_shot_whisper_small_so": {
+    "n": 2387,
+    "wer_pct": 124.01,
+    "cer_pct": 101.12,
+    "spaceless_cer_pct": 109.45,
+    "hits": 0,
+    "substitutions": 24205,
+    "deletions": 3675,
+    "insertions": 6693,
+    "total_ref_words": 27880,
+    "1to1_sub_breakdown": {
+      "vowel_length_only": 0,
+      "gemination_only": 0,
+      "hudhaa_only": 0,
+      "other_lexical_sub": 18
+    },
+    "hin_negation_errors": {
+      "hin_prefix_del_subs": 0,
+      "hin_standalone_deletions": 102,
+      "total_hin_deletions": 102
+    },
+    "dialect_breakdown": {
+      "Wallagga-Maccaa": {
+        "n": 2149,
+        "wer_pct": 124.02,
+        "cer_pct": 101.21
+      },
+      "Giddugala (Shawaa)": {
+        "n": 106,
+        "wer_pct": 126.0,
+        "cer_pct": 100.83
+      },
+      "Giddugala/Shawaa-Tuulama": {
+        "n": 106,
+        "wer_pct": 124.35,
+        "cer_pct": 100.86
+      },
+      "Arsii-Baale": {
+        "n": 26,
+        "wer_pct": 106.08,
+        "cer_pct": 92.11
+      }
+    },
+    "top_20_substitutions": [
+      [
+        "jedhaman -> \u0643\u064a\u0644\u064a\u0627",
+        2
+      ],
+      [
+        "garuu -> \u063a\u0631\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648",
+        1
+      ],
+      [
+        "haleellaa -> \u0628\u0644\u062f\u0648",
+        1
+      ],
+      [
+        "ilaalchi -> \u0627\u0645\u0627\u0646\u062a\u0627",
+        1
+      ],
+      [
+        "waaw -> \u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648\u0648",
+        1
+      ],
+      [
+        "turan -> \u062a\u0631\u062c\u0645\u0629",
+        1
+      ],
+      [
+        "garuu -> \u0627\u062a\u0648\u0628\u064a\u0629",
+        1
+      ],
+      [
+        "wallaahi -> \u0648\u0627\u0644\u0644\u0647\u064a",
+        1
+      ],
+      [
+        "gocha -> \u062c\u0645\u064a\u0644\u0629",
+        1
+      ],
+      [
+        "tumaan -> \u062a\u0648\u0645\u0627\u0646",
+        1
+      ],
+      [
+        "kan -> \u0643\u0645\u0628\u0631\u0631\u0627",
+        1
+      ],
+      [
+        "bilisa -> \u0628\u0644\u0633\u0629",
+        1
+      ],
+      [
+        "ture -> \u062a\u0631\u062c\u0645\u0629",
+        1
+      ],
+      [
+        "finnegan -> \u0641\u0646\u063a\u0627\u0646",
+        1
+      ],
+      [
+        "mari -> \u0645\u0627\u0631\u064a\u0634\u0627\u0646\u064a",
+        1
+      ],
+      [
+        "chaayinaan -> \u0634\u0627\u064a\u0646\u0627\u0646",
+        1
+      ],
+      [
+        "uumaafi -> \u0623\u0645\u0627\u0645\u064a",
+        1
+      ]
+    ]
+  },
+  "finetuned_ckpt2000_so": {
+    "n": 2387,
+    "wer_pct": 32.14,
+    "cer_pct": 7.25,
+    "spaceless_cer_pct": 6.92,
+    "hits": 19855,
+    "substitutions": 7239,
+    "deletions": 786,
+    "insertions": 935,
+    "total_ref_words": 27880,
+    "1to1_sub_breakdown": {
+      "vowel_length_only": 1031,
+      "gemination_only": 143,
+      "hudhaa_only": 22,
+      "other_lexical_sub": 2232
+    },
+    "hin_negation_errors": {
+      "hin_prefix_del_subs": 21,
+      "hin_standalone_deletions": 18,
+      "total_hin_deletions": 39
+    },
+    "dialect_breakdown": {
+      "Wallagga-Maccaa": {
+        "n": 2149,
+        "wer_pct": 31.94,
+        "cer_pct": 7.14
+      },
+      "Giddugala (Shawaa)": {
+        "n": 106,
+        "wer_pct": 23.7,
+        "cer_pct": 5.06
+      },
+      "Giddugala/Shawaa-Tuulama": {
+        "n": 106,
+        "wer_pct": 46.86,
+        "cer_pct": 12.51
+      },
+      "Arsii-Baale": {
+        "n": 26,
+        "wer_pct": 27.62,
+        "cer_pct": 5.06
+      }
+    },
+    "top_20_substitutions": [
+      [
+        "keessaa -> keessa",
+        11
+      ],
+      [
+        "tahe -> ta'e",
+        10
+      ],
+      [
+        "keessa -> keessaa",
+        10
+      ],
+      [
+        "haa -> haata'u",
+        9
+      ],
+      [
+        "kuni -> kun",
+        8
+      ],
+      [
+        "kun -> kuni",
+        7
+      ],
+      [
+        "jiruu -> jiru",
+        6
+      ],
+      [
+        "isaanii -> ni",
+        6
+      ],
+      [
+        "ta'ee -> ta'e",
+        6
+      ],
+      [
+        "namootni -> namoonni",
+        6
+      ],
+      [
+        "tahuu -> ta'uu",
+        6
+      ],
+      [
+        "tokkoo -> tokko",
+        6
+      ],
+      [
+        "yookiin -> ykn",
+        6
+      ],
+      [
+        "ta'e -> ta'ee",
+        5
+      ],
+      [
+        "wanti -> waanti",
+        5
+      ],
+      [
+        "jechuu -> jechuudha",
+        5
+      ],
+      [
+        "ummata -> uummata",
+        5
+      ],
+      [
+        "kana -> kanaa",
+        5
+      ],
+      [
+        "tahu -> ta'u",
+        4
+      ],
+      [
+        "isaa -> isa",
+        4
+      ]
+    ]
+  }
+}

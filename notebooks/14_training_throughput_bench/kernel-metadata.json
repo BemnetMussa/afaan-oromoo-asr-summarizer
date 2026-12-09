@@ -1,0 +1,15 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-whisper-throughput-bench",
+  "title": "afaan-oromoo-whisper-throughput-bench",
+  "code_file": "14_training_throughput_bench.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

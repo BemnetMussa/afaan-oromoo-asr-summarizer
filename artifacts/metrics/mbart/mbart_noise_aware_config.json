@@ -1,0 +1,86 @@
+{
+  "seed": 42,
+  "model_id": "facebook/mbart-large-50-many-to-many-mmt",
+  "lang_proxy": "sw_KE",
+  "lora_config": {
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "out_proj"
+    ],
+    "lora_dropout": 0.05
+  },
+  "training_args": {
+    "per_device_train_batch_size": 8,
+    "per_device_eval_batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0005,
+    "warmup_steps": 50,
+    "num_train_epochs": 4,
+    "fp16": true,
+    "metric_for_best_model": "rougeL"
+  },
+  "split_report": {
+    "raw_counts": {
+      "train": 6063,
+      "validation": 757,
+      "test": 757
+    },
+    "filtered_train_count": 6062,
+    "removed_from_train": 1,
+    "overlap_train_val_ids": 0,
+    "overlap_train_val_texts": 0,
+    "overlap_train_test_ids": 0,
+    "overlap_train_test_texts": 0,
+    "overlap_val_test_ids": 0,
+    "overlap_val_test_texts": 0
+  },
+  "noise_calibration": {
+    "short_word_del_prob_le4": 0.045,
+    "any_word_del_prob": 0.005,
+    "hin_negation_del_prob": 0.15,
+    "vowel_length_slip_prob": 0.069,
+    "gemination_slip_prob": 0.009,
+    "hudhaa_glottal_slip_prob": 0.017,
+    "lexical_sub_prob": 0.15,
+    "clitic_merge_prob": 0.025,
+    "clitic_split_prob": 0.015
+  },
+  "train_group_counts": {
+    "clean": 2021,
+    "asr_normalized": 2021,
+    "calibrated_whisper_noise": 2020
+  },
+  "train_noise_stats": {
+    "total_words": 846355,
+    "vowel_len_slip": 56700,
+    "lexical_sub": 125264,
+    "word_del": 12791,
+    "clitic_merge": 20859,
+    "hudhaa_slip": 883,
+    "clitic_split": 6163,
+    "gem_slip": 5488,
+    "hin_neg_del": 1762
+  },
+  "val_group_counts": {
+    "clean": 253,
+    "asr_normalized": 252,
+    "calibrated_whisper_noise": 252
+  },
+  "val_noise_stats": {
+    "total_words": 96662,
+    "vowel_len_slip": 6429,
+    "word_del": 1388,
+    "lexical_sub": 14263,
+    "clitic_merge": 2273,
+    "clitic_split": 704,
+    "gem_slip": 609,
+    "hin_neg_del": 200,
+    "hudhaa_slip": 85
+  },
+  "best_checkpoint": "./mbart_noise_aware_om/checkpoint-760",
+  "best_metric_rougeL": 16.0
+}

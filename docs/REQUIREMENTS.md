@@ -1,6 +1,6 @@
 # Teacher Requirements & Delivery Policy
 
-**Source:** [NLP_Group_Project_Assignments.docx](file:///home/voare/Documents/Projects/afaan-oromoo-asr-summarizer/docs/NLP_Group_Project_Assignments.docx)  
+**Source:** [NLP_Group_Project_Assignments.docx](./NLP_Group_Project_Assignments.docx)  
 **Course:** Natural Language Processing (NLP) — Final Practical Project (Academic Year 2026)  
 **Group:** Group 07
 
@@ -47,5 +47,5 @@ During the final presentation, the teacher requires every group to **demonstrate
 ---
 
 ## 4. Course Milestones
-- **Week 1 — Research Proposal Presentation:** Objectives, methodology, benchmarks, and system architecture ([RESEARCH_PROPOSAL.md](file:///home/voare/Documents/Projects/afaan-oromoo-asr-summarizer/docs/RESEARCH_PROPOSAL.md)).
+- **Week 1 — Research Proposal Presentation:** Objectives, methodology, benchmarks, and system architecture ([RESEARCH_PROPOSAL.md](./RESEARCH_PROPOSAL.md)).
 - **Week 2 — Final System Deployment & Live Demo:** End-to-end working pipeline satisfying every item in Sections 1–3 above.
