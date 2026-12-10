@@ -183,7 +183,7 @@ python scripts/normalization_demo.py --examples docs/figures/normalization
 ```python
 from src.pipeline import OromoBroadcastPipeline
 
-pipe = OromoBroadcastPipeline("artifacts/models/whisper_lora_om", "artifacts/models/mbart_lora_om")
+pipe = OromoBroadcastPipeline("artifacts/models/whisper_lora_om_continued", "artifacts/models/mbart_lora_om")
 result = pipe.run("broadcast.wav")
 print(result.transcript)
 print(result.summary)   # one "• " bullet per transcript window
