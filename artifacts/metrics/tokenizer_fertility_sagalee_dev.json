@@ -1,0 +1,122 @@
+{
+  "corpus": "Sagalee dev references (normalize_qubee_asr), n=2387 utterances, 27880 words",
+  "custom_bpe_12k": 1.482,
+  "whisper_small": 2.991,
+  "mbart50": 2.53,
+  "examples": {
+    "hinjiru": {
+      "custom_bpe_12k": [
+        "hinjiru</w>"
+      ],
+      "whisper_small": [
+        "Ġhin",
+        "j",
+        "ir",
+        "u"
+      ],
+      "mbart50": [
+        "▁hin",
+        "ji",
+        "ru"
+      ]
+    },
+    "qaroomnerraa": {
+      "custom_bpe_12k": [
+        "qar",
+        "oom",
+        "n",
+        "erraa</w>"
+      ],
+      "whisper_small": [
+        "Ġq",
+        "aro",
+        "om",
+        "ner",
+        "ra",
+        "a"
+      ],
+      "mbart50": [
+        "▁qa",
+        "room",
+        "ner",
+        "ra",
+        "a"
+      ]
+    },
+    "gaggeeffamee": {
+      "custom_bpe_12k": [
+        "gaggeeffamee</w>"
+      ],
+      "whisper_small": [
+        "Ġgag",
+        "ge",
+        "eff",
+        "ame",
+        "e"
+      ],
+      "mbart50": [
+        "▁ga",
+        "gge",
+        "e",
+        "ffa",
+        "mee"
+      ]
+    },
+    "barachuun": {
+      "custom_bpe_12k": [
+        "barachuun</w>"
+      ],
+      "whisper_small": [
+        "Ġbar",
+        "achu",
+        "un"
+      ],
+      "mbart50": [
+        "▁bara",
+        "chu",
+        "un"
+      ]
+    },
+    "ijaajjeera": {
+      "custom_bpe_12k": [
+        "ij",
+        "aaj",
+        "j",
+        "eera</w>"
+      ],
+      "whisper_small": [
+        "Ġi",
+        "ja",
+        "aj",
+        "je",
+        "era"
+      ],
+      "mbart50": [
+        "▁i",
+        "ja",
+        "aj",
+        "je",
+        "era"
+      ]
+    },
+    "waliigaltee": {
+      "custom_bpe_12k": [
+        "waliigaltee</w>"
+      ],
+      "whisper_small": [
+        "Ġw",
+        "ali",
+        "ig",
+        "al",
+        "te",
+        "e"
+      ],
+      "mbart50": [
+        "▁wali",
+        "iga",
+        "lte",
+        "e"
+      ]
+    }
+  }
+}
