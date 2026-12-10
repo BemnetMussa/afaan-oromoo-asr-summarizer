@@ -1,0 +1,19 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-summarizer-honest-eval",
+  "title": "afaan-oromoo-summarizer-honest-eval",
+  "code_file": "16_summarizer_honest_eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "bemnetmussa/mbart-lora-om-best",
+    "bemnetmussa/mbart-noise-aware-om",
+    "bemnetmussa/whisper-lora-om-ckpt2000"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}
