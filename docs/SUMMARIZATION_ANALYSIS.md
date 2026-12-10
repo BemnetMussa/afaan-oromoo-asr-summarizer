@@ -106,4 +106,23 @@
 
 - ROUGE is computed with `rouge_score`'s default tokenizer, the same one used in the notebooks. It splits on the Oromo apostrophe (`ka'uun -> ka uun`), so absolute numbers differ slightly from the official multilingual XL-Sum scorer. All comparisons inside this report use the same scorer.
 - The token counts use the mBART-50 SentencePiece model directly (+2 special tokens). They match the tokenizer used in training to within a token or two.
-- Model-side diagnostics (lead copying, ungrounded rate) are taken from the saved audit JSONs. They could not be recomputed because full predictions were not persisted.
+- Model-side diagnostics in sections 3–5 (lead copying, ungrounded rate) are taken from the saved audit JSONs, because full predictions of notebooks 08–10 were not persisted. Notebook 16 (section 7) saves all predictions.
+
+## 7. Follow-Up: Honest Evaluation (`16_summarizer_honest_eval`, Decision 15)
+
+The open questions above were measured on the full test split (`n=757`) with the shipped pipeline code, and every prediction was saved ([honest_eval_predictions.csv](../artifacts/metrics/mbart/honest_eval_predictions.csv)).
+
+| Question | Answer (measured) |
+| :--- | :--- |
+| How much of the `19.44` came from the title? (3.1) | About 40% of it (19.46 → 11.32). Same model, article only: **ROUGE-1 `11.32`**, below Lead-1 (`12.52`) and published article-only models (`18.5`–`22.1`). |
+| Does reading more of the article help? (3.2) | No. 1,024 tokens: `11.35` vs `11.32` at 512. |
+| What does the model do without the title? | It copies: `55.5%` of summaries take >80% of their words from the first 300 characters (references: `0%`). |
+| Is the hallucination metric fixed? (3.3) | The new entity metric flags `20.9%` of references (old: `58%`) and `0.5`–`6.1%` of model summaries. |
+| Do bullets work? (3.5) | `2.61` bullets per article; same ROUGE-1 as a single summary (`10.80` vs `10.87`), best chrF++ (`25.77`). |
+| Should the noise-aware `10` replace `08`? | No: `+0.51` ROUGE-1 with the title, but more unsupported names (`2.6%` vs `0.5%`). |
+
+![Fair comparison](figures/summarization/fig6_fair_comparison.png)
+![Title dependence](figures/summarization/fig7_title_dependence.png)
+![Bullets and faithfulness](figures/summarization/fig8_bullets_and_faithfulness.png)
+
+**Updated bottleneck ranking:** task mismatch (title dependence) is confirmed as bottleneck 1. Truncation drops from 2 to minor for this adapter, since longer input did not help. The next fix is retraining without the title (not started). Figures are regenerated with `python scripts/summarization_figures.py`.

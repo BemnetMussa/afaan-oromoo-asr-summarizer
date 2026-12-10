@@ -239,7 +239,8 @@ Sagalee test ($n{=}1{,}178$) & WER & CER \\
 
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 XL-Sum test ($n{=}757$) & R-1 & R-2 & R-L & Copy \\
@@ -253,15 +254,15 @@ Title-copy baseline & \textbf{24.23} & \textbf{10.21} & \textbf{22.15} & --- \\
 \multicolumn{5}{@{}l}{\textit{Article only (broadcast setting)}} \\
 LoRA (08), 512 tokens & 11.32 & 2.97 & 9.74 & 55.5 \\
 LoRA (08), 1,024 tokens & 11.35 & 2.91 & 9.77 & 52.1 \\
-LoRA (08), ASR-style text & 10.87 & 2.67 & 9.37 & 45.6 \\
+LoRA (08), ASR-style & 10.87 & 2.67 & 9.37 & 45.6 \\
 LoRA (08), bullets & 10.80 & 2.44 & 8.60 & 47.8 \\
 Lead-1 baseline & 12.52 & 3.26 & 10.52 & --- \\
 Lead-2 baseline & 13.62 & 3.48 & 10.59 & --- \\
-mT5-base \citep{hasan2021xlsum} & 18.70 & 6.17 & 16.19 & --- \\
+mT5 \citep{hasan2021xlsum} & 18.70 & 6.17 & 16.19 & --- \\
 AfriTeVa V2 \citep{oladipo2023afriteva} & 18.5 & 6.1 & 16.0 & --- \\
-AfriTeVa V2 Large \citep{oladipo2024scaling} & \textbf{22.1} & \textbf{7.9} & \textbf{19.0} & --- \\
+AfriTeVa V2 L \citep{oladipo2024scaling} & \textbf{22.1} & \textbf{7.9} & \textbf{19.0} & --- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Summarization results (ROUGE, \%). Copy: share of summaries (for bullets, of bullets) whose words come more than 80\% from the opening of the source; human references: 0\%. All our rows use guarded decoding and the shipped pipeline code. Published rows use article text only.}
 \label{tab:sum}
 \end{table}

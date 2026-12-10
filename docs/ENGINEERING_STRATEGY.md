@@ -112,7 +112,7 @@ Because these datasets do not provide matched `(audio, transcript, summary)` tri
 | Whisper ASR | `whisper-small` + LoRA continued `checkpoint-1000` (`artifacts/models/whisper_lora_om_continued`), `language="so"`, `num_beams=4` | `26.54%` WER / `5.75%` CER (`Sagalee dev`, `n=2,387`); seen `25.01%`, unseen `30.73%`. `Sagalee test`: **`23.29%` / `5.13%`** | Decisions 14–15 |
 | mBART summarizer | `mbart_lora_om` (`08`), guarded decoding (`num_beams=4`, `no_repeat_ngram_size=3`, `repetition_penalty=1.2`) | `19.44` ROUGE-1 clean / `18.46` ASR-normalized (`XL-Sum test`) | Decisions 09–10 |
 
-`Sagalee test` was scored once in notebook 17 (Decision 15); it must not be used for further model selection.
+`Sagalee test` was scored once in notebook 17 (Decision 16); it must not be used for further model selection.
 
 ---
 

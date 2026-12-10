@@ -201,7 +201,7 @@ This log records every strategic choice, empirical observation, and pivot for **
 
 ---
 
-## Decision 15: Final `Sagalee test` Score (`17_whisper_test_eval`) — `23.29%` WER, Scored Once
+## Decision 16: Final `Sagalee test` Score (`17_whisper_test_eval`) — `23.29%` WER, Scored Once
 - **Setup:** Both adapters scored once on `Sagalee test` (`n=1,178`, `12,931` ref words, `8` speakers, `0` in train), same normalizer, greedy and `num_beams=4`. Sentence overlap with train: `999` seen, `7` near-duplicate, `172` unseen (`85%` seen vs. `78%` on dev). Results: [sagalee_test_final.json](../artifacts/metrics/whisper/sagalee_test_final.json), predictions: [sagalee_test_predictions.csv](../artifacts/metrics/whisper/sagalee_test_predictions.csv).
 
 | `Sagalee test` | WER | CER | Seen WER | Unseen WER |
