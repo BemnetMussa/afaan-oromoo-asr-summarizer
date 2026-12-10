@@ -1,0 +1,109 @@
+{
+  "comparison": "beam4 per-clip word errors, checkpoint-2000 vs continued checkpoint-1000 (Sagalee dev, n=2387)",
+  "clips": {
+    "same": 1155,
+    "improved": 861,
+    "worse": 371
+  },
+  "by_bucket": {
+    "seen_exact": {
+      "same": 961,
+      "improved": 652,
+      "worse": 259
+    },
+    "unseen": {
+      "improved": 204,
+      "same": 189,
+      "worse": 110
+    },
+    "near_duplicate": {
+      "worse": 2,
+      "same": 5,
+      "improved": 5
+    }
+  },
+  "largest_gains": [
+    {
+      "errors_removed": 7,
+      "utterance_id": "sagalee_SPKR067_102",
+      "bucket": "unseen",
+      "reference": "haa ta'u malee dhiibbaa mootummaan irrattii uumeen hiriirichi dhoorkamuu qindeessitoonni hiriirichaa ibsanii ture",
+      "ckpt2000_beam4": "haata'u malee dhiibbaa mootummaan irratti uumeen hiririchi dhorkamuu qindistoonni hiririchaa ibsa ni ture",
+      "continued_beam4": "haa ta'u malee dhiibbaa mootummaan irratti uumeen hiriirichi dhorkamuu qindeessitoonni hiriirichaa ibsanii ture"
+    },
+    {
+      "errors_removed": 7,
+      "utterance_id": "sagalee_SPKR114_105",
+      "bucket": "unseen",
+      "reference": "bara 2020 irraa kaasee mindaan hojjattootaa guyyoota 10 hanag 20 harkifatee kan kafalamuu ta'uu paartichi ibseera",
+      "ckpt2000_beam4": "kuma lamaaf diidama irra kaasee mindaan hojjettoota guyyoota kudhanii haga diidamaa harkeeffatee kan kaffalamu ta'uu paartiichibseera",
+      "continued_beam4": "wara 2020 irraa kaasee mindaan hojjattota guyyoota 10 haga 20 harkeeffatee kan kaffalamu ta'uu paartichi ibseera"
+    },
+    {
+      "errors_removed": 6,
+      "utterance_id": "sagalee_SPKR051_254",
+      "bucket": "seen_exact",
+      "reference": "anis maqaakoo itti himadheen dubbii ittaanuuf ijashee ilaale",
+      "ckpt2000_beam4": "kanis maqaa koo itti himadheen dubbii itti aanuuf ija ishee ilaale",
+      "continued_beam4": "kanis maqaakoo itti himadheen dubbii ittaanuuf ijashee ilaale"
+    },
+    {
+      "errors_removed": 6,
+      "utterance_id": "sagalee_SPKR067_226",
+      "bucket": "unseen",
+      "reference": "sinodoosii mana kiristaanaa ortodoksii tawaahidoo itoophiyaa abuuna peexiros finfinneedhaa gara ameerikaa imaluu hordofeeti",
+      "ckpt2000_beam4": "sinodoo si mana kiristiyaanaa ortodoksitawaa idoo itoophiyaa abuun aphee xiroo sinfinneedhaa gara ameerikaa imalu hordofeeti",
+      "continued_beam4": "sinodoosii mana kiristiyaanaa ortodoksii tawaahidoo itoophiyaa abuun aphee xiroos finfinneedhaa gara ameerikaa imaluu hordofeeti"
+    },
+    {
+      "errors_removed": 6,
+      "utterance_id": "sagalee_SPKR107_182",
+      "bucket": "seen_exact",
+      "reference": "wayyaaneefi baandota yoo argan bakka badhaanni jirutti deemsa miilaa fardaafii gaangeen odeeffannoo ittiin gahaa akka turaniidha",
+      "ckpt2000_beam4": "wayyaanifi baandota yoo arganon bakka badhaanni jirutti deemsamiilaaf hordaafi gaangeen waddeeffannoo itti hin ga'a akka turaniidha",
+      "continued_beam4": "wayyaaneefi baandota yoo argan bakka badhaanni jirutti deemsa miilaa fardaafi gaangeen odeeffannoo ittiin gaha akka turanidha"
+    }
+  ],
+  "largest_regressions": [
+    {
+      "errors_removed": -4,
+      "utterance_id": "sagalee_SPKR107_005",
+      "bucket": "seen_exact",
+      "reference": "isuma beekan dhugaa fi soba ta'uu mirkaneessuufi qabeenya fagootti argamu hiixatanii fudhachuuf harkaa fi miilla osoo hin taane sammuu diriirsu",
+      "ckpt2000_beam4": "isuma beekan dhugaafi soba ta'uu mirkaneessuuf qabeenya fagootti argamu hiixatanii fudhachuuf harkaaf miilla osoo hin taane saamuu diriirsu",
+      "continued_beam4": "isumaan beekan dhugaafi soba ta'uu mirkaneessuuf qabeenya fagootti argamu hiixatanii fudhachuuf harkaaf miilaa osoo hin ta'anis ammoo diriirsuu"
+    },
+    {
+      "errors_removed": -4,
+      "utterance_id": "sagalee_SPKR107_035",
+      "bucket": "seen_exact",
+      "reference": "hundumtuu madaallisaanii gadhiisanii manca an isaanitti fakkaata",
+      "ckpt2000_beam4": "hundumtuu madaalisaanii gadhiisanii manca'an isaan itti fakkaata",
+      "continued_beam4": "hundumtuu madaalli isaanii gadhii isaanii manca'an isaan itti fakkaatu"
+    },
+    {
+      "errors_removed": -4,
+      "utterance_id": "sagalee_SPKR107_248",
+      "bucket": "seen_exact",
+      "reference": "kun mataansaa namoonni liqeeffachuuf humna akka dhaban taasisa daldala dadhabsiisa haala kanaan diinagdee laaffisaa deema jedha ogeessi kun",
+      "ckpt2000_beam4": "kun mataansaa namoonni liqeeffachuuf humna akka dhaban taasisa daldala dadhabsiisa haala kanaan dinagdee laaffisaa deeman jedha ogeessi kun",
+      "continued_beam4": "kummataan isaa namootni liqeeffachuuf humni akka dhaban taasisa daldala dadhabsiisa haala kanaan dinagdee laaffisaa deeman jedha ogeessi kun"
+    },
+    {
+      "errors_removed": -7,
+      "utterance_id": "sagalee_SPKR107_188",
+      "bucket": "seen_exact",
+      "reference": "akkuma yunivarsitii galleen barattoota fireeshii yunivarsitii galan kana walitti qabee qo'achiisuu akka barumsarraa hin ari'amne baruumsaan cimsuu gorsuurratti yeroosaa dabarsa",
+      "ckpt2000_beam4": "akkuma yunivarsitii galleen barattoota fireeshii yunivarsitii galleen kanaa walitti qabee qochiisu akka barumsarraa hin ari'amne barumsaan cimsuu gorsuurratti yeroosaa dabarsa",
+      "continued_beam4": "akkuma yuunibarsitii galleen barattoota firaashii yuunibarsitii galleen kanaa walitti qabe qochiisu akka barumsaraa hin ari'amne barumsaan cimsu gorsuunirratti yeroosaa dabarsa"
+    },
+    {
+      "errors_removed": -8,
+      "utterance_id": "sagalee_SPKR071_120",
+      "bucket": "unseen",
+      "reference": "qabsoon oromoo hogganoonni mul'ata qaban hedduu baroota 1970mootafi 1980moota gara jalqabaa wareegamaan dhabuun jaarmayoonni qabsoo oromoo madda gandummaafi naannummaa ta'aa",
+      "ckpt2000_beam4": "fufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufufuf",
+      "continued_beam4": "meenyaa isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii isaanii"
+    }
+  ]
+}

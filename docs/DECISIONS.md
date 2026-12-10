@@ -141,3 +141,30 @@ This log records every strategic choice, empirical observation, and pivot for **
     3. Evaluation blind spots: only 10 of 757 predictions saved, weak faithfulness metric, no title-free or broadcast evaluation.
     4. Upstream ASR noise.
     5. Untested model choices (`sw_KE` proxy, LoRA capacity).
+
+---
+
+## Decision 14: Continued LoRA Training (`15_whisper_lora_continue`) — New Whisper Best `26.54%` Dev WER
+- **Setup:** Resumed `checkpoint-2000` for `+1,000` steps (same LoRA `r=16` on `q/k/v/out_proj`, effective batch `32`, `2× T4`). The original checkpoint had no optimizer state, so the LR restarted at the value the original schedule had reached (`3.51e-4`, `50` warm-up steps) and decayed linearly to `0`. Checkpoints every `250` steps were scored with greedy decoding on a fixed `300`-clip dev subset (`150` seen + `150` unseen sentences, all `12` speakers). The best checkpoint (`checkpoint-1000`) was then scored on the full `Sagalee dev` set. Training took `2 h 10 min`. Results: [continued_dev_results.json](../artifacts/metrics/whisper/continued_dev_results.json), per-clip predictions: [continued_dev_predictions.csv](../artifacts/metrics/whisper/continued_dev_predictions.csv), per-clip comparison: [continued_vs_ckpt2000_per_clip.json](../artifacts/metrics/whisper/continued_vs_ckpt2000_per_clip.json), adapter: `artifacts/models/whisper_lora_om_continued/`.
+
+| Full `Sagalee dev` WER | `checkpoint-2000` | Continued (`+1,000`) | Change |
+| :--- | :--- | :--- | :--- |
+| Overall, `num_beams=4` (`n=2,387`) | `29.57%` | **`26.54%`** | `-3.03` |
+| Overall CER, `num_beams=4` | `6.44%` | **`5.75%`** | `-0.69` |
+| Seen sentences, `num_beams=4` (`n=1,872`) | `28.27%` | `25.01%` | `-3.26` |
+| Unseen sentences, `num_beams=4` (`n=503`) | `33.14%` | `30.73%` | `-2.41` |
+| Overall, greedy | `32.14%` | `27.86%` | `-4.28` |
+| `Giddugala/Shawaa-Tuulama`, `num_beams=4` (`n=106`) | `45.64%` | `41.97%` | `-3.67` |
+| `Arsii-Baale`, `num_beams=4` (`n=26`) | `19.34%` | `19.89%` | `+0.55` (small sample) |
+| Vowel-length-only substitutions, `num_beams=4` | `1,058` | `1,053` | flat |
+
+![Continued training curves](figures/asr_research/fig5_continued_training_curves.png)
+![Before vs after](figures/asr_research/fig6_continued_before_after.png)
+
+- **Findings:**
+  1. **The gain is generalization, not memorization.** Unseen-sentence WER fell `2.41` pts, close to the seen-sentence gain (`3.26`). Per clip (beam 4): `861` improved, `371` got worse, `1,155` unchanged.
+  2. **Not converged.** Subset WER was still falling at the last checkpoint (`34.31 -> 30.63`), with LR already decayed to `0`. More training would likely help.
+  3. **Vowel length is untouched by more training.** About `1,050` vowel-length-only slips in both runs. The gain came from fewer other lexical substitutions. Vowel length needs a different fix (model capacity, data, or an LM).
+  4. Beam 4 still adds `~1.3` pts over greedy, less than before (`2.57`), as the model gets stronger.
+- **Decision:** New Whisper best configuration is **continued `checkpoint-1000` + `num_beams=4` (`26.54%` dev WER / `5.75%` CER)**. This closes LoRA-on-attention work for this architecture. Full fine-tuning of `whisper-small` is the next ASR step, deferred until after the proposal ([ENGINEERING_STRATEGY.md](ENGINEERING_STRATEGY.md), item 8).
+- **Limitation:** The step-0 subset WER (`34.31%`) differs from the full-dev number because it is a different, speaker-balanced subset; subset numbers are only for comparing checkpoints within this run. `Sagalee test` has not been re-scored with this adapter.

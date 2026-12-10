@@ -109,7 +109,7 @@ Because these datasets do not provide matched `(audio, transcript, summary)` tri
 
 | Component | Configuration | Score | Source |
 | :--- | :--- | :--- | :--- |
-| Whisper ASR | `whisper-small` + LoRA `checkpoint-2000`, `language="so"`, `num_beams=4` | `29.57%` WER / `6.44%` CER (`Sagalee dev`, `n=2,387`) | Decision 12 |
+| Whisper ASR | `whisper-small` + LoRA continued `checkpoint-1000` (`artifacts/models/whisper_lora_om_continued`), `language="so"`, `num_beams=4` | `26.54%` WER / `5.75%` CER (`Sagalee dev`, `n=2,387`); seen `25.01%`, unseen `30.73%` | Decision 14 |
 | mBART summarizer | `mbart_lora_om` (`08`), guarded decoding (`num_beams=4`, `no_repeat_ngram_size=3`, `repetition_penalty=1.2`) | `19.44` ROUGE-1 clean / `18.46` ASR-normalized (`XL-Sum test`) | Decisions 09–10 |
 
 Historical `Sagalee test` result (`27.77%` WER / `5.99%` CER, greedy) is preserved for final comparison only.
@@ -121,7 +121,7 @@ Historical `Sagalee test` result (`27.77%` WER / `5.99%` CER, greedy) is preserv
 1. ~~**Finish and evaluate Experiment 1**~~ (`10_mbart_noise_aware.ipynb`) — done, Decision 10.
 2. ~~**Fair `Sagalee dev` baseline**~~ (`11_whisper_dev_baseline.ipynb`) — done, Decision 11.
 3. ~~**W-Exp 1: beam-search diagnostic**~~ (`12_whisper_beam_eval.ipynb`) — done, Decision 12.
-4. **Run controlled Whisper training experiments** using `Sagalee dev` (`language="so"` bias test, LoRA capacity, convergence/LR), evaluated with `num_beams=4`, keeping `FLEURS` and broadcast long-form/VAD evaluations separate.
+4. ~~**Continued LoRA training**~~ (`15_whisper_lora_continue.ipynb`) — done, Decision 14 (`29.57% -> 26.54%`). Remaining controlled Whisper experiments: **Run controlled Whisper training experiments** using `Sagalee dev` (`language="so"` bias test, LoRA capacity, convergence/LR), evaluated with `num_beams=4`, keeping `FLEURS` and broadcast long-form/VAD evaluations separate.
 5. **Establish the broadcast evaluation baseline** (5–10 BBC/VOA clips with human-verified transcripts & independent reference summaries; Oracle vs. Cascade). Deferred until we have extracted more from existing `Sagalee` data.
 6. **Validate improvements** on the preserved `Sagalee test` results and the broadcast evaluation set.
 7. **Integrate and deploy** the validated models into `src/pipeline.py` and the Streamlit application (`app.py`), alongside all academic deliverables.

@@ -56,6 +56,7 @@ afaan-oromoo-asr-summarizer/
 │   │   └── cascade/                    # Whisper → mBART error & cascade audit
 │   ├── models/
 │   │   ├── whisper_lora_om/            # Stage 1 Whisper-small LoRA adapter (ckpt-2000)
+│   │   ├── whisper_lora_om_continued/  # Stage 1 adapter after +1,000 steps (current best, Decision 14)
 │   │   ├── mbart_lora_om/              # Stage 2 mBART-50 LoRA adapter (locked)
 │   │   └── mbart_noise_aware_om/       # Experiment 1 noise-aware mBART adapter (not adopted)
 │   ├── tensorboard/                    # Training curves
@@ -101,6 +102,29 @@ afaan-oromoo-asr-summarizer/
 ├── README.md
 └── requirements.txt
 ```
+
+### Notebooks
+
+Every notebook was run on Kaggle (2× T4).
+
+| Notebook | What it shows |
+| :--- | :--- |
+| [01_asr_eda](notebooks/01_asr_eda/01_asr_eda.ipynb) | Audio duration, splits & character audit |
+| [02_asr_data_prep](notebooks/02_asr_data_prep/02_asr_data_prep.ipynb) | Anomaly audit & Qubee cleaning |
+| [03_bpe_tokenizer](notebooks/03_bpe_tokenizer/03_bpe_tokenizer.ipynb) | Custom BPE & token fertility |
+| [04_whisper_baseline](notebooks/04_whisper_baseline/04_whisper_baseline.ipynb) | Zero-shot Whisper WER/CER |
+| [05_whisper_lora_finetune](notebooks/05_whisper_lora_finetune/05_whisper_lora_finetune.ipynb) | Whisper-small LoRA fine-tuning |
+| [05b_whisper_eval](notebooks/05b_whisper_eval/05b_whisper_eval.ipynb) | Fine-tuned Whisper test evaluation |
+| [06_summarization_eda_prep](notebooks/06_summarization_eda_prep/06_summarization_eda_prep.ipynb) | XL-Sum Oromo EDA & preprocessing |
+| [07_mbart_baseline](notebooks/07_mbart_baseline/07_mbart_baseline.ipynb) | Zero-shot mBART-50 summarization |
+| [08_mbart_lora_finetune](notebooks/08_mbart_lora_finetune/08_mbart_lora_finetune.ipynb) | mBART-50 LoRA fine-tuning |
+| [09_error_and_cascade_audit](notebooks/09_error_and_cascade_audit/09_error_and_cascade_audit.ipynb) | Whisper error taxonomy & cascade impact |
+| [10_mbart_noise_aware](notebooks/10_mbart_noise_aware/10_mbart_noise_aware.ipynb) | Noise-aware mBART training |
+| [11_whisper_dev_baseline](notebooks/11_whisper_dev_baseline/11_whisper_dev_baseline.ipynb) | Whisper on full Sagalee dev |
+| [12_whisper_beam_eval](notebooks/12_whisper_beam_eval/12_whisper_beam_eval.ipynb) | Beam-search decoding diagnostic |
+| [13_whisper_seen_unseen_eval](notebooks/13_whisper_seen_unseen_eval/13_whisper_seen_unseen_eval.ipynb) | Seen vs. unseen sentence WER |
+| [14_training_throughput_bench](notebooks/14_training_throughput_bench/14_training_throughput_bench.ipynb) | Multi-GPU throughput benchmark |
+| [15_whisper_lora_continue](notebooks/15_whisper_lora_continue/15_whisper_lora_continue.ipynb) | Continued LoRA training (current best, `26.54%` dev WER) |
 
 ---
 
