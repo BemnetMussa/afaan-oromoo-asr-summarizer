@@ -3,10 +3,9 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c.svg)](https://pytorch.org/)
 [![HuggingFace](https://img.shields.io/badge/🤗-Transformers%20%7C%20PEFT-yellow.svg)](https://huggingface.co/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B.svg)](https://streamlit.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-An end-to-end **Speech-to-Text (ASR) and Abstractive Summarization** pipeline for **Afaan Oromoo** radio and news broadcasts. The system transcribes broadcast audio with a LoRA-adapted **Whisper** model, applies **Qubee** orthographic normalization, and generates concise bulleted summaries using **mBART-50**, served through an interactive **Streamlit** dashboard.
+An end-to-end **Speech-to-Text (ASR) and Abstractive Summarization** pipeline for **Afaan Oromoo** radio and news broadcasts. The system transcribes broadcast audio with a LoRA-adapted **Whisper** model, applies **Qubee** orthographic normalization, and generates concise bulleted summaries using **mBART-50**. The whole chain runs from one entry point, `src/pipeline.py`.
 
 ---
 
@@ -28,15 +27,21 @@ Broadcast Audio (.wav / .mp3)
    • Unify hudhaa apostrophes (' / ’ / ` / ʼ → ')
    • Preserve phonemic vowel length (aa, ee, ii, oo, uu) & gemination
    • Strip URLs, HTML, and non-speech broadcast tags
+   • Code-switching: Ethiopic punctuation mapped, Ge'ez-script words
+     transliterated to Qubee, English loanwords kept
        │
        ▼
 [4. Abstractive Summarization — mBART-50 + PEFT/LoRA]
-   • Fine-tuned on csebuetnlp/xlsum (oromo) → concise bulleted summaries
+   • Fine-tuned on csebuetnlp/xlsum (oromo)
+   • Transcript split into ≤400-token windows → one bullet per window,
+     near-duplicate bullets removed
        │
        ▼
-[5. Interactive Dashboard — Streamlit]
-   • Live transcription, raw vs. normalized diff, bulleted summary & tokenizer view
+[Output — src/pipeline.py]
+   • Transcript, bulleted summary, script check and per-stage timings
 ```
+
+No live web app is part of this project; the pipeline is run from Python or a notebook.
 
 ---
 
@@ -82,11 +87,16 @@ afaan-oromoo-asr-summarizer/
 │   ├── 12_whisper_beam_eval/           # Beam-search decoding diagnostic
 │   ├── 13_whisper_seen_unseen_eval/    # Seen vs. unseen sentence evaluation
 │   ├── 14_training_throughput_bench/   # Multi-GPU training throughput benchmark
-│   └── 15_whisper_lora_continue/       # Continued Whisper LoRA training
+│   ├── 15_whisper_lora_continue/       # Continued Whisper LoRA training
+│   └── 16_summarizer_honest_eval/      # Title/no-title, 512/1024, bullets, entity metric, end-to-end run
+├── scripts/
+│   └── normalization_demo.py           # Raw vs. normalized text demo (CLI + CSV/PNG examples)
 ├── src/
 │   ├── __init__.py
 │   ├── audio.py                        # 16 kHz mono resampling & ≤30s chunking
-│   └── normalize.py                    # Qubee normalizer (text & ASR scoring modes)
+│   ├── normalize.py                    # Qubee normalizer (text & ASR modes, code-switching)
+│   ├── pipeline.py                     # Audio → Whisper → normalize → bulleted mBART summary
+│   └── summary_metrics.py              # Entity faithfulness metric & manual-audit sheet
 ├── LICENSE
 ├── README.md
 └── requirements.txt
@@ -135,4 +145,22 @@ print(normalize_qubee_text(raw))
 
 print(normalize_qubee_asr(raw))
 # -> ka'uun fi danda'an addunyaa
+```
+
+### Example: Raw vs. Normalized Demo
+
+```bash
+python scripts/normalization_demo.py "ሰዓት 3:00 [muuziqaa] Ka’uun fi dandaʼan"
+python scripts/normalization_demo.py --examples docs/figures/normalization
+```
+
+### Example: Audio → Bulleted Summary
+
+```python
+from src.pipeline import OromoBroadcastPipeline
+
+pipe = OromoBroadcastPipeline("artifacts/models/whisper_lora_om", "artifacts/models/mbart_lora_om")
+result = pipe.run("broadcast.wav")
+print(result.transcript)
+print(result.summary)   # one "• " bullet per transcript window
 ```

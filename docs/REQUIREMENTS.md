@@ -38,11 +38,17 @@ Every group must implement and deliver an end-to-end practical NLP pipeline cove
 ## 3. Final Demonstration & Evaluation Checklist (Grading Day)
 During the final presentation, the teacher requires every group to **demonstrate these live artifacts**:
 
-- [ ] **1. Data Pipeline Demo:** Live/visible **raw vs. normalized/cleaned text** comparison (showing Qubee normalization & noise stripping in action).
-- [ ] **2. Subword Tokenizer:** Visualizing **token splits on complex Afaan Oromoo words** (custom BPE vs. pre-trained backbones).
-- [ ] **3. Training Logs:** **TensorBoard** (or Weights & Biases) training & validation loss curves from fine-tuning.
-- [ ] **4. Quantitative & Qualitative Evaluation:** Reported WER/CER, ROUGE/BLEU/chrF++ scores, and morphological error analysis.
+- [x] **1. Data Pipeline Demo:** Live/visible **raw vs. normalized/cleaned text** comparison (showing Qubee normalization & noise stripping in action).
+  - Live: `python scripts/normalization_demo.py "<any text>"` prints raw, display-mode and ASR-mode text plus any non-Latin tokens.
+  - Prepared: [`figures/normalization/normalization_examples.png`](./figures/normalization/normalization_examples.png) (10 verbatim Sagalee / XL-Sum snippets and 1 synthetic broadcast-tag row).
+- [x] **2. Subword Tokenizer:** Visualizing **token splits on complex Afaan Oromoo words** (custom BPE vs. pre-trained backbones).
+  - `notebooks/03_bpe_tokenizer/` and `artifacts/tokenizers/afaan_oromoo_bpe_12k.json`.
+- [x] **3. Training Logs:** **TensorBoard** (or Weights & Biases) training & validation loss curves from fine-tuning.
+  - `artifacts/tensorboard/{whisper_lora,mbart_lora,mbart_noise_aware}`; `tensorboard --logdir artifacts/tensorboard`.
+- [x] **4. Quantitative & Qualitative Evaluation:** Reported WER/CER, ROUGE/BLEU/chrF++ scores, and morphological error analysis.
+  - ASR: [`ASR_RESEARCH_ANALYSIS.md`](./ASR_RESEARCH_ANALYSIS.md). Summarization: [`SUMMARIZATION_ANALYSIS.md`](./SUMMARIZATION_ANALYSIS.md) and `notebooks/16_summarizer_honest_eval/`.
 - [ ] **5. Live Application:** Fully interactive **Streamlit UI** for real-time instructor testing (upload/select broadcast audio $\rightarrow$ transcript $\rightarrow$ concise bulleted summary).
+  - **Not built, by decision.** The same audio → transcript → bulleted summary chain runs through `OromoBroadcastPipeline` in `src/pipeline.py`, demonstrated end to end in notebook 16.
 
 ---
 
