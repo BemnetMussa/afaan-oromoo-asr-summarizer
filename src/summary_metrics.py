@@ -101,6 +101,34 @@ def lead_copy_pct(sources: Sequence[str], summaries: Sequence[str], lead_chars: 
     return round(100 * hits / max(1, len(summaries)), 2)
 
 
+def bullet_repeat_3gram_pct(bullets_per_doc: Sequence[Sequence[str]]) -> float:
+    """Share of bullets that repeat a word trigram inside themselves.
+
+    A name recurring across bullets is normal, so repetition is counted per bullet.
+    """
+    return repeat_3gram_pct([b for bullets in bullets_per_doc for b in bullets])
+
+
+def bullet_lead_copy_pct(
+    windows_per_doc: Sequence[Sequence[str]],
+    bullets_per_doc: Sequence[Sequence[str]],
+    lead_chars: int = 300,
+    threshold: float = 0.8,
+) -> float:
+    """Share of bullets whose words come >``threshold`` from the opening of any window of their document.
+
+    De-duplication can drop bullets, so bullets are not paired with windows by position.
+    """
+    hits = total = 0
+    for windows, bullets in zip(windows_per_doc, bullets_per_doc):
+        leads = [set(normalize_qubee_asr(w[:lead_chars]).split()) for w in windows]
+        for b in bullets:
+            words = set(normalize_qubee_asr(b).split())
+            total += 1
+            hits += bool(words) and any(len(words & lead) / len(words) > threshold for lead in leads)
+    return round(100 * hits / max(1, total), 2)
+
+
 def audit_sample(
     ids: Sequence[str],
     sources: Sequence[str],
