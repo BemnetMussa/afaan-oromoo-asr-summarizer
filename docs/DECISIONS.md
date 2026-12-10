@@ -168,3 +168,52 @@ This log records every strategic choice, empirical observation, and pivot for **
   4. Beam 4 still adds `~1.3` pts over greedy, less than before (`2.57`), as the model gets stronger.
 - **Decision:** New Whisper best configuration is **continued `checkpoint-1000` + `num_beams=4` (`26.54%` dev WER / `5.75%` CER)**. This closes LoRA-on-attention work for this architecture. Full fine-tuning of `whisper-small` is the next ASR step, deferred until after the proposal ([ENGINEERING_STRATEGY.md](ENGINEERING_STRATEGY.md), item 8).
 - **Limitation:** The step-0 subset WER (`34.31%`) differs from the full-dev number because it is a different, speaker-balanced subset; subset numbers are only for comparing checkpoints within this run. `Sagalee test` has not been re-scored with this adapter.
+
+## Decision 15: Honest Summarizer Evaluation (`16_summarizer_honest_eval`) — Title-Free ROUGE-1 Is `11.32`, Below Lead-1
+- **Setup:** No training. Six conditions on the full `XL-Sum` Oromo test split (`n=757`), all with guarded decoding (`num_beams=4`, `no_repeat_ngram_size=3`, `repetition_penalty=1.2`, `max_new_tokens=96`), using the shipped code in `src/` at commit `8a4e9c6`. Faithfulness uses the new entity metric in `src/summary_metrics.py` (capitalised-word runs, supported if any word shares a 5-letter prefix with the source). For bullets, copying and repetition are measured per bullet (a name recurring across bullets is not repetition; a bullet is a copy if >80% of its words come from the opening of any chunk). Results: [honest_eval_results.json](../artifacts/metrics/mbart/honest_eval_results.json), all predictions and chunks: [honest_eval_predictions.csv](../artifacts/metrics/mbart/honest_eval_predictions.csv), 50-row manual audit sheet: [faithfulness_audit_sheet.csv](../artifacts/metrics/mbart/faithfulness_audit_sheet.csv), end-to-end run: [e2e_demo_result.json](../artifacts/metrics/cascade/e2e_demo_result.json). Figures: `scripts/summarization_figures.py`.
+
+| `XL-Sum` test (`n=757`) | ROUGE-1 / 2 / L | chrF++ | Words | Copies opening | Summaries with unsupported name |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| A. `08`, title + article, 512 tok (old protocol) | `19.46` / `7.39` / `17.69` | `24.43` | `12.0` | `12.6%` | `0.5%` |
+| **B. `08`, article only, 512 tok** | **`11.32` / `2.97` / `9.74`** | `21.83` | `14.7` | `55.5%` | `1.5%` |
+| C. `08`, article only, 1,024 tok | `11.35` / `2.91` / `9.77` | `21.45` | `14.3` | `52.1%` | `1.6%` |
+| D. `08`, ASR-style article (lowercase, no punctuation) | `10.87` / `2.67` / `9.37` | `20.71` | `14.6` | `45.6%` | `2.6%` |
+| E. `08`, ASR-style article → bullets (pipeline) | `10.80` / `2.44` / `8.60` | **`25.77`** | `38.8` | `47.8%` of bullets | `6.1%` |
+| A10. Noise-aware `10`, title + article | `19.97` / `7.55` / `17.97` | `24.76` | `12.0` | `9.8%` | `2.6%` |
+| Lead-1 / Lead-2 (first sentence(s), Decision 13) | `12.52` / `13.62` ROUGE-1 | — | — | — | — |
+| Human reference summaries | — | — | `19.3` | `0%` | `20.9%` |
+| Published, article only: mT5-base / AfriTeVa V2 Large | `18.70` / `22.1` ROUGE-1 | — | — | — | — |
+
+![Fair comparison](figures/summarization/fig6_fair_comparison.png)
+![Title dependence](figures/summarization/fig7_title_dependence.png)
+![Bullets and faithfulness](figures/summarization/fig8_bullets_and_faithfulness.png)
+
+- **Findings:**
+  1. **The old `19.44` came from the title.** Condition A reproduces it (`19.46`). Without the title the score falls to `11.32`, below copying the first sentence (`12.52`) and far below published article-only models (`18.5`–`22.1`).
+  2. **Without the title, the model copies.** `55.5%` of title-free summaries take >80% of their words from the first 300 characters, against `0%` for the human references.
+  3. **Longer input does not help this adapter.** 1,024 tokens scores the same as 512 (`11.35` vs `11.32`); it was trained on 512-token inputs that started with the title.
+  4. **Pipeline bullets match single summaries on ROUGE and beat them on chrF++.** `2.61` bullets per article on average (`17.7%` get one bullet); the best single bullet averages `13.44` ROUGE-1.
+  5. **Unsupported names are rare** (`0.5`–`6.1%` of summaries, against `20.9%` for references), largely because the model copies. The lowercase ASR-style conditions hide some names, so their rates are lower bounds.
+  6. **Decision 10 re-check:** the noise-aware `10` adapter is `+0.51` ROUGE-1 over `08` with title, but has more summaries with an unsupported name (`2.6%` vs `0.5%`). Neither condition reflects broadcast use (both take the title), so `08` stays the default; the difference is too small to justify a switch.
+  7. **End to end:** `24` concatenated `Sagalee dev` clips (`215 s` of audio) → `28.31%` transcript WER → `3` bullets, in `12.4 s` ASR + `1.8 s` summarization on a T4.
+- **Decision:** Report **`11.32` ROUGE-1 (article only)** as the summarizer's headline score, with the title-fed `19.46` shown only for comparison with earlier work. Keep `08` + guarded decoding + chunked bullets in the pipeline. The fix is retraining without the title (Decision 13 bottleneck 1), not longer inputs or the noise-aware data; not started.
+- **Limitation:** The test set is written news with one-sentence references, not broadcasts. The entity metric is a heuristic; the 50-row audit sheet has not been labelled yet.
+
+---
+
+## Decision 15: Final `Sagalee test` Score (`17_whisper_test_eval`) — `23.29%` WER, Scored Once
+- **Setup:** Both adapters scored once on `Sagalee test` (`n=1,178`, `12,931` ref words, `8` speakers, `0` in train), same normalizer, greedy and `num_beams=4`. Sentence overlap with train: `999` seen, `7` near-duplicate, `172` unseen (`85%` seen vs. `78%` on dev). Results: [sagalee_test_final.json](../artifacts/metrics/whisper/sagalee_test_final.json), predictions: [sagalee_test_predictions.csv](../artifacts/metrics/whisper/sagalee_test_predictions.csv).
+
+| `Sagalee test` | WER | CER | Seen WER | Unseen WER |
+| :--- | :--- | :--- | :--- | :--- |
+| `checkpoint-2000`, greedy | `27.77%` | `5.99%` | `26.72%` | `32.11%` |
+| `checkpoint-2000`, beam 4 | `25.92%` | `5.50%` | `24.73%` | `30.83%` |
+| Continued, greedy | `24.29%` | `5.33%` | `23.11%` | `29.09%` |
+| **Continued, beam 4** | **`23.29%`** | **`5.13%`** | `22.20%` | `27.77%` |
+
+- **Findings:**
+  1. Re-scoring `checkpoint-2000` reproduces Decision 06 exactly (`27.77%` / `5.99%`), so the protocol is unchanged.
+  2. The dev ranking holds on test: continued + beam 4 is best; total gain over the original greedy result is `-4.48` pts.
+  3. **Dialect results are speaker effects.** Each test dialect comes from 1–5 speakers. `Giddugala/Shawaa-Tuulama` is the hardest dev dialect (`41.97%`) but the easiest on test (`16.18%`, one speaker, `213` clips). No dialect conclusion is drawn.
+  4. Vowel-length-only slips remain `~30%` of 1-to-1 substitutions (`447` of `1,486`).
+- **Decision:** Report **`23.29%` WER / `5.13%` CER** as the final `Sagalee test` result for Whisper-small + LoRA. `Sagalee test` is now spent for this architecture; future comparisons (full fine-tuning, MMS-1B) select on `Sagalee dev` and are scored on test once at the end.

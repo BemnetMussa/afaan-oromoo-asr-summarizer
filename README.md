@@ -89,8 +89,13 @@ afaan-oromoo-asr-summarizer/
 │   ├── 13_whisper_seen_unseen_eval/    # Seen vs. unseen sentence evaluation
 │   ├── 14_training_throughput_bench/   # Multi-GPU training throughput benchmark
 │   ├── 15_whisper_lora_continue/       # Continued Whisper LoRA training
-│   └── 16_summarizer_honest_eval/      # Title/no-title, 512/1024, bullets, entity metric, end-to-end run
+│   ├── 16_summarizer_honest_eval/      # Title/no-title, 512/1024, bullets, entity metric, end-to-end run
+│   ├── 17_whisper_test_eval/           # One-time Sagalee test scoring of the final Whisper adapter
+│   └── 18_mms_zero_shot_eval/          # Architecture comparison: MMS-1B (orm) zero-shot on Sagalee dev (prepared)
+├── paper/                              # Research paper (LaTeX, ACL format): main.tex, references.bib, main.pdf
 ├── scripts/
+│   ├── build_nb17.py                   # Builds notebook 17 from notebook 13's cells
+│   ├── build_nb18.py                   # Builds notebook 18 from notebook 13's cells
 │   └── normalization_demo.py           # Raw vs. normalized text demo (CLI + CSV/PNG examples)
 ├── src/
 │   ├── __init__.py
@@ -143,6 +148,7 @@ Every notebook was run on Kaggle (2× T4).
 | Whisper-small (Zero-Shot) | `Sagalee` test (`n=1,178`) | WER / CER | **236.00%** / **102.84%** *(script mismatch)* |
 | Whisper-small (Zero-Shot) | `FLEURS` `om_et` test (`n=41`) | WER / CER | **150.42%** / **86.62%** *(script mismatch)* |
 | Whisper-small + LoRA (`ckpt-2000`) | `Sagalee` test (`n=1,178`) | WER / CER | **27.77%** / **5.99%** |
+| Whisper-small + LoRA (continued, 4 beams, current best) | `Sagalee` test (`n=1,178`) | WER / CER | **23.29%** / **5.13%** |
 | Whisper-small + LoRA (`ckpt-2000`) | `FLEURS` `om_et` test (`n=41`) | WER / CER | **68.68%** / **19.66%** |
 | mBART-50 (Zero-Shot, Clean) | `XL-Sum` `oromo` test (`n=757`) | ROUGE-1 / ROUGE-L / chrF++ | 0.55 / 0.54 / 8.73 |
 | mBART-50 + LoRA (Clean) | `XL-Sum` `oromo` test (`n=757`) | ROUGE-1 / ROUGE-L / chrF++ | **18.04** / **16.32** / **23.53** |

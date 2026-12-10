@@ -1,0 +1,1862 @@
+{
+  "experiment": "Final Sagalee test evaluation: checkpoint-2000 vs continued adapter (Decision 14)",
+  "dataset": "turiabu/Sagalee (test, n=1178)",
+  "bucket_definition": "seen_exact: normalized transcript in train; near_duplicate: word-set Jaccard >= 0.8 with a train sentence; unseen: otherwise",
+  "bucket_counts": {
+    "seen_exact": 999,
+    "unseen": 172,
+    "near_duplicate": 7
+  },
+  "test_speakers": 8,
+  "test_speakers_also_in_train": 0,
+  "runtime_sec": {
+    "ckpt2000_greedy": 204.2,
+    "ckpt2000_beam4": 495.0,
+    "continued_greedy": 207.4,
+    "continued_beam4": 511.2
+  },
+  "ckpt2000": {
+    "overall": {
+      "greedy": {
+        "n": 1178,
+        "wer_pct": 27.77,
+        "cer_pct": 5.99,
+        "spaceless_cer_pct": 5.81,
+        "repeat_3gram_pct": 0.68,
+        "hits": 9733,
+        "substitutions": 2942,
+        "deletions": 256,
+        "insertions": 393,
+        "total_ref_words": 12931,
+        "1to1_sub_breakdown": {
+          "vowel_length_only": 485,
+          "gemination_only": 62,
+          "hudhaa_only": 8,
+          "other_lexical_sub": 1042
+        },
+        "hin_negation_errors": {
+          "hin_prefix_del_subs": 15,
+          "hin_standalone_deletions": 6,
+          "total_hin_deletions": 21
+        },
+        "dialect_breakdown": {
+          "Wallagga-Maccaa": {
+            "n": 536,
+            "wer_pct": 26.69,
+            "cer_pct": 5.22
+          },
+          "Arsii-Baale": {
+            "n": 429,
+            "wer_pct": 31.68,
+            "cer_pct": 7.75
+          },
+          "Giddugala/Shawaa-Tuulama": {
+            "n": 213,
+            "wer_pct": 21.35,
+            "cer_pct": 3.84
+          }
+        },
+        "top_20_substitutions": [
+          [
+            "keessa -> keessaa",
+            7
+          ],
+          [
+            "tahe -> ta'e",
+            6
+          ],
+          [
+            "keessaa -> keessa",
+            5
+          ],
+          [
+            "jiruu -> jiru",
+            4
+          ],
+          [
+            "hintaane -> taane",
+            4
+          ],
+          [
+            "irraa -> irra",
+            4
+          ],
+          [
+            "yookiin -> ykn",
+            4
+          ],
+          [
+            "wanti -> waanti",
+            3
+          ],
+          [
+            "ala -> alaa",
+            3
+          ],
+          [
+            "haa -> haata'u",
+            3
+          ],
+          [
+            "tahu -> ta'u",
+            3
+          ],
+          [
+            "kanaa -> kana",
+            3
+          ],
+          [
+            "waraanaa -> waraana",
+            3
+          ],
+          [
+            "misoomaa -> misooma",
+            3
+          ],
+          [
+            "dinagdee -> diinagdee",
+            3
+          ],
+          [
+            "hinjiru -> jiru",
+            3
+          ],
+          [
+            "maree -> marii",
+            3
+          ],
+          [
+            "tokkoo -> tokko",
+            3
+          ],
+          [
+            "omisha -> oomisha",
+            2
+          ],
+          [
+            "miidhaa -> meethaa",
+            2
+          ]
+        ]
+      },
+      "beam4": {
+        "n": 1178,
+        "wer_pct": 25.92,
+        "cer_pct": 5.5,
+        "spaceless_cer_pct": 5.39,
+        "repeat_3gram_pct": 0.68,
+        "hits": 9932,
+        "substitutions": 2758,
+        "deletions": 241,
+        "insertions": 353,
+        "total_ref_words": 12931,
+        "1to1_sub_breakdown": {
+          "vowel_length_only": 492,
+          "gemination_only": 67,
+          "hudhaa_only": 6,
+          "other_lexical_sub": 1030
+        },
+        "hin_negation_errors": {
+          "hin_prefix_del_subs": 16,
+          "hin_standalone_deletions": 7,
+          "total_hin_deletions": 23
+        },
+        "dialect_breakdown": {
+          "Wallagga-Maccaa": {
+            "n": 536,
+            "wer_pct": 24.65,
+            "cer_pct": 4.77
+          },
+          "Arsii-Baale": {
+            "n": 429,
+            "wer_pct": 29.75,
+            "cer_pct": 7.16
+          },
+          "Giddugala/Shawaa-Tuulama": {
+            "n": 213,
+            "wer_pct": 20.23,
+            "cer_pct": 3.46
+          }
+        },
+        "top_20_substitutions": [
+          [
+            "keessa -> keessaa",
+            7
+          ],
+          [
+            "tahe -> ta'e",
+            6
+          ],
+          [
+            "jiruu -> jiru",
+            4
+          ],
+          [
+            "wanti -> waanti",
+            4
+          ],
+          [
+            "hintaane -> taane",
+            4
+          ],
+          [
+            "irraa -> irra",
+            4
+          ],
+          [
+            "maree -> marii",
+            4
+          ],
+          [
+            "yookiin -> ykn",
+            4
+          ],
+          [
+            "keessaa -> keessa",
+            4
+          ],
+          [
+            "taha -> ta'a",
+            3
+          ],
+          [
+            "ala -> alaa",
+            3
+          ],
+          [
+            "haa -> haata'u",
+            3
+          ],
+          [
+            "tahu -> ta'u",
+            3
+          ],
+          [
+            "kanaa -> kana",
+            3
+          ],
+          [
+            "waraanaa -> waraana",
+            3
+          ],
+          [
+            "dinagdee -> diinagdee",
+            3
+          ],
+          [
+            "hinjiru -> jiru",
+            3
+          ],
+          [
+            "omisha -> oomisha",
+            2
+          ],
+          [
+            "miidhaa -> meethaa",
+            2
+          ],
+          [
+            "nama -> namaa",
+            2
+          ]
+        ]
+      }
+    },
+    "by_bucket": {
+      "seen_exact": {
+        "greedy": {
+          "n": 999,
+          "wer_pct": 26.72,
+          "cer_pct": 5.69,
+          "spaceless_cer_pct": 5.48,
+          "repeat_3gram_pct": 0.6,
+          "hits": 7813,
+          "substitutions": 2233,
+          "deletions": 189,
+          "insertions": 313,
+          "total_ref_words": 10235,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 394,
+            "gemination_only": 43,
+            "hudhaa_only": 6,
+            "other_lexical_sub": 808
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 7,
+            "hin_standalone_deletions": 4,
+            "total_hin_deletions": 11
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 471,
+              "wer_pct": 26.1,
+              "cer_pct": 5.12
+            },
+            "Arsii-Baale": {
+              "n": 344,
+              "wer_pct": 30.05,
+              "cer_pct": 7.23
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 184,
+              "wer_pct": 20.97,
+              "cer_pct": 3.78
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "keessa -> keessaa",
+              7
+            ],
+            [
+              "jiruu -> jiru",
+              4
+            ],
+            [
+              "tahe -> ta'e",
+              4
+            ],
+            [
+              "keessaa -> keessa",
+              4
+            ],
+            [
+              "ala -> alaa",
+              3
+            ],
+            [
+              "kanaa -> kana",
+              3
+            ],
+            [
+              "hinjiru -> jiru",
+              3
+            ],
+            [
+              "tokkoo -> tokko",
+              3
+            ],
+            [
+              "irraa -> irra",
+              3
+            ],
+            [
+              "omisha -> oomisha",
+              2
+            ],
+            [
+              "miidhaa -> meethaa",
+              2
+            ],
+            [
+              "wanti -> waanti",
+              2
+            ],
+            [
+              "taha -> ta'a",
+              2
+            ],
+            [
+              "nama -> namaa",
+              2
+            ],
+            [
+              "ittiin -> hin",
+              2
+            ],
+            [
+              "siyaasaa -> siyaasa",
+              2
+            ],
+            [
+              "nageenyaa -> nageenya",
+              2
+            ],
+            [
+              "aadaa -> aadaafi",
+              2
+            ],
+            [
+              "qeeqaa -> qeeqa",
+              2
+            ],
+            [
+              "dhiheessuun -> dhiyeessuun",
+              2
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 999,
+          "wer_pct": 24.73,
+          "cer_pct": 5.24,
+          "spaceless_cer_pct": 5.1,
+          "repeat_3gram_pct": 0.6,
+          "hits": 7985,
+          "substitutions": 2071,
+          "deletions": 179,
+          "insertions": 281,
+          "total_ref_words": 10235,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 397,
+            "gemination_only": 49,
+            "hudhaa_only": 4,
+            "other_lexical_sub": 796
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 8,
+            "hin_standalone_deletions": 5,
+            "total_hin_deletions": 13
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 471,
+              "wer_pct": 23.98,
+              "cer_pct": 4.64
+            },
+            "Arsii-Baale": {
+              "n": 344,
+              "wer_pct": 28.02,
+              "cer_pct": 6.79
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 184,
+              "wer_pct": 19.43,
+              "cer_pct": 3.38
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "keessa -> keessaa",
+              7
+            ],
+            [
+              "jiruu -> jiru",
+              4
+            ],
+            [
+              "tahe -> ta'e",
+              4
+            ],
+            [
+              "wanti -> waanti",
+              3
+            ],
+            [
+              "ala -> alaa",
+              3
+            ],
+            [
+              "kanaa -> kana",
+              3
+            ],
+            [
+              "hinjiru -> jiru",
+              3
+            ],
+            [
+              "maree -> marii",
+              3
+            ],
+            [
+              "keessaa -> keessa",
+              3
+            ],
+            [
+              "irraa -> irra",
+              3
+            ],
+            [
+              "omisha -> oomisha",
+              2
+            ],
+            [
+              "miidhaa -> meethaa",
+              2
+            ],
+            [
+              "taha -> ta'a",
+              2
+            ],
+            [
+              "nama -> namaa",
+              2
+            ],
+            [
+              "ittiin -> hin",
+              2
+            ],
+            [
+              "siyaasaa -> siyaasa",
+              2
+            ],
+            [
+              "aadaa -> aadaafi",
+              2
+            ],
+            [
+              "qeeqaa -> qeeqa",
+              2
+            ],
+            [
+              "dhiheessuun -> dhiyeessuun",
+              2
+            ],
+            [
+              "bahi -> bahe",
+              2
+            ]
+          ]
+        }
+      },
+      "near_duplicate": {
+        "greedy": {
+          "n": 7,
+          "wer_pct": 23.68,
+          "cer_pct": 5.7,
+          "spaceless_cer_pct": 5.58,
+          "repeat_3gram_pct": 0.0,
+          "hits": 88,
+          "substitutions": 21,
+          "deletions": 5,
+          "insertions": 1,
+          "total_ref_words": 114,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 2,
+            "gemination_only": 1,
+            "hudhaa_only": 0,
+            "other_lexical_sub": 9
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 0,
+            "hin_standalone_deletions": 0,
+            "total_hin_deletions": 0
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 3,
+              "wer_pct": 14.29,
+              "cer_pct": 2.82
+            },
+            "Arsii-Baale": {
+              "n": 3,
+              "wer_pct": 32.69,
+              "cer_pct": 9.87
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 1,
+              "wer_pct": 20.0,
+              "cer_pct": 1.37
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "dambii -> dambiifi",
+              1
+            ],
+            [
+              "kanaa -> kanaafi",
+              1
+            ],
+            [
+              "qabaachuusaanii -> isaanii",
+              1
+            ],
+            [
+              "ta'ee -> ta'e",
+              1
+            ],
+            [
+              "mijeesuudhaan -> mijeessuudhaan",
+              1
+            ],
+            [
+              "kaasisetti -> kaasiseetti",
+              1
+            ],
+            [
+              "kudhan -> 10",
+              1
+            ],
+            [
+              "mana -> manuu",
+              1
+            ],
+            [
+              "6 -> jaha",
+              1
+            ],
+            [
+              "2005 -> 2015",
+              1
+            ],
+            [
+              "eegalee -> eegaliin",
+              1
+            ],
+            [
+              "oolu -> oolta'a",
+              1
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 7,
+          "wer_pct": 21.93,
+          "cer_pct": 4.92,
+          "spaceless_cer_pct": 4.82,
+          "repeat_3gram_pct": 0.0,
+          "hits": 90,
+          "substitutions": 20,
+          "deletions": 4,
+          "insertions": 1,
+          "total_ref_words": 114,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 2,
+            "gemination_only": 1,
+            "hudhaa_only": 0,
+            "other_lexical_sub": 9
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 0,
+            "hin_standalone_deletions": 0,
+            "total_hin_deletions": 0
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 3,
+              "wer_pct": 14.29,
+              "cer_pct": 2.82
+            },
+            "Arsii-Baale": {
+              "n": 3,
+              "wer_pct": 28.85,
+              "cer_pct": 8.1
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 1,
+              "wer_pct": 20.0,
+              "cer_pct": 1.37
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "dambii -> dambiifi",
+              1
+            ],
+            [
+              "kanaa -> kanaafi",
+              1
+            ],
+            [
+              "qabaachuusaanii -> isaanii",
+              1
+            ],
+            [
+              "ta'ee -> ta'e",
+              1
+            ],
+            [
+              "mijeesuudhaan -> mijeessuudhaan",
+              1
+            ],
+            [
+              "kaasisetti -> kaasiseetti",
+              1
+            ],
+            [
+              "kudhan -> 10",
+              1
+            ],
+            [
+              "duuluuf -> duuluufi",
+              1
+            ],
+            [
+              "6 -> jaha",
+              1
+            ],
+            [
+              "2005 -> 2015",
+              1
+            ],
+            [
+              "eegalee -> eegaliin",
+              1
+            ],
+            [
+              "oolu -> oolta'a",
+              1
+            ]
+          ]
+        }
+      },
+      "unseen": {
+        "greedy": {
+          "n": 172,
+          "wer_pct": 32.11,
+          "cer_pct": 7.15,
+          "spaceless_cer_pct": 7.06,
+          "repeat_3gram_pct": 1.16,
+          "hits": 1832,
+          "substitutions": 688,
+          "deletions": 62,
+          "insertions": 79,
+          "total_ref_words": 2582,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 89,
+            "gemination_only": 18,
+            "hudhaa_only": 2,
+            "other_lexical_sub": 225
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 8,
+            "hin_standalone_deletions": 2,
+            "total_hin_deletions": 10
+          },
+          "dialect_breakdown": {
+            "Arsii-Baale": {
+              "n": 82,
+              "wer_pct": 36.67,
+              "cer_pct": 9.2
+            },
+            "Wallagga-Maccaa": {
+              "n": 62,
+              "wer_pct": 30.25,
+              "cer_pct": 5.81
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 28,
+              "wer_pct": 22.93,
+              "cer_pct": 4.15
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "hintaane -> taane",
+              3
+            ],
+            [
+              "hundaa -> hunda",
+              2
+            ],
+            [
+              "musliimni -> musiliimni",
+              2
+            ],
+            [
+              "tahe -> ta'e",
+              2
+            ],
+            [
+              "odeeffateetti -> odeeffatetti",
+              2
+            ],
+            [
+              "haa -> haata'u",
+              2
+            ],
+            [
+              "dhihaatu -> dhiyaatu",
+              2
+            ],
+            [
+              "dinagdee -> diinagdee",
+              2
+            ],
+            [
+              "yookiin -> ykn",
+              2
+            ],
+            [
+              "hojjete -> hojjetee",
+              2
+            ],
+            [
+              "keewwata -> keeyyata",
+              2
+            ],
+            [
+              "ja'an -> ji'aan",
+              1
+            ],
+            [
+              "kaabaa -> kaaba",
+              1
+            ],
+            [
+              "awusteraaliyaa -> ostiraaliyaa",
+              1
+            ],
+            [
+              "ta'anii -> ta'aniifi",
+              1
+            ],
+            [
+              "caala -> caalaa",
+              1
+            ],
+            [
+              "sagaagalaadha -> galaadha",
+              1
+            ],
+            [
+              "hammatta -> hammataa",
+              1
+            ],
+            [
+              "hiriyaakee -> kee",
+              1
+            ],
+            [
+              "heerumarratti -> heerumatti",
+              1
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 172,
+          "wer_pct": 30.83,
+          "cer_pct": 6.5,
+          "spaceless_cer_pct": 6.51,
+          "repeat_3gram_pct": 1.16,
+          "hits": 1857,
+          "substitutions": 667,
+          "deletions": 58,
+          "insertions": 71,
+          "total_ref_words": 2582,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 93,
+            "gemination_only": 17,
+            "hudhaa_only": 2,
+            "other_lexical_sub": 225
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 8,
+            "hin_standalone_deletions": 2,
+            "total_hin_deletions": 10
+          },
+          "dialect_breakdown": {
+            "Arsii-Baale": {
+              "n": 82,
+              "wer_pct": 35.12,
+              "cer_pct": 8.21
+            },
+            "Wallagga-Maccaa": {
+              "n": 62,
+              "wer_pct": 28.53,
+              "cer_pct": 5.47
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 28,
+              "wer_pct": 23.4,
+              "cer_pct": 3.81
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "hintaane -> taane",
+              3
+            ],
+            [
+              "hundaa -> hunda",
+              2
+            ],
+            [
+              "musliimni -> musiliimni",
+              2
+            ],
+            [
+              "tahe -> ta'e",
+              2
+            ],
+            [
+              "odeeffateetti -> odeeffatetti",
+              2
+            ],
+            [
+              "haa -> haata'u",
+              2
+            ],
+            [
+              "dhihaatu -> dhiyaatu",
+              2
+            ],
+            [
+              "dinagdee -> diinagdee",
+              2
+            ],
+            [
+              "yookiin -> ykn",
+              2
+            ],
+            [
+              "hojjete -> hojjetee",
+              2
+            ],
+            [
+              "keewwata -> keeyyata",
+              2
+            ],
+            [
+              "ja'an -> ji'aan",
+              1
+            ],
+            [
+              "kaabaa -> kaaba",
+              1
+            ],
+            [
+              "awusteraaliyaa -> ostiraaliyaa",
+              1
+            ],
+            [
+              "ta'anii -> ta'aniifi",
+              1
+            ],
+            [
+              "caala -> caalaa",
+              1
+            ],
+            [
+              "sagaagalaadha -> galaadha",
+              1
+            ],
+            [
+              "hammatta -> hammataa",
+              1
+            ],
+            [
+              "hiriyaakee -> kee",
+              1
+            ],
+            [
+              "heerumarratti -> heerumatti",
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "continued": {
+    "overall": {
+      "greedy": {
+        "n": 1178,
+        "wer_pct": 24.29,
+        "cer_pct": 5.33,
+        "spaceless_cer_pct": 5.22,
+        "repeat_3gram_pct": 0.85,
+        "hits": 10136,
+        "substitutions": 2572,
+        "deletions": 223,
+        "insertions": 346,
+        "total_ref_words": 12931,
+        "1to1_sub_breakdown": {
+          "vowel_length_only": 444,
+          "gemination_only": 64,
+          "hudhaa_only": 7,
+          "other_lexical_sub": 980
+        },
+        "hin_negation_errors": {
+          "hin_prefix_del_subs": 18,
+          "hin_standalone_deletions": 8,
+          "total_hin_deletions": 26
+        },
+        "dialect_breakdown": {
+          "Wallagga-Maccaa": {
+            "n": 536,
+            "wer_pct": 23.27,
+            "cer_pct": 4.77
+          },
+          "Arsii-Baale": {
+            "n": 429,
+            "wer_pct": 28.57,
+            "cer_pct": 6.96
+          },
+          "Giddugala/Shawaa-Tuulama": {
+            "n": 213,
+            "wer_pct": 16.84,
+            "cer_pct": 2.91
+          }
+        },
+        "top_20_substitutions": [
+          [
+            "keessa -> keessaa",
+            8
+          ],
+          [
+            "tahe -> ta'e",
+            5
+          ],
+          [
+            "dinagdee -> diinagdee",
+            5
+          ],
+          [
+            "hintaane -> taane",
+            4
+          ],
+          [
+            "hinjiru -> jiru",
+            4
+          ],
+          [
+            "wanti -> waanti",
+            3
+          ],
+          [
+            "ala -> alaa",
+            3
+          ],
+          [
+            "namaa -> nama",
+            3
+          ],
+          [
+            "ta'ee -> ta'e",
+            3
+          ],
+          [
+            "maree -> marii",
+            3
+          ],
+          [
+            "adunyaa -> addunyaa",
+            3
+          ],
+          [
+            "ykn -> yookiin",
+            3
+          ],
+          [
+            "sharafa -> sharafaa",
+            2
+          ],
+          [
+            "omisha -> oomisha",
+            2
+          ],
+          [
+            "itti -> ittiin",
+            2
+          ],
+          [
+            "taha -> ta'a",
+            2
+          ],
+          [
+            "durirraa -> duriirraa",
+            2
+          ],
+          [
+            "nama -> namaa",
+            2
+          ],
+          [
+            "hundaa -> hunda",
+            2
+          ],
+          [
+            "siyaasaa -> siyaasa",
+            2
+          ]
+        ]
+      },
+      "beam4": {
+        "n": 1178,
+        "wer_pct": 23.29,
+        "cer_pct": 5.13,
+        "spaceless_cer_pct": 5.04,
+        "repeat_3gram_pct": 0.68,
+        "hits": 10279,
+        "substitutions": 2431,
+        "deletions": 221,
+        "insertions": 360,
+        "total_ref_words": 12931,
+        "1to1_sub_breakdown": {
+          "vowel_length_only": 447,
+          "gemination_only": 64,
+          "hudhaa_only": 9,
+          "other_lexical_sub": 966
+        },
+        "hin_negation_errors": {
+          "hin_prefix_del_subs": 17,
+          "hin_standalone_deletions": 4,
+          "total_hin_deletions": 21
+        },
+        "dialect_breakdown": {
+          "Wallagga-Maccaa": {
+            "n": 536,
+            "wer_pct": 22.4,
+            "cer_pct": 4.64
+          },
+          "Arsii-Baale": {
+            "n": 429,
+            "wer_pct": 27.29,
+            "cer_pct": 6.67
+          },
+          "Giddugala/Shawaa-Tuulama": {
+            "n": 213,
+            "wer_pct": 16.18,
+            "cer_pct": 2.72
+          }
+        },
+        "top_20_substitutions": [
+          [
+            "keessa -> keessaa",
+            8
+          ],
+          [
+            "tahe -> ta'e",
+            6
+          ],
+          [
+            "hintaane -> taane",
+            4
+          ],
+          [
+            "dinagdee -> diinagdee",
+            4
+          ],
+          [
+            "hinjiru -> jiru",
+            4
+          ],
+          [
+            "wanti -> waanti",
+            3
+          ],
+          [
+            "ala -> alaa",
+            3
+          ],
+          [
+            "tahu -> ta'u",
+            3
+          ],
+          [
+            "ta'ee -> ta'e",
+            3
+          ],
+          [
+            "ammaa -> amma",
+            3
+          ],
+          [
+            "maree -> marii",
+            3
+          ],
+          [
+            "kanaa -> kana",
+            3
+          ],
+          [
+            "adunyaa -> addunyaa",
+            3
+          ],
+          [
+            "ykn -> yookiin",
+            3
+          ],
+          [
+            "bbcn -> bbc'n",
+            3
+          ],
+          [
+            "sharafa -> sharafaa",
+            2
+          ],
+          [
+            "omisha -> oomisha",
+            2
+          ],
+          [
+            "itti -> ittiin",
+            2
+          ],
+          [
+            "turte -> ture",
+            2
+          ],
+          [
+            "taha -> ta'a",
+            2
+          ]
+        ]
+      }
+    },
+    "by_bucket": {
+      "seen_exact": {
+        "greedy": {
+          "n": 999,
+          "wer_pct": 23.11,
+          "cer_pct": 5.09,
+          "spaceless_cer_pct": 4.95,
+          "repeat_3gram_pct": 0.6,
+          "hits": 8136,
+          "substitutions": 1930,
+          "deletions": 169,
+          "insertions": 266,
+          "total_ref_words": 10235,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 356,
+            "gemination_only": 47,
+            "hudhaa_only": 4,
+            "other_lexical_sub": 753
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 11,
+            "hin_standalone_deletions": 6,
+            "total_hin_deletions": 17
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 471,
+              "wer_pct": 22.51,
+              "cer_pct": 4.73
+            },
+            "Arsii-Baale": {
+              "n": 344,
+              "wer_pct": 26.97,
+              "cer_pct": 6.55
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 184,
+              "wer_pct": 16.1,
+              "cer_pct": 2.75
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "keessa -> keessaa",
+              8
+            ],
+            [
+              "hinjiru -> jiru",
+              4
+            ],
+            [
+              "tahe -> ta'e",
+              3
+            ],
+            [
+              "ala -> alaa",
+              3
+            ],
+            [
+              "adunyaa -> addunyaa",
+              3
+            ],
+            [
+              "sharafa -> sharafaa",
+              2
+            ],
+            [
+              "omisha -> oomisha",
+              2
+            ],
+            [
+              "itti -> ittiin",
+              2
+            ],
+            [
+              "wanti -> waanti",
+              2
+            ],
+            [
+              "taha -> ta'a",
+              2
+            ],
+            [
+              "durirraa -> duriirraa",
+              2
+            ],
+            [
+              "nama -> namaa",
+              2
+            ],
+            [
+              "siyaasaa -> siyaasa",
+              2
+            ],
+            [
+              "jaalalleekee -> kee",
+              2
+            ],
+            [
+              "aadaa -> aadaafi",
+              2
+            ],
+            [
+              "karra -> karaa",
+              2
+            ],
+            [
+              "qeeqaa -> qeeqa",
+              2
+            ],
+            [
+              "dhiheessuun -> dhiyeessuun",
+              2
+            ],
+            [
+              "wal -> waliin",
+              2
+            ],
+            [
+              "dinagdee -> diinagdee",
+              2
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 999,
+          "wer_pct": 22.2,
+          "cer_pct": 4.92,
+          "spaceless_cer_pct": 4.8,
+          "repeat_3gram_pct": 0.5,
+          "hits": 8250,
+          "substitutions": 1819,
+          "deletions": 166,
+          "insertions": 287,
+          "total_ref_words": 10235,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 366,
+            "gemination_only": 49,
+            "hudhaa_only": 5,
+            "other_lexical_sub": 731
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 10,
+            "hin_standalone_deletions": 3,
+            "total_hin_deletions": 13
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 471,
+              "wer_pct": 21.86,
+              "cer_pct": 4.68
+            },
+            "Arsii-Baale": {
+              "n": 344,
+              "wer_pct": 25.62,
+              "cer_pct": 6.24
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 184,
+              "wer_pct": 15.45,
+              "cer_pct": 2.58
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "keessa -> keessaa",
+              8
+            ],
+            [
+              "tahe -> ta'e",
+              4
+            ],
+            [
+              "hinjiru -> jiru",
+              4
+            ],
+            [
+              "ala -> alaa",
+              3
+            ],
+            [
+              "adunyaa -> addunyaa",
+              3
+            ],
+            [
+              "sharafa -> sharafaa",
+              2
+            ],
+            [
+              "omisha -> oomisha",
+              2
+            ],
+            [
+              "itti -> ittiin",
+              2
+            ],
+            [
+              "turte -> ture",
+              2
+            ],
+            [
+              "wanti -> waanti",
+              2
+            ],
+            [
+              "taha -> ta'a",
+              2
+            ],
+            [
+              "durirraa -> duriirraa",
+              2
+            ],
+            [
+              "nama -> namaa",
+              2
+            ],
+            [
+              "siyaasaa -> siyaasa",
+              2
+            ],
+            [
+              "aadaa -> aadaafi",
+              2
+            ],
+            [
+              "karra -> karaa",
+              2
+            ],
+            [
+              "qeeqaa -> qeeqa",
+              2
+            ],
+            [
+              "dhiheessuun -> dhiyeessuun",
+              2
+            ],
+            [
+              "wal -> waliin",
+              2
+            ],
+            [
+              "dinagdee -> diinagdee",
+              2
+            ]
+          ]
+        }
+      },
+      "near_duplicate": {
+        "greedy": {
+          "n": 7,
+          "wer_pct": 21.93,
+          "cer_pct": 4.36,
+          "spaceless_cer_pct": 4.06,
+          "repeat_3gram_pct": 0.0,
+          "hits": 91,
+          "substitutions": 20,
+          "deletions": 3,
+          "insertions": 2,
+          "total_ref_words": 114,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 2,
+            "gemination_only": 1,
+            "hudhaa_only": 0,
+            "other_lexical_sub": 9
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 0,
+            "hin_standalone_deletions": 0,
+            "total_hin_deletions": 0
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 3,
+              "wer_pct": 14.29,
+              "cer_pct": 3.11
+            },
+            "Arsii-Baale": {
+              "n": 3,
+              "wer_pct": 28.85,
+              "cer_pct": 6.58
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 1,
+              "wer_pct": 20.0,
+              "cer_pct": 1.37
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "dambii -> dambiifi",
+              1
+            ],
+            [
+              "kanaa -> kanaafi",
+              1
+            ],
+            [
+              "qabaachuusaanii -> isaanii",
+              1
+            ],
+            [
+              "ta'ee -> ta'e",
+              1
+            ],
+            [
+              "mijeesuudhaan -> mijeessuudhaan",
+              1
+            ],
+            [
+              "kaasisetti -> kaasiiseetti",
+              1
+            ],
+            [
+              "qarshii -> qarshiin",
+              1
+            ],
+            [
+              "kudhan -> 10",
+              1
+            ],
+            [
+              "duuluuf -> duuluufi",
+              1
+            ],
+            [
+              "ahimad -> ahmad",
+              1
+            ],
+            [
+              "labsiin -> labsii",
+              1
+            ],
+            [
+              "6 -> jaha",
+              1
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 7,
+          "wer_pct": 20.18,
+          "cer_pct": 4.13,
+          "spaceless_cer_pct": 3.81,
+          "repeat_3gram_pct": 0.0,
+          "hits": 93,
+          "substitutions": 18,
+          "deletions": 3,
+          "insertions": 2,
+          "total_ref_words": 114,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 2,
+            "gemination_only": 1,
+            "hudhaa_only": 0,
+            "other_lexical_sub": 8
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 0,
+            "hin_standalone_deletions": 0,
+            "total_hin_deletions": 0
+          },
+          "dialect_breakdown": {
+            "Wallagga-Maccaa": {
+              "n": 3,
+              "wer_pct": 14.29,
+              "cer_pct": 3.11
+            },
+            "Arsii-Baale": {
+              "n": 3,
+              "wer_pct": 25.0,
+              "cer_pct": 6.08
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 1,
+              "wer_pct": 20.0,
+              "cer_pct": 1.37
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "dambii -> dambiifi",
+              1
+            ],
+            [
+              "kanaa -> kanaafi",
+              1
+            ],
+            [
+              "qabaachuusaanii -> isaanii",
+              1
+            ],
+            [
+              "ta'ee -> ta'e",
+              1
+            ],
+            [
+              "mijeesuudhaan -> mijeessuudhaan",
+              1
+            ],
+            [
+              "kaasisetti -> kaasiiseetti",
+              1
+            ],
+            [
+              "qarshii -> qarshiin",
+              1
+            ],
+            [
+              "kudhan -> 10",
+              1
+            ],
+            [
+              "duuluuf -> duuluufi",
+              1
+            ],
+            [
+              "ahimad -> ahmad",
+              1
+            ],
+            [
+              "6 -> jaha",
+              1
+            ]
+          ]
+        }
+      },
+      "unseen": {
+        "greedy": {
+          "n": 172,
+          "wer_pct": 29.09,
+          "cer_pct": 6.29,
+          "spaceless_cer_pct": 6.27,
+          "repeat_3gram_pct": 2.33,
+          "hits": 1909,
+          "substitutions": 622,
+          "deletions": 51,
+          "insertions": 78,
+          "total_ref_words": 2582,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 86,
+            "gemination_only": 16,
+            "hudhaa_only": 3,
+            "other_lexical_sub": 218
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 7,
+            "hin_standalone_deletions": 2,
+            "total_hin_deletions": 9
+          },
+          "dialect_breakdown": {
+            "Arsii-Baale": {
+              "n": 82,
+              "wer_pct": 33.5,
+              "cer_pct": 8.19
+            },
+            "Wallagga-Maccaa": {
+              "n": 62,
+              "wer_pct": 27.56,
+              "cer_pct": 5.03
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 28,
+              "wer_pct": 19.62,
+              "cer_pct": 3.57
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "hintaane -> taane",
+              3
+            ],
+            [
+              "dinagdee -> diinagdee",
+              3
+            ],
+            [
+              "hundaa -> hunda",
+              2
+            ],
+            [
+              "tahe -> ta'e",
+              2
+            ],
+            [
+              "odeeffateetti -> odeeffatetti",
+              2
+            ],
+            [
+              "dhihaatu -> dhiyaatu",
+              2
+            ],
+            [
+              "haata'u -> ta'u",
+              2
+            ],
+            [
+              "ykn -> yookiin",
+              2
+            ],
+            [
+              "hojjete -> hojjetee",
+              2
+            ],
+            [
+              "keewwata -> keeyyata",
+              2
+            ],
+            [
+              "ardiileen -> ardileen",
+              1
+            ],
+            [
+              "kaabaa -> kaaba",
+              1
+            ],
+            [
+              "awusteraaliyaa -> ostiraaliyaa",
+              1
+            ],
+            [
+              "caala -> caalaa",
+              1
+            ],
+            [
+              "dhaamna -> dhaabna",
+              1
+            ],
+            [
+              "sagaagalaadha -> galaadha",
+              1
+            ],
+            [
+              "hammatta -> hammataa",
+              1
+            ],
+            [
+              "hiriyaakee -> kee",
+              1
+            ],
+            [
+              "heerumarratti -> heerumatti",
+              1
+            ],
+            [
+              "wal -> walqixa",
+              1
+            ]
+          ]
+        },
+        "beam4": {
+          "n": 172,
+          "wer_pct": 27.77,
+          "cer_pct": 5.96,
+          "spaceless_cer_pct": 6.0,
+          "repeat_3gram_pct": 1.74,
+          "hits": 1936,
+          "substitutions": 594,
+          "deletions": 52,
+          "insertions": 71,
+          "total_ref_words": 2582,
+          "1to1_sub_breakdown": {
+            "vowel_length_only": 79,
+            "gemination_only": 14,
+            "hudhaa_only": 4,
+            "other_lexical_sub": 227
+          },
+          "hin_negation_errors": {
+            "hin_prefix_del_subs": 7,
+            "hin_standalone_deletions": 1,
+            "total_hin_deletions": 8
+          },
+          "dialect_breakdown": {
+            "Arsii-Baale": {
+              "n": 82,
+              "wer_pct": 32.52,
+              "cer_pct": 7.99
+            },
+            "Wallagga-Maccaa": {
+              "n": 62,
+              "wer_pct": 25.51,
+              "cer_pct": 4.52
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 28,
+              "wer_pct": 18.91,
+              "cer_pct": 3.29
+            }
+          },
+          "top_20_substitutions": [
+            [
+              "hintaane -> taane",
+              3
+            ],
+            [
+              "hundaa -> hunda",
+              2
+            ],
+            [
+              "tahe -> ta'e",
+              2
+            ],
+            [
+              "odeeffateetti -> odeeffatetti",
+              2
+            ],
+            [
+              "dhihaatu -> dhiyaatu",
+              2
+            ],
+            [
+              "dinagdee -> diinagdee",
+              2
+            ],
+            [
+              "haata'u -> ta'u",
+              2
+            ],
+            [
+              "ykn -> yookiin",
+              2
+            ],
+            [
+              "bbcn -> bbc'n",
+              2
+            ],
+            [
+              "hojjete -> hojjetee",
+              2
+            ],
+            [
+              "keewwata -> keeyyata",
+              2
+            ],
+            [
+              "awusteraaliyaa -> ostiraaliyaa",
+              1
+            ],
+            [
+              "ta'anii -> taa'anii",
+              1
+            ],
+            [
+              "caala -> caalaa",
+              1
+            ],
+            [
+              "bu'u -> bu'udhaamna",
+              1
+            ],
+            [
+              "sagaagalaadha -> galaadha",
+              1
+            ],
+            [
+              "hammatta -> hammataa",
+              1
+            ],
+            [
+              "hiriyaakee -> kee",
+              1
+            ],
+            [
+              "heerumarratti -> heerumatti",
+              1
+            ],
+            [
+              "wal -> walqixa",
+              1
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
