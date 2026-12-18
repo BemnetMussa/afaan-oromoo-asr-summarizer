@@ -257,6 +257,235 @@ def entity_precision_source(
     }
 
 
+# --- Phase 6.2: Training-data grounding filter (kept separate from eval metrics) ---
+_ACRONYM_CLITIC_RE = re.compile(r"^([A-Za-z0-9-]{2,})'(?:ttii|tti|tiin|n|ni|f|fi|s|si|dha|dhaa|rra|rraa|ti|tii)$", re.IGNORECASE)
+_BARE_ACRONYM_SUFFIX_RE = re.compile(r"^([A-Z]{2,}|Covid-19)(?:tti|n|f)$")
+_CAMEL_ACRONYM_SPLIT_RE = re.compile(r"(?<=[A-Z]{2})(?=[A-Z][a-z])")
+
+_TRAINING_EQUIV_GROUPS: tuple[tuple[str, ...], ...] = _CANONICAL_EQUIV_GROUPS + (
+    ("covid", "koron", "coron", "koroo"),
+    ("negee", "negev"),
+    ("turki", "turk"),
+    ("duuka", "dukam"),
+    ("itopp", "itoop", "itiyo"),
+    ("eerit", "ertir"),
+    ("tuniz", "tunii"),
+    ("abbab", "abbaa"),
+    ("amaha", "amaar"),
+    ("sadaa", "saada"),
+    ("hadis", "haddu"),
+    ("mohaa", "moham"),
+)
+_TRAINING_EQUIV_LOOKUP: dict[str, tuple[str, ...]] = {
+    stem: group for group in _TRAINING_EQUIV_GROUPS for stem in group
+}
+
+# Generic administrative/institutional/directional words that must not by themselves
+# mark a multi-word entity span (e.g. "Naannoo Amaaraa Godina Kaaba Walloo") as grounded.
+_GENERIC_ENTITY_TOKENS: frozenset[str] = frozenset(
+    {
+        "naann", "godin", "aanaa", "magaa", "biyya", "biyyo", "garee",
+        "dhaab", "manni", "mana", "minis", "pirez", "piree", "preez",
+        "obbo", "aadde", "koree", "boord", "paart", "qonda", "jiraa",
+        "ummat", "uumma", "addun", "baha", "lixa", "kaaba", "kibba",
+        "jiddu", "galaa", "walii", "olaan", "duraa", "haara",
+        "wanti", "hayyu", "duree", "shama", "artis", "dokta", "baraa",
+        "wiixa", "kibxa", "roobi", "kamis", "jimaa", "sanba", "dilba",
+        "erga", "weera", "gaafa", "sadaa", "onkol", "bitoo", "adool",
+        "guraa", "mudde", "caams", "waxab", "fulba", "bulch", "mootu",
+        "hawaa", "nyaat", "daand", "lammi", "dubar", "aadaa", "sabab",
+        "tola", "ooltu", "rippa", "pirpo", "hogga", "hoogg", "muumm",
+        "mumme", "kanti", "komis", "aanga", "daare",
+    }
+)
+
+
+def _training_norm_parts(tok: str) -> list[str]:
+    """Normalize a token for training-data grounding, stripping acronym clitics and CamelCase boundaries."""
+    word = tok or ""
+    m_bare = _BARE_ACRONYM_SUFFIX_RE.match(word)
+    if m_bare:
+        word = m_bare.group(1)
+    m_clitic = _ACRONYM_CLITIC_RE.match(word)
+    if m_clitic:
+        word = m_clitic.group(1)
+    raw_stripped = _CAMEL_ACRONYM_SPLIT_RE.sub(" ", word)
+    out: list[str] = []
+    for piece in raw_stripped.split():
+        out.extend(normalize_qubee_asr(piece).split())
+    return out
+
+
+def _training_token_sets(text: str) -> tuple[set[str], set[str]]:
+    tokens: set[str] = set()
+    for raw in (text or "").split():
+        tokens.update(_training_norm_parts(raw))
+    prefixes = {t[:PREFIX_LEN] for t in tokens if len(t) >= PREFIX_LEN}
+    return tokens, prefixes
+
+
+def _training_subtoken_in_source(subtok: str, src_tokens: set[str], src_prefixes: set[str]) -> bool:
+    if len(subtok) < PREFIX_LEN:
+        if subtok in src_tokens:
+            return True
+        key = subtok
+    else:
+        key = subtok[:PREFIX_LEN]
+        if key in src_prefixes:
+            return True
+    group = _TRAINING_EQUIV_LOOKUP.get(key)
+    if not group:
+        return False
+    return any((alt in src_tokens) if len(alt) < PREFIX_LEN else (alt in src_prefixes) for alt in group)
+
+
+def _is_generic_part(part: str) -> bool:
+    key = part if len(part) < PREFIX_LEN else part[:PREFIX_LEN]
+    return key in _GENERIC_ENTITY_TOKENS
+
+
+def filter_grounding_unsupported_entities(source: str, summary: str) -> tuple[list[str], list[str]]:
+    """Training-data grounding filter returning ``(all_entities, unsupported_entities)``.
+
+    Improves on ``unsupported_entities(..., canonical_equiv=True)`` by:
+    1. Stripping apostrophe/case suffixes on acronyms (``BBC'tti`` -> ``bbc``, ``Covid-19'n`` -> ``covid-19``).
+    2. Supporting validated Oromo/domain equivalences (``Covid-19`` <-> ``koronaavaayiras``,
+       ``Turkiitti`` <-> ``Turk``, ``Negeev`` <-> ``Negev``, ``Eeritraa`` <-> ``Ertiraan``).
+    3. Requiring non-generic content tokens in multi-word spans to match the source,
+       preventing false grounding from a single generic word like ``Naannoo`` or ``Godina``.
+    """
+    src_tokens, src_prefixes = _training_token_sets(source)
+    ents = extract_entities(summary)
+    bad: list[str] = []
+
+    for ent in ents:
+        tok_parts_list = [_training_norm_parts(t) for t in ent.split()]
+        flat_parts = [p for parts in tok_parts_list for p in parts if p]
+        if not flat_parts:
+            continue
+        non_generic = [p for p in flat_parts if not _is_generic_part(p)]
+        if non_generic:
+            matched = sum(1 for p in non_generic if _training_subtoken_in_source(p, src_tokens, src_prefixes))
+            # Require all non-generic tokens for 1-2 token spans, and >=2/3 for longer spans
+            required = len(non_generic) if len(non_generic) <= 2 else max(2, (2 * len(non_generic) + 2) // 3)
+            if matched < required:
+                bad.append(ent)
+        else:
+            if not any(_training_subtoken_in_source(p, src_tokens, src_prefixes) for p in flat_parts):
+                bad.append(ent)
+    return ents, bad
+
+
+# --- Phase 6.3: Balanced entity-type-aware grounding filter ---
+_LOC_MARKERS: frozenset[str] = frozenset(
+    {"naann", "godin", "aanaa", "magaa", "biyya", "biyyo", "odola", "ganda", "laga", "haroo", "gaara"}
+)
+_ORG_MARKERS: frozenset[str] = frozenset(
+    {"dhaab", "paart", "boord", "koree", "walda", "komis", "yuuni", "hospi", "banki", "kaamp", "feder", "minis", "addi", "adda"}
+)
+_PERSON_MARKERS: frozenset[str] = frozenset(
+    {"obbo", "aadde", "dr", "piro", "pirez", "piree", "preez", "minis", "muumm", "kolen", "jener", "insp", "sheek", "abbaa", "artis", "atile", "shama", "darga", "qonda", "gaaze", "barsi"}
+)
+_ACRONYM_TOKEN_RE = re.compile(r"^[A-Z]{2,}(?:'[a-z]+)?$")
+_ALLCAPS_WORD_RE = re.compile(r"^[A-Z0-9-]{2,}$")
+
+
+def _classify_span_type(raw_tokens: list[str], flat_parts: list[str]) -> str:
+    """Structurally classify an entity span as 'org', 'location', or 'person' without entity lists."""
+    if any(_ACRONYM_TOKEN_RE.match(t.strip(_STRIP)) for t in raw_tokens):
+        return "org"
+    prefixes = {p if len(p) < PREFIX_LEN else p[:PREFIX_LEN] for p in flat_parts}
+    if prefixes & _LOC_MARKERS:
+        return "location"
+    if prefixes & _ORG_MARKERS:
+        return "org"
+    if prefixes & _PERSON_MARKERS:
+        return "person"
+    if any(p.endswith(("tti", "rraa")) for p in flat_parts):
+        return "location"
+    if 2 <= len(flat_parts) <= 3:
+        return "person"
+    return "other"
+
+
+def filter_grounding_balanced(
+    source: str,
+    summary: str,
+) -> tuple[list[str], list[str], list[str]]:
+    """Balanced entity-type-aware grounding filter for training data.
+
+    Returns ``(all_entities, unsupported_entities, ambiguous_entities)``:
+    - **Locations:** require all non-generic place tokens to match ``source``.
+    - **Organizations:** supported if core org tokens match, OR an ALL-CAPS acronym in the
+      span matches ``source``, OR the span's multi-word initialism matches an ALL-CAPS token
+      in ``source``.
+    - **People:** full match -> supported; 1-of-2 partial surname/first-name match ->
+      flagged in ``ambiguous_entities`` (unless supported by exact surname/title cue) rather
+      than silently accepted or discarded; 0 matches -> unsupported.
+    """
+    src_tokens, src_prefixes = _training_token_sets(source)
+    src_acronyms = {
+        t.strip(_STRIP).lower()
+        for t in (source or "").split()
+        if _ALLCAPS_WORD_RE.match(t.strip(_STRIP)) and len(t.strip(_STRIP)) >= 2
+    }
+    ents = extract_entities(summary)
+    bad: list[str] = []
+    ambiguous: list[str] = []
+
+    for ent in ents:
+        raw_tokens = ent.split()
+        tok_parts_list = [_training_norm_parts(t) for t in raw_tokens]
+        flat_parts = [p for parts in tok_parts_list for p in parts if p]
+        if not flat_parts:
+            continue
+
+        non_generic = [p for p in flat_parts if not _is_generic_part(p)]
+        if not non_generic:
+            if not any(_training_subtoken_in_source(p, src_tokens, src_prefixes) for p in flat_parts):
+                bad.append(ent)
+            continue
+
+        if len(raw_tokens) >= 2:
+            initialism = "".join(t[0].lower() for t in raw_tokens if t and t[0].isalpha())
+            if len(initialism) >= 2 and initialism in src_acronyms:
+                continue
+
+        span_type = _classify_span_type(raw_tokens, flat_parts)
+        matched = sum(1 for p in non_generic if _training_subtoken_in_source(p, src_tokens, src_prefixes))
+
+        if span_type == "org":
+            # Check acronym tokens inside span or dynamic initialism against source acronyms
+            span_acronyms = {
+                p for t in raw_tokens if _ACRONYM_TOKEN_RE.match(t.strip(_STRIP)) for p in _training_norm_parts(t)
+            }
+            initialism = "".join(t[0].lower() for t in raw_tokens if t and t[0].isalpha())
+            if (span_acronyms & src_tokens) or (len(initialism) >= 2 and initialism in src_acronyms):
+                continue
+            required = len(non_generic) if len(non_generic) <= 2 else max(2, (2 * len(non_generic) + 2) // 3)
+            if matched == 0:
+                bad.append(ent)
+            elif matched < required:
+                ambiguous.append(ent)
+        elif span_type == "location":
+            if matched < len(non_generic):
+                bad.append(ent)
+        elif span_type == "person":
+            if matched == 0:
+                bad.append(ent)
+            elif matched < len(non_generic):
+                # Partial name match (e.g., surname-only in source): flag as ambiguous for review
+                ambiguous.append(ent)
+        else:
+            required = len(non_generic) if len(non_generic) <= 2 else max(2, (2 * len(non_generic) + 2) // 3)
+            if matched == 0:
+                bad.append(ent)
+            elif matched < required:
+                ambiguous.append(ent)
+
+    return ents, bad, ambiguous
+
+
 def repeat_3gram_pct(summaries: Sequence[str]) -> float:
     hits = 0
     for s in summaries:

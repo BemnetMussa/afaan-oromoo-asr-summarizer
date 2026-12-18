@@ -1,0 +1,15 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-phase6-grounding",
+  "title": "afaan-oromoo-phase6-grounding",
+  "code_file": "28_phase6_grounding_train.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

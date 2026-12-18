@@ -19,6 +19,8 @@ from src.pipeline import (
     summarize_texts,
 )
 from src.summary_metrics import (
+    filter_grounding_balanced,
+    filter_grounding_unsupported_entities,
     person_title_hallucination_rate,
     ungrounded_capitalized_tokens,
     ungrounded_person_title_priors,
@@ -225,6 +227,62 @@ class TestEntityGrounding(unittest.TestCase):
             ),
             [],
         )
+
+    def test_phase6_2_training_grounding_filter(self):
+        # Acronym clitics & domain equivalences
+        self.assertEqual(
+            filter_grounding_unsupported_entities(
+                "qondaalli bbc fi koronaavaayirasiin turk keessatti negev himan",
+                "Qondaalli BBC'tti fi Covid-19'n Turkiitti Negeev ibse.",
+            )[1],
+            [],
+        )
+        # Bare acronym suffixes & CamelCase compound splitting
+        self.assertEqual(
+            filter_grounding_unsupported_entities(
+                "paartileen abo tokkoomee fi mana murtii bbc dubbatan",
+                "Manni Murtii ABOTokkoomee BBCtti dubbatan.",
+            )[1],
+            [],
+        )
+        # Multiword span must NOT pass merely because generic word ("Naannoo", "Amaaraa") matches
+        _, bad = filter_grounding_unsupported_entities(
+            "naannoo amaaraa bulchaan aanichaa ibsa kennan",
+            "Torban dura Naannoo Amaaraa Godina Kaaba Walloo ajjeefaman.",
+        )
+        self.assertEqual(bad, ["Naannoo Amaaraa Godina Kaaba Walloo"])
+
+    def test_phase6_3_balanced_entity_type_filter(self):
+        # Org: dynamic initialism (ABO) and acronym-in-span (IZEMA)
+        _, bad_org, amb_org = filter_grounding_balanced(
+            "ABO fi IZEMA waliin ibsa kennan.",
+            "Addi Bilisummaa Oromoo fi Paartiin Haqa Hawwaasummaa IZEMA ibsa kennan.",
+        )
+        self.assertEqual(bad_org, [])
+        self.assertEqual(amb_org, [])
+
+        # Location: requires actual place token, not just generic Naannoo/Amaaraa
+        _, bad_loc, _ = filter_grounding_balanced(
+            "naannoo amaaraa bulchaan aanichaa ibsa kennan",
+            "Torban dura Naannoo Amaaraa Godina Kaaba Walloo ajjeefaman.",
+        )
+        self.assertEqual(bad_loc, ["Naannoo Amaaraa Godina Kaaba Walloo"])
+
+        # Person: partial surname-only match flagged as ambiguous rather than rejected or silently accepted
+        _, bad_per, amb_per = filter_grounding_balanced(
+            "Kaabugaa faransaayitti qabame.",
+            "Daldalaan Feelisiyan Kaabugaa qabame.",
+        )
+        self.assertEqual(bad_per, [])
+        self.assertEqual(amb_per, ["Daldalaan Feelisiyan Kaabugaa"])
+
+        # Oromo non-entity words (Erga, Weerarri) & spelling variants (Koronaarratti, Haddush)
+        _, bad_oro, amb_oro = filter_grounding_balanced(
+            "Singaapoor koronaarratti Tiffaanii Haddush ibsite.",
+            "Erga Singaapoor Koroonaavaayiras Tiffaanii Hadish ibsite.",
+        )
+        self.assertEqual(bad_oro, [])
+        self.assertEqual(amb_oro, [])
 
 
 class TestBeamReranking(unittest.TestCase):
