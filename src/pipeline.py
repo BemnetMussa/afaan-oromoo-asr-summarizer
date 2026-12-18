@@ -120,8 +120,13 @@ def transcribe_segments(
     model,
     batch_size: int = 8,
     sample_rate: int = TARGET_SAMPLE_RATE,
+    postcorrector=None,
 ) -> list[str]:
-    """Transcribe <=30 s waveform segments; returns one ``normalize_qubee_asr`` string per segment."""
+    """Transcribe <=30 s waveform segments; returns one ``normalize_qubee_asr`` string per segment.
+
+    When ``postcorrector`` is provided (an object with ``correct(text) -> str``), each
+    segment is passed through meaning-critical post-correction after Qubee normalization.
+    """
     device = next(model.parameters()).device
     dtype = next(model.parameters()).dtype
     texts: list[str] = []
@@ -130,6 +135,8 @@ def transcribe_segments(
         feats = processor.feature_extractor(batch, sampling_rate=sample_rate, return_tensors="pt").input_features
         gen_ids = model.generate(input_features=feats.to(device, dtype=dtype), **WHISPER_GEN_KWARGS)
         texts.extend(normalize_qubee_asr(t) for t in processor.tokenizer.batch_decode(gen_ids, skip_special_tokens=True))
+    if postcorrector is not None:
+        texts = [postcorrector.correct(t) for t in texts]
     return texts
 
 
@@ -457,6 +464,7 @@ class PipelineResult:
     timings: dict = field(default_factory=dict)
     flagged_entities: list[list[str]] = field(default_factory=list)
     entity_audit: dict = field(default_factory=dict)
+    postcorrect_stats: dict = field(default_factory=dict)
 
     @property
     def summary(self) -> str:
@@ -472,6 +480,7 @@ class OromoBroadcastPipeline:
         mbart_adapter: str | Path | None = None,
         device: str | None = None,
         summarizer_adapter: str | Path | None = None,
+        postcorrector=None,
     ):
         adapter = summarizer_adapter or mbart_adapter
         if adapter is None:
@@ -479,6 +488,7 @@ class OromoBroadcastPipeline:
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.w_processor, self.w_model = load_whisper(whisper_adapter, self.device)
         self.m_tokenizer, self.m_model = load_summarizer(adapter, self.device)
+        self.postcorrector = postcorrector
 
     def run(
         self,
@@ -488,12 +498,26 @@ class OromoBroadcastPipeline:
         entity_guard: bool = False,
         diverse_beams: bool = False,
         diversity_penalty: float = 0.5,
+        meaning_postcorrect: bool = False,
+        postcorrector=None,
     ) -> PipelineResult:
         t0 = time.time()
         waveform, sr = load_and_resample(audio_path)
         audio_segments = chunk_waveform(waveform, sr)
+        active_pc = postcorrector if postcorrector is not None else (self.postcorrector if meaning_postcorrect else None)
+        if meaning_postcorrect and active_pc is None:
+            raise ValueError("meaning_postcorrect=True requires a postcorrector passed to __init__ or run().")
         t1 = time.time()
-        texts = transcribe_segments(audio_segments, self.w_processor, self.w_model)
+        pc_stats: dict = {}
+        if active_pc is not None:
+            raw_texts = transcribe_segments(audio_segments, self.w_processor, self.w_model)
+            if hasattr(active_pc, "correct_many"):
+                texts, stats_obj = active_pc.correct_many(raw_texts)
+                pc_stats = stats_obj.as_dict() if hasattr(stats_obj, "as_dict") else dict(stats_obj)
+            else:
+                texts = [active_pc.correct(t) for t in raw_texts]
+        else:
+            texts = transcribe_segments(audio_segments, self.w_processor, self.w_model)
         t2 = time.time()
         bullets, windows = summarize_bullets(
             texts,
@@ -519,4 +543,5 @@ class OromoBroadcastPipeline:
             timings={"audio_s": round(t1 - t0, 2), "asr_s": round(t2 - t1, 2), "summary_s": round(t3 - t2, 2)},
             flagged_entities=flagged,
             entity_audit=audit,
+            postcorrect_stats=pc_stats,
         )
