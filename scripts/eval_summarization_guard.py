@@ -108,13 +108,18 @@ def evaluate_matrix(
     batch_size: int = 8,
     diversity_penalty: float = 0.5,
     device: str = "cuda",
+    trust_diverse_remote_code: bool = False,
+    strict_diverse: bool = False,
 ) -> list[dict]:
     """Run A/B evaluation over ``configs`` x ``window_sizes`` and return metric rows."""
     tokenizer, model = load_summarizer(adapter_dir, device=device)
     rows: list[dict] = []
     for win in window_sizes:
         for cfg_name in configs:
-            cfg = CONFIGS[cfg_name]
+            cfg = dict(CONFIGS[cfg_name])
+            if cfg.get("diverse_beams"):
+                cfg["trust_diverse_remote_code"] = trust_diverse_remote_code
+                cfg["strict_diverse"] = strict_diverse
             t0 = time.time()
             results = summarize_bullets_batch(
                 sources,
@@ -155,6 +160,16 @@ def main() -> None:
     parser.add_argument("--configs", nargs="+", default=list(CONFIGS.keys()), choices=list(CONFIGS.keys()))
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--diversity-penalty", type=float, default=0.5)
+    parser.add_argument(
+        "--trust-diverse-remote-code",
+        action="store_true",
+        help="Allow loading the pinned transformers-community/group-beam-search custom_generate on transformers>=4.50.",
+    )
+    parser.add_argument(
+        "--strict-diverse",
+        action="store_true",
+        help="Fail instead of silently falling back to standard beam search when diverse_beams=True.",
+    )
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--output-json", type=Path, default=None)
     args = parser.parse_args()
@@ -177,6 +192,8 @@ def main() -> None:
         batch_size=args.batch_size,
         diversity_penalty=args.diversity_penalty,
         device=args.device,
+        trust_diverse_remote_code=args.trust_diverse_remote_code,
+        strict_diverse=args.strict_diverse,
     )
     print(json.dumps(rows, indent=2, ensure_ascii=False))
     if args.output_json:
