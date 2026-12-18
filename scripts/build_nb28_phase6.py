@@ -48,6 +48,7 @@ if not Path("scripts/train_phase6_afriteva.py").exists():
         subprocess.run(["git", "clone", "--branch", BRANCH, REPO_URL, str(repo_dir)], check=True)
     os.chdir(repo_dir)
 
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], check=False)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rouge-score", "evaluate", "datasets==3.6.0"], check=True)
 print("Working directory:", os.getcwd())"""
     ),
