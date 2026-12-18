@@ -232,7 +232,7 @@ def compute_factuality_and_rouge(
         )
         n = max(1, len(preds))
         return {
-            "entity_precision_source_pct": ep["entity_precision_pct"],
+            "entity_precision_source_pct": ep["entity_precision_source_pct"],
             "entities_total": ep["entities_total"],
             "entities_unsupported": ep["entities_unsupported"],
             "pct_summaries_with_unsupported_entity": round(100.0 * docs_with_unsup / n, 2),
