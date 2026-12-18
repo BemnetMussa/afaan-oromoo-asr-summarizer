@@ -45,7 +45,14 @@ BRANCH = "research/phase1-diverse-decoding"
 if not Path("scripts/train_phase6_afriteva.py").exists():
     repo_dir = Path("/tmp/afaan-oromoo-research")
     if not repo_dir.exists():
-        subprocess.run(["git", "clone", "--branch", BRANCH, REPO_URL, str(repo_dir)], check=True)
+        for attempt in range(2):
+            try:
+                subprocess.run(["git", "clone", "--depth", "1", "--branch", BRANCH, REPO_URL, str(repo_dir)], check=True)
+                break
+            except subprocess.CalledProcessError:
+                if attempt == 1:
+                    raise
+                subprocess.run(["rm", "-rf", str(repo_dir)], check=False)
     os.chdir(repo_dir)
 
 subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], check=False)
