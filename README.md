@@ -102,12 +102,14 @@ afaan-oromoo-asr-summarizer/
 ├── scripts/
 │   ├── build_nb17.py                   # Builds notebook 17 from notebook 13's cells
 │   ├── build_nb18.py                   # Builds notebook 18 from notebook 13's cells
-│   └── normalization_demo.py           # Raw vs. normalized text demo (CLI + CSV/PNG examples)
+│   ├── normalization_demo.py           # Raw vs. normalized text demo (CLI + CSV/PNG examples)
+│   └── scrape_bbc_afaanoromoo.py       # BBC Afaan Oromoo scraper CLI (stage 1 data collection)
 ├── src/
 │   ├── __init__.py
 │   ├── audio.py                        # 16 kHz mono resampling & ≤30s chunking
 │   ├── normalize.py                    # Qubee normalizer (text & ASR modes, code-switching)
 │   ├── pipeline.py                     # Audio → Whisper → normalize → bulleted mBART summary
+│   ├── scraper.py                      # BeautifulSoup crawler for BBC News Afaan Oromoo
 │   └── summary_metrics.py              # Entity faithfulness metric & manual-audit sheet
 ├── app.py                              # Streamlit dashboard
 ├── LICENSE
@@ -183,6 +185,24 @@ print(normalize_qubee_text(raw))
 print(normalize_qubee_asr(raw))
 # -> ka'uun fi danda'an addunyaa
 ```
+
+### Example: Scrape BBC News Afaan Oromoo
+
+```bash
+python scripts/scrape_bbc_afaanoromoo.py --max-articles 200 --out data/scraped/bbc_afaanoromoo
+```
+
+The crawler uses `requests` + `BeautifulSoup`, follows robots.txt, waits 1 s between requests and
+Qubee-normalizes every paragraph. It writes:
+
+| File | Contents |
+| :--- | :--- |
+| `articles.jsonl` | One record per article: URL, title, date, raw paragraphs, normalized text, embedded media |
+| `corpus.txt` | One normalized paragraph per line (input for BPE tokenizer training) |
+| `broadcast_candidates.csv` | Articles with embedded audio/video, in the `data/broadcasts/manifest.csv` column layout used by `scripts/eval_broadcasts.py` |
+| `stats.json` | Article, paragraph and word counts |
+
+`data/` is git-ignored, so scraped text is not committed. Offline tests: `python -m unittest tests.test_scraper`.
 
 ### Example: Raw vs. Normalized Demo
 
