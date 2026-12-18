@@ -43,12 +43,12 @@ REPO_URL = "https://github.com/BemnetMussa/afaan-oromoo-asr-summarizer.git"
 BRANCH = "research/phase1-diverse-decoding"
 
 if not Path("scripts/train_phase6_afriteva.py").exists():
-    repo_dir = Path("/kaggle/working/afaan-oromoo-research")
+    repo_dir = Path("/tmp/afaan-oromoo-research")
     if not repo_dir.exists():
         subprocess.run(["git", "clone", "--branch", BRANCH, REPO_URL, str(repo_dir)], check=True)
     os.chdir(repo_dir)
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rouge-score", "evaluate", "peft", "accelerate", "datasets==3.6.0"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rouge-score", "evaluate", "datasets==3.6.0"], check=True)
 print("Working directory:", os.getcwd())"""
     ),
     md_cell("## 2. Select Condition & Smoke-Test Guard"),
