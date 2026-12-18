@@ -66,10 +66,10 @@ print("Working directory:", os.getcwd())"""
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # Single T4: bs=2 * grad_accum=8 = exact effective batch size 16
 
 # Choose one of: "B_1024_unfiltered", "C_4ep_1024_clean", "C_step_1024_clean"
-CONDITION = "C_4ep_1024_clean"
-SMOKE_TEST = True  # Keep True for 64-example 1-epoch preflight; set False for full run
+CONDITION = "B_1024_unfiltered"
+SMOKE_TEST = False  # Keep True for 64-example 1-epoch preflight; set False for full run
 OUTPUT_ROOT = "/kaggle/working/phase6_outputs"
-EVAL_BASELINE_A = False  # Set True to also evaluate existing Condition A on validation only"""
+EVAL_BASELINE_A = True  # Set True to also evaluate existing Condition A on validation only"""
     ),
     md_cell("## 3. Preflight Dry-Run (Deterministic Splits & Zero-Leakage Check)"),
     code_cell(
