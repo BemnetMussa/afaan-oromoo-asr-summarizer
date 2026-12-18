@@ -32,6 +32,9 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+# Pin to single T4 GPU unless caller explicitly overrides CUDA_VISIBLE_DEVICES
+os.environ.setdefault("CUDA_VISIBLE_DEVICES", "0")
+
 from src.normalize import normalize_qubee_asr, normalize_qubee_text
 from src.summary_metrics import (
     entity_precision_source,
@@ -326,7 +329,11 @@ def run_training(args: argparse.Namespace) -> None:
 
     cfg = PHASE6_CONDITIONS[args.condition]
     max_input_tokens = cfg["max_input_tokens"]
-    eff_bs = args.batch_size * args.grad_accum
+    n_gpu = torch.cuda.device_count() if torch.cuda.is_available() else 1
+    if torch.cuda.is_available():
+        assert n_gpu == 1, f"Expected single GPU (CUDA_VISIBLE_DEVICES=0), got n_gpu={n_gpu}"
+    eff_bs = args.batch_size * max(1, n_gpu) * args.grad_accum
+    assert eff_bs == 16, f"Expected effective batch size 16, got {eff_bs}"
 
     max_train = 64 if args.smoke_test else args.max_train_samples
     max_val = 32 if args.smoke_test else args.max_val_samples
@@ -349,6 +356,7 @@ def run_training(args: argparse.Namespace) -> None:
     num_epochs = 1 if args.smoke_test else cfg["num_train_epochs"]
     max_steps = -1 if args.smoke_test else cfg["max_steps"]
     planned_steps = (steps_per_epoch * num_epochs) if max_steps <= 0 else max_steps
+    warmup_steps = 50
 
     out_dir = (
         args.output_root / "smoke_test" / args.condition
@@ -367,6 +375,8 @@ def run_training(args: argparse.Namespace) -> None:
         "val_style_counts": val_style_counts,
         "first_5_train_ids": train_ids[:5],
         "first_5_val_ids": val_ids[:5],
+        "n_gpu": n_gpu,
+        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
         "per_device_train_batch_size": args.batch_size,
         "gradient_accumulation_steps": args.grad_accum,
         "effective_batch_size": eff_bs,
@@ -374,6 +384,8 @@ def run_training(args: argparse.Namespace) -> None:
         "num_train_epochs": num_epochs,
         "max_steps": max_steps,
         "planned_optimizer_steps": planned_steps,
+        "scheduler_total_steps": planned_steps,
+        "warmup_steps": warmup_steps,
         "lora_config": LORA_CONFIG_DICT,
         "output_dir": str(out_dir),
         "test_set_untouched": True,

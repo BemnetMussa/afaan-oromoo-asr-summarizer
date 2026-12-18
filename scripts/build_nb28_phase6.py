@@ -54,7 +54,11 @@ print("Working directory:", os.getcwd())"""
     ),
     md_cell("## 2. Select Condition & Smoke-Test Guard"),
     code_cell(
-        """# Choose one of: "B_1024_unfiltered", "C_4ep_1024_clean", "C_step_1024_clean"
+        """import os
+
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # Single T4: bs=2 * grad_accum=8 = exact effective batch size 16
+
+# Choose one of: "B_1024_unfiltered", "C_4ep_1024_clean", "C_step_1024_clean"
 CONDITION = "C_4ep_1024_clean"
 SMOKE_TEST = True  # Keep True for 64-example 1-epoch preflight; set False for full run
 OUTPUT_ROOT = "/kaggle/working/phase6_outputs"
