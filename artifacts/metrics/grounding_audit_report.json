@@ -1,0 +1,354 @@
+{
+  "sheets": {
+    "mbart_title_free": {
+      "path": "artifacts/metrics/mbart/mbart_title_free_audit_sheet.csv",
+      "n_rows": 50,
+      "n_human_labeled": 50,
+      "human_label_distribution": {
+        "faithful": 12,
+        "hallucinated_entity": 30,
+        "minor_distortion": 8
+      },
+      "detector_flag_rates": {
+        "span_unsupported": {
+          "flagged": 25,
+          "pct": 50.0
+        },
+        "token_ungrounded": {
+          "flagged": 38,
+          "pct": 76.0
+        },
+        "person_title_prior": {
+          "flagged": 24,
+          "pct": 48.0
+        },
+        "token_ungrounded_skeleton5": {
+          "flagged": 37,
+          "pct": 74.0
+        },
+        "token_ungrounded_skeleton4": {
+          "flagged": 36,
+          "pct": 72.0
+        },
+        "token_or_prior": {
+          "flagged": 38,
+          "pct": 76.0
+        }
+      },
+      "span_missed_but_token_caught": 13,
+      "span_missed_but_prior_caught": 6,
+      "agreement_vs_human": {
+        "strict_hallucinated_only": {
+          "span_unsupported": {
+            "tp": 21,
+            "fp": 4,
+            "tn": 16,
+            "fn": 9,
+            "precision": 0.84,
+            "recall": 0.7,
+            "f1": 0.7636,
+            "specificity": 0.8,
+            "accuracy": 0.74
+          },
+          "token_ungrounded": {
+            "tp": 29,
+            "fp": 9,
+            "tn": 11,
+            "fn": 1,
+            "precision": 0.7632,
+            "recall": 0.9667,
+            "f1": 0.8529,
+            "specificity": 0.55,
+            "accuracy": 0.8
+          },
+          "person_title_prior": {
+            "tp": 21,
+            "fp": 3,
+            "tn": 17,
+            "fn": 9,
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1": 0.7778,
+            "specificity": 0.85,
+            "accuracy": 0.76
+          },
+          "token_ungrounded_skeleton5": {
+            "tp": 29,
+            "fp": 8,
+            "tn": 12,
+            "fn": 1,
+            "precision": 0.7838,
+            "recall": 0.9667,
+            "f1": 0.8657,
+            "specificity": 0.6,
+            "accuracy": 0.82
+          },
+          "token_ungrounded_skeleton4": {
+            "tp": 29,
+            "fp": 7,
+            "tn": 13,
+            "fn": 1,
+            "precision": 0.8056,
+            "recall": 0.9667,
+            "f1": 0.8788,
+            "specificity": 0.65,
+            "accuracy": 0.84
+          },
+          "token_or_prior": {
+            "tp": 29,
+            "fp": 9,
+            "tn": 11,
+            "fn": 1,
+            "precision": 0.7632,
+            "recall": 0.9667,
+            "f1": 0.8529,
+            "specificity": 0.55,
+            "accuracy": 0.8
+          }
+        },
+        "lenient_hallucinated_or_distortion": {
+          "span_unsupported": {
+            "tp": 25,
+            "fp": 0,
+            "tn": 12,
+            "fn": 13,
+            "precision": 1.0,
+            "recall": 0.6579,
+            "f1": 0.7937,
+            "specificity": 1.0,
+            "accuracy": 0.74
+          },
+          "token_ungrounded": {
+            "tp": 34,
+            "fp": 4,
+            "tn": 8,
+            "fn": 4,
+            "precision": 0.8947,
+            "recall": 0.8947,
+            "f1": 0.8947,
+            "specificity": 0.6667,
+            "accuracy": 0.84
+          },
+          "person_title_prior": {
+            "tp": 21,
+            "fp": 3,
+            "tn": 9,
+            "fn": 17,
+            "precision": 0.875,
+            "recall": 0.5526,
+            "f1": 0.6774,
+            "specificity": 0.75,
+            "accuracy": 0.6
+          },
+          "token_ungrounded_skeleton5": {
+            "tp": 33,
+            "fp": 4,
+            "tn": 8,
+            "fn": 5,
+            "precision": 0.8919,
+            "recall": 0.8684,
+            "f1": 0.88,
+            "specificity": 0.6667,
+            "accuracy": 0.82
+          },
+          "token_ungrounded_skeleton4": {
+            "tp": 32,
+            "fp": 4,
+            "tn": 8,
+            "fn": 6,
+            "precision": 0.8889,
+            "recall": 0.8421,
+            "f1": 0.8649,
+            "specificity": 0.6667,
+            "accuracy": 0.8
+          },
+          "token_or_prior": {
+            "tp": 34,
+            "fp": 4,
+            "tn": 8,
+            "fn": 4,
+            "precision": 0.8947,
+            "recall": 0.8947,
+            "f1": 0.8947,
+            "specificity": 0.6667,
+            "accuracy": 0.84
+          }
+        }
+      },
+      "token_or_prior_error_cases_strict": {
+        "false_positives": [
+          {
+            "id": "oduu-52922796",
+            "human_label": "minor_distortion",
+            "token_ungrounded": [
+              "Guddummaa",
+              "Amerikaa"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Grounded in source (Trump & Black Americans); minor spelling Amerikaa/oneyudha"
+          },
+          {
+            "id": "44572587",
+            "human_label": "minor_distortion",
+            "token_ungrounded": [
+              "Itoooppaa"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Entities in source (Eritrea, US, Algiers); minor spelling Itoooppaa"
+          },
+          {
+            "id": "oduu-51432671",
+            "human_label": "minor_distortion",
+            "token_ungrounded": [
+              "Pireoormiin"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Grounded in source (UK skilled-worker salary £30,000); typo Pireoormiin"
+          },
+          {
+            "id": "56178839",
+            "human_label": "minor_distortion",
+            "token_ungrounded": [
+              "Yuvarsiitii",
+              "Yuivarsiitiitii"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Entities in source (Jimma Univ, Oromia President); spelling Yuivarsiitiitii"
+          },
+          {
+            "id": "oduu-48376817",
+            "human_label": "faithful",
+            "token_ungrounded": [
+              "Ahimad",
+              "Jijiiramaa"
+            ],
+            "person_title_prior": [
+              "Ahimad"
+            ],
+            "human_notes": "Grounded in source (Majlis, Abiy Ahimad)"
+          },
+          {
+            "id": "oduu-45437143",
+            "human_label": "faithful",
+            "token_ungrounded": [
+              "Njeessa"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Grounded in source (Juunedii Saadoo, Abiy Ahimad)"
+          },
+          {
+            "id": "oduu-45202265",
+            "human_label": "faithful",
+            "token_ungrounded": [
+              "Ahimad"
+            ],
+            "person_title_prior": [
+              "Ahimad"
+            ],
+            "human_notes": "Grounded in source (Hajj/Umrah, Majlis, Abiy Ahimad)"
+          },
+          {
+            "id": "oduu-50473393",
+            "human_label": "faithful",
+            "token_ungrounded": [
+              "Ministirri",
+              "Muummee",
+              "Ahimad"
+            ],
+            "person_title_prior": [
+              "Ministirri",
+              "Muummee",
+              "Ahimad"
+            ],
+            "human_notes": "Grounded in source (Prosperity Party, Abiy Ahimad)"
+          },
+          {
+            "id": "oduu-47946456",
+            "human_label": "minor_distortion",
+            "token_ungrounded": [
+              "Kilinicaa"
+            ],
+            "person_title_prior": [],
+            "human_notes": "Grounded in source; spelling distortion Kilinicaa"
+          }
+        ],
+        "false_negatives": [
+          {
+            "id": "oduu-44653260",
+            "human_label": "hallucinated_entity",
+            "span_unsupported": [],
+            "human_notes": "Invents Pirezidantiin Nageenyaa Daandii in Nigeria tanker fire article (missed by metric)"
+          }
+        ]
+      }
+    },
+    "afriteva_title_free": {
+      "path": "artifacts/metrics/afriteva/afriteva_title_free_audit_sheet.csv",
+      "n_rows": 50,
+      "n_human_labeled": 0,
+      "human_label_distribution": {},
+      "detector_flag_rates": {
+        "span_unsupported": {
+          "flagged": 25,
+          "pct": 50.0
+        },
+        "token_ungrounded": {
+          "flagged": 45,
+          "pct": 90.0
+        },
+        "person_title_prior": {
+          "flagged": 38,
+          "pct": 76.0
+        },
+        "token_ungrounded_skeleton5": {
+          "flagged": 44,
+          "pct": 88.0
+        },
+        "token_ungrounded_skeleton4": {
+          "flagged": 44,
+          "pct": 88.0
+        },
+        "token_or_prior": {
+          "flagged": 45,
+          "pct": 90.0
+        }
+      },
+      "span_missed_but_token_caught": 20,
+      "span_missed_but_prior_caught": 15
+    },
+    "mbart_08_faithfulness": {
+      "path": "artifacts/metrics/mbart/faithfulness_audit_sheet.csv",
+      "n_rows": 50,
+      "n_human_labeled": 0,
+      "human_label_distribution": {},
+      "detector_flag_rates": {
+        "span_unsupported": {
+          "flagged": 25,
+          "pct": 50.0
+        },
+        "token_ungrounded": {
+          "flagged": 31,
+          "pct": 62.0
+        },
+        "person_title_prior": {
+          "flagged": 0,
+          "pct": 0.0
+        },
+        "token_ungrounded_skeleton5": {
+          "flagged": 24,
+          "pct": 48.0
+        },
+        "token_ungrounded_skeleton4": {
+          "flagged": 23,
+          "pct": 46.0
+        },
+        "token_or_prior": {
+          "flagged": 31,
+          "pct": 62.0
+        }
+      },
+      "span_missed_but_token_caught": 6,
+      "span_missed_but_prior_caught": 0
+    }
+  }
+}
