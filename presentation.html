@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afaan Oromoo Broadcast ASR &amp; Summarization — Group 07</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 28px 60px;
+    }
+
+    .slide {
+      display: none;
+      width: min(1280px, 100%);
+      height: min(760px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 34px 44px 28px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .slide.active { display: flex; }
+
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 3.3vw, 44px);
+      line-height: 1.14;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(22px, 2.2vw, 29px);
+      line-height: 1.18;
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .takeaway {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    /* Hero Figure Layout */
+    .hero-fig {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      min-height: 0;
+    }
+    .hero-fig img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .fig-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex-shrink: 0;
+    }
+    .fig-strip-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .pill-card {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .pill-card.primary { background: var(--primary-soft); border-color: #bfdbfe; }
+    .pill-card.accent  { background: var(--accent-soft);  border-color: #99f6e4; }
+    .pill-card.warn    { background: var(--warn-soft);    border-color: #fde68a; }
+    .pill-card.danger  { background: var(--danger-soft);  border-color: #fecaca; }
+
+    .big-num {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .pill-card.primary .big-num { color: var(--primary); }
+    .pill-card.accent  .big-num { color: var(--accent); }
+    .pill-card.warn    .big-num { color: var(--warn); }
+    .pill-card.danger  .big-num { color: var(--danger); }
+
+    .label {
+      font-size: 13.5px;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .muted { color: var(--muted); }
+    code {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+      font-size: 0.9em;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Two-column split for figure + callouts */
+    .split-65-35 {
+      display: grid;
+      grid-template-columns: 1.85fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+    .split-50-50 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+    .stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Title slide */
+    .title-slide {
+      justify-content: space-between;
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .badge.teal { background: #ccfbf1; color: #115e59; }
+    .badge.slate { background: #e2e8f0; color: #334155; }
+
+    .authors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .author-box {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .author-name { font-weight: 700; font-size: 15px; }
+    .author-id { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Compact clean table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: #f1f5f9; font-size: 13px; color: #334155; font-weight: 700; }
+    tr:last-child td { border-bottom: none; }
+    tr.hi td { background: #eff6ff; font-weight: 700; }
+
+    /* Controls & Notes */
+    .progress-track {
+      position: fixed; top: 0; left: 0; right: 0; height: 4px; background: #cbd5e1; z-index: 30;
+    }
+    .progress-bar { height: 100%; width: 0%; background: var(--primary); transition: width 0.2s ease; }
+    .controls {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 50px;
+      background: rgba(255,255,255,0.95);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; z-index: 20;
+    }
+    .btn {
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .notes-drawer {
+      position: fixed; right: 24px; bottom: 62px;
+      width: min(540px, calc(100vw - 48px)); max-height: 240px; overflow-y: auto;
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 16px 18px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.28); z-index: 25; display: none;
+    }
+    .notes-drawer.open { display: block; }
+    .notes-drawer h4 { margin: 0 0 6px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #93c5fd; }
+    .notes-drawer p { margin: 0; font-size: 14px; line-height: 1.5; color: #e2e8f0; }
+
+    @media print {
+      html, body { height: auto; overflow: visible; background: #fff; }
+      .deck { display: block; padding: 0; height: auto; }
+      .slide { display: flex !important; width: 100%; height: 95vh; box-shadow: none; border: none; page-break-after: always; }
+      .controls, .progress-track, .notes-drawer { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: TITLE -->
+    <section class="slide title-slide active" data-notes="Welcome everyone. We are Group 07. Today we present our NLP final project: an end-to-end Speech-to-Text and Untitled Summarization cascade for Afaan Oromoo broadcasts. Rather than just reporting headline metrics, we audited every stage under a free 2x16GB T4 Kaggle budget to uncover what actually fails and why.">
+      <div class="badge-row">
+        <span class="badge">Group 07 • NLP Course Final Practical Project (2026)</span>
+        <span class="badge teal">2×16 GB T4 Kaggle Budget</span>
+        <span class="badge slate">Cascade + Empirical Error Audit</span>
+      </div>
+
+      <div>
+        <h1>Speech-to-Text &amp; Untitled Summarization<br/>for Afaan Oromoo Broadcasts</h1>
+        <p style="font-size: 19px; color: var(--muted); max-width: 820px; margin: 14px 0 0;">
+          A parameter-efficient cascade (<code>Whisper-LoRA</code> → Qubee Normalization → <code>AfriTeVa V2 Base</code>) with a full audit of phonemic errors, title dependence, and entity hallucinations.
+        </p>
+      </div>
+
+      <div class="authors-grid">
+        <div class="author-box"><div class="author-name">Remedan Jemal</div><div class="author-id">UGR/31138/15</div></div>
+        <div class="author-box"><div class="author-name">Bemnet Musa</div><div class="author-id">UGR/30257/15</div></div>
+        <div class="author-box"><div class="author-name">Fahami Jemal</div><div class="author-id">UGR/30517/15</div></div>
+        <div class="author-box"><div class="author-name">Aschalew Daraje</div><div class="author-id">UGR/30188/15</div></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;" class="label muted">
+        <span><code>github.com/BemnetMussa/afaan-oromoo-asr-summarizer</code></span>
+        <span>Press <strong>N</strong> for Speaker Notes &bull; Arrow keys to navigate</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHY AFAAN OROMOO IS HARD (VISUAL DIAGRAM) -->
+    <section class="slide" data-notes="Broadcasters like BBC Afaan Oromoo, VOA, and OBN produce hours of daily speech with no automatic transcription or summarization. Why do off-the-shelf multilingual models fail? Three linguistic reasons illustrated here: (1) Phonemic vowel length—one extra 'a' turns 'inside' into 'from inside'. (2) Pre-verbal 'hin-' negation—dropping one short word flips sentence polarity. (3) Subword fragmentation—our custom 12k Oromo BPE needs 1.48 tokens per word, whereas Whisper needs 2.99 and mBART needs 2.53.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Motivation &amp; Linguistic Challenge</div>
+          <h2>Why Off-the-Shelf Models Break on Afaan Oromoo</h2>
+        </div>
+        <span class="takeaway">No Oromo token in Whisper or mBART-50</span>
+      </div>
+      <div class="body">
+        <svg viewBox="0 0 1160 430" width="100%" height="100%" style="max-height:440px;">
+          <!-- Left Card: Phonemic Length -->
+          <rect x="10" y="15" width="360" height="250" rx="14" fill="#fffbeb" stroke="#fcd34d" stroke-width="2"/>
+          <text x="32" y="48" font-size="13" font-weight="700" fill="#b45309">1. PHONEMIC VOWEL LENGTH</text>
+          <text x="32" y="95" font-size="26" font-weight="800" fill="#0f172a">keessa</text>
+          <text x="155" y="95" font-size="16" fill="#475569">→ "inside"</text>
+          <line x1="32" y1="120" x2="345" y2="120" stroke="#fde68a" stroke-width="1.5"/>
+          <text x="32" y="162" font-size="26" font-weight="800" fill="#b45309">keessaa</text>
+          <text x="155" y="162" font-size="16" fill="#475569">→ "from inside"</text>
+          <rect x="32" y="192" width="315" height="52" rx="8" fill="#ffffff" stroke="#fde68a"/>
+          <text x="46" y="215" font-size="13.5" font-weight="600" fill="#0f172a">1 character slip = different word</text>
+          <text x="46" y="234" font-size="12.5" fill="#475569">31.6% of 1-to-1 Whisper dev substitutions</text>
+
+          <!-- Middle Card: Negation Polarity -->
+          <rect x="400" y="15" width="360" height="250" rx="14" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+          <text x="422" y="48" font-size="13" font-weight="700" fill="#b91c1c">2. PRE-VERBAL NEGATION (hin-)</text>
+          <text x="422" y="95" font-size="20" font-weight="700" fill="#0f172a">itti fufuu <tspan fill="#0f766e" text-decoration="underline">hin</tspan> qabaatu</text>
+          <text x="422" y="118" font-size="14" fill="#475569">"that should NOT continue"</text>
+          <text x="565" y="148" font-size="20" font-weight="700" fill="#b91c1c">↓  ASR drops "hin"</text>
+          <text x="422" y="178" font-size="20" font-weight="700" fill="#b91c1c">itti fufuun qabaatu</text>
+          <rect x="422" y="196" width="315" height="48" rx="8" fill="#ffffff" stroke="#fecaca"/>
+          <text x="436" y="217" font-size="13.5" font-weight="600" fill="#b91c1c">Completely inverts sentence polarity</text>
+          <text x="436" y="235" font-size="12.5" fill="#475569">50 hin- deletions on Sagalee dev</text>
+
+          <!-- Right Card: Script & Fragmentation -->
+          <rect x="790" y="15" width="360" height="250" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="812" y="48" font-size="13" font-weight="700" fill="#1d4ed8">3. ZERO-SHOT SCRIPT &amp; FERTILITY</text>
+          <text x="812" y="84" font-size="14" font-weight="700" fill="#0f172a">Tokens / Word (Sagalee Dev):</text>
+          <!-- Bars -->
+          <text x="812" y="116" font-size="13" fill="#0f766e" font-weight="700">Custom Oromo BPE (12k)</text>
+          <rect x="812" y="124" width="148" height="18" rx="4" fill="#0f766e"/>
+          <text x="968" y="138" font-size="13" font-weight="700" fill="#0f766e">1.48</text>
+
+          <text x="812" y="164" font-size="13" fill="#475569" font-weight="600">mBART-50 (250k)</text>
+          <rect x="812" y="172" width="253" height="18" rx="4" fill="#64748b"/>
+          <text x="1073" y="186" font-size="13" font-weight="700" fill="#475569">2.53</text>
+
+          <text x="812" y="212" font-size="13" fill="#1d4ed8" font-weight="600">Whisper-small (51k)</text>
+          <rect x="812" y="220" width="299" height="18" rx="4" fill="#1d4ed8"/>
+          <text x="1119" y="234" font-size="13" font-weight="700" fill="#1d4ed8">2.99</text>
+
+          <!-- Bottom Banner -->
+          <rect x="10" y="290" width="1140" height="115" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <text x="34" y="326" font-size="16" font-weight="700" fill="#0f172a">What happens zero-shot? Whisper outputs Arabic, Hebrew &amp; Sinhala scripts (124.01% dev WER).</text>
+          <text x="34" y="356" font-size="14.5" fill="#475569">Example: "gaggeeffamee" = 1 token in Oromo BPE, but 5 subwords in Whisper &amp; mBART-50.</text>
+          <text x="34" y="382" font-size="14.5" fill="#0f766e" font-weight="600">Goal: Turn raw broadcast audio into normalized Qubee transcripts + faithful bulleted summaries on 2×16 GB T4 GPUs.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: ARCHITECTURE DIAGRAM -->
+    <section class="slide" data-notes="Because no public dataset pairs Oromo broadcast audio with reference summaries, we built a two-stage cascade in src/pipeline.py. Stage 1 trains on Sagalee (~100h read speech); Stage 2 trains on XL-Sum Oromo (6,063 BBC news pairs). Look at the concrete example flowing through: raw 24kHz audio is resampled to 16kHz and chunked, Whisper-LoRA (3k) using the Somali proxy token transcribes it, Qubee normalization cleans hudhaa apostrophes and noise tags, and Stage 2 summarizes <=400-token windows without titles into deduplicated bullets.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">System Architecture (<code>src/pipeline.py</code>)</div>
+          <h2>Two-Stage Cascade: Why &amp; How It Flows</h2>
+        </div>
+        <span class="takeaway">No paired audio-summary dataset → Cascade</span>
+      </div>
+      <div class="body">
+        <svg viewBox="0 0 1160 440" width="100%" height="100%" style="max-height:460px;">
+          <defs>
+            <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+            </marker>
+          </defs>
+
+          <!-- Step 1: Audio -->
+          <rect x="10" y="30" width="195" height="220" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <text x="26" y="58" font-size="11.5" font-weight="700" fill="#475569">1. AUDIO PREP</text>
+          <text x="26" y="84" font-size="16" font-weight="800" fill="#0f172a">src/audio.py</text>
+          <text x="26" y="116" font-size="13.5" fill="#334155">• .wav / .mp3 / mic</text>
+          <text x="26" y="140" font-size="13.5" fill="#334155">• 24/48 → 16 kHz mono</text>
+          <text x="26" y="164" font-size="13.5" fill="#334155">• Peak-normalize</text>
+          <text x="26" y="188" font-size="13.5" fill="#334155">• Silence-snapped ≤30s</text>
+          <text x="26" y="228" font-size="12" font-weight="700" fill="#64748b">Torchaudio</text>
+
+          <line x1="205" y1="140" x2="238" y2="140" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Step 2: Whisper LoRA -->
+          <rect x="242" y="30" width="215" height="220" rx="14" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+          <text x="258" y="58" font-size="11.5" font-weight="700" fill="#1d4ed8">2. STAGE 1 ASR</text>
+          <text x="258" y="84" font-size="16" font-weight="800" fill="#0f172a">Whisper-LoRA (3k)</text>
+          <text x="258" y="116" font-size="13.5" fill="#1e3a8a">• Whisper-small (244M)</text>
+          <text x="258" y="140" font-size="13.5" fill="#1e3a8a">• LoRA r=16 (3.5M / 1.4%)</text>
+          <text x="258" y="164" font-size="13.5" fill="#1e3a8a">• language="so" proxy</text>
+          <text x="258" y="188" font-size="13.5" fill="#1e3a8a">• 4-beam decoding</text>
+          <text x="258" y="228" font-size="12.5" font-weight="700" fill="#1d4ed8">14 MB adapter • 23.29% WER</text>
+
+          <line x1="457" y1="140" x2="490" y2="140" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Step 3: Qubee Norm -->
+          <rect x="494" y="30" width="205" height="220" rx="14" fill="#f0fdfa" stroke="#14b8a6" stroke-width="2"/>
+          <text x="510" y="58" font-size="11.5" font-weight="700" fill="#0f766e">3. QUBEE NORM</text>
+          <text x="510" y="84" font-size="16" font-weight="800" fill="#0f172a">src/normalize.py</text>
+          <text x="510" y="116" font-size="13.5" fill="#134e4a">• Unify hudhaa (' ’ ` ʼ → ')</text>
+          <text x="510" y="140" font-size="13.5" fill="#134e4a">• Strip [muuziqaa] &amp; URLs</text>
+          <text x="510" y="164" font-size="13.5" fill="#134e4a">• Keep vowel length</text>
+          <text x="510" y="188" font-size="13.5" fill="#134e4a">• Ge'ez → Qubee map</text>
+          <text x="510" y="228" font-size="12.5" font-weight="700" fill="#0f766e">Text &amp; ASR modes</text>
+
+          <line x1="699" y1="140" x2="732" y2="140" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Step 4: Stage 2 Summarizer -->
+          <rect x="736" y="30" width="215" height="220" rx="14" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
+          <text x="752" y="58" font-size="11.5" font-weight="700" fill="#6d28d9">4. STAGE 2 SUMMARIZER</text>
+          <text x="752" y="84" font-size="16" font-weight="800" fill="#0f172a">Title-Free Seq2Seq</text>
+          <text x="752" y="116" font-size="13.5" fill="#4c1d95">• ≤400-token windows</text>
+          <text x="752" y="140" font-size="13.5" fill="#4c1d95">• mBART-50 vs AfriTeVa V2</text>
+          <text x="752" y="164" font-size="13.5" fill="#4c1d95">• 4-beam guarded decode</text>
+          <text x="752" y="188" font-size="13.5" fill="#4c1d95">• no_repeat_ngram=3</text>
+          <text x="752" y="228" font-size="12.5" font-weight="700" fill="#6d28d9">15.01 ROUGE-1 (untitled)</text>
+
+          <line x1="951" y1="140" x2="984" y2="140" stroke="#475569" stroke-width="2.5" marker-end="url(#arr)"/>
+
+          <!-- Step 5: Output -->
+          <rect x="988" y="30" width="162" height="220" rx="14" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+          <text x="1004" y="58" font-size="11.5" font-weight="700" fill="#b45309">5. OUTPUT</text>
+          <text x="1004" y="84" font-size="16" font-weight="800" fill="#0f172a">Bullets &amp; Audit</text>
+          <text x="1004" y="116" font-size="13.5" fill="#78350f">• 1 bullet / window</text>
+          <text x="1004" y="140" font-size="13.5" fill="#78350f">• Jaccard ≥0.6 dedup</text>
+          <text x="1004" y="164" font-size="13.5" fill="#78350f">• Script purity check</text>
+          <text x="1004" y="188" font-size="13.5" fill="#78350f">• Entity grounding</text>
+          <text x="1004" y="228" font-size="12.5" font-weight="700" fill="#b45309">app.py Dashboard</text>
+
+          <!-- Concrete Example Trace -->
+          <rect x="10" y="280" width="1140" height="130" rx="14" fill="#0f172a"/>
+          <text x="32" y="310" font-size="12" font-weight="700" fill="#93c5fd">KEY DESIGN DECISIONS BEHIND THIS PIPELINE</text>
+          <text x="32" y="340" font-size="14.5" fill="#f8fafc">1. Somali (so) proxy token: steers Whisper toward Latin script without retraining embeddings.</text>
+          <text x="32" y="366" font-size="14.5" fill="#f8fafc">2. LoRA (1.4% params): fits 2×T4 fp16 training + 4 GB laptop GPU inference.</text>
+          <text x="32" y="392" font-size="14.5" fill="#f8fafc">3. Modularity: lets us swap mBART-50 → AfriTeVa V2 Base cleanly without touching Stage 1.</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: DATASETS & EVALUATION PROTOCOL -->
+    <section class="slide" data-notes="We kept our evaluation strictly disciplined. Sagalee has zero speaker overlap between train, dev, and test. We used Sagalee dev for all ASR model selection and scored Sagalee test exactly once. FLEURS om_et (41 clips) was never mixed into training—only used as an out-of-domain check. For Stage 2, XL-Sum Oromo gives us 6,063 BBC news pairs with zero text overlap, though 88% of reference summaries are single sentences.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Experimental Setup</div>
+          <h2>Datasets &amp; Strict Evaluation Discipline</h2>
+        </div>
+        <span class="takeaway">Speaker-disjoint ASR • Test scored once</span>
+      </div>
+      <div class="body">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Train</th>
+              <th>Dev / Val</th>
+              <th>Test</th>
+              <th>Role in Pipeline</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="hi">
+              <td><code>turiabu/Sagalee</code></td>
+              <td>50,008 clips (259 spk)</td>
+              <td>2,387 clips (12 spk)</td>
+              <td>1,178 clips (8 spk)</td>
+              <td>Stage 1 LoRA training &amp; speaker-disjoint eval (~100h, 24→16 kHz)</td>
+            </tr>
+            <tr>
+              <td><code>google/fleurs</code> (<code>om_et</code>)</td>
+              <td>—</td>
+              <td>—</td>
+              <td>41 clips</td>
+              <td>Strictly held-out out-of-domain check</td>
+            </tr>
+            <tr class="hi">
+              <td><code>csebuetnlp/xlsum</code> (<code>oromo</code>)</td>
+              <td>6,063 pairs</td>
+              <td>757 pairs</td>
+              <td>757 pairs</td>
+              <td>Stage 2 BBC news summarization (88% single-sentence refs)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="fig-strip">
+          <div class="pill-card primary">
+            <div class="big-num">78% Dev Overlap</div>
+            <div class="label">1,872 of 2,387 dev clips share prompts with train (503 unseen) → we evaluate <strong>Seen vs. Unseen</strong> separately.</div>
+          </div>
+          <div class="pill-card accent">
+            <div class="big-num">chrF++ &amp; ROUGE</div>
+            <div class="label"><code>chrF++</code> credits Oromo morphological stem overlap where exact-word ROUGE penalizes suffixes.</div>
+          </div>
+          <div class="pill-card warn">
+            <div class="big-num">Faithfulness Metrics</div>
+            <div class="label">We track <strong>Opening-Copy Rate</strong> (&gt;80% from first 300 chars) and <strong>Unsupported-Entity Rate</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: QUBEE NORMALIZATION FIGURE -->
+    <section class="slide" data-notes="Before any training, notebooks 01 and 02 audited the raw text. We found Sagalee uses double apostrophes for quotes and brackets for real spoken words like [kan jedhu]. So normalize.py strips only explicit non-speech tags like [muuziqaa], unifies all Unicode hudhaa variants into standard ASCII apostrophes, transliterates Ge'ez words, and strictly preserves phonemic vowel length.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Data Cleaning &amp; Preprocessing</div>
+          <h2>Qubee Normalization: Cleaning Noise Without Losing Meaning</h2>
+        </div>
+        <span class="takeaway"><code>src/normalize.py</code> (Text &amp; ASR modes)</span>
+      </div>
+      <div class="body">
+        <div class="hero-fig">
+          <img src="docs/figures/normalization/normalization_examples.png" alt="Qubee Normalization Examples"/>
+        </div>
+        <div class="fig-strip">
+          <div class="pill-card"><div class="label"><strong>Hudhaa Unification:</strong> <code>' ’ ` ʼ → '</code> preserves <em>ka'uun</em> &amp; <em>danda'an</em>.</div></div>
+          <div class="pill-card"><div class="label"><strong>Smart Tag Removal:</strong> Strips <code>[muuziqaa]</code> &amp; URLs, keeps spoken bracketed words.</div></div>
+          <div class="pill-card"><div class="label"><strong>Code-Switching:</strong> Maps Ethiopic punctuation &amp; Ge'ez script to Qubee.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: STAGE 1 HERO COMPARISON -->
+    <section class="slide" data-notes="Here is the headline Stage 1 result. Zero-shot Whisper-small is completely unusable (236% on test, 124% on dev) because of non-Latin hallucinations. Fine-tuning just 1.4% of parameters with LoRA drops test WER to 27.77% and CER to 5.99%. On out-of-domain FLEURS, it drops from 150.42% to 68.68% WER, showing sensitivity to different recording conditions.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 1: Speech-to-Text</div>
+          <h2>LoRA Adaptation Cuts Sagalee WER from 236% → 27.8% (2k)</h2>
+        </div>
+        <span class="takeaway">Zero-shot Whisper → LoRA (r=16)</span>
+      </div>
+      <div class="body">
+        <div class="split-65-35">
+          <div class="hero-fig">
+            <img src="docs/figures/asr_research/fig1_whisper_wer_cer_comparison.png" alt="Whisper WER and CER Comparison"/>
+          </div>
+          <div class="stack">
+            <div class="pill-card danger">
+              <div class="big-num">124% / 236%</div>
+              <div class="label">Zero-shot Whisper WER (dev / test) — Arabic &amp; Sinhala script loops.</div>
+            </div>
+            <div class="pill-card primary">
+              <div class="big-num">42.74% WER</div>
+              <div class="label">Zero-shot <code>MMS-1B (orm)</code> on Sagalee dev — native CTC beats zero-shot Whisper, but trails LoRA by 16.2 pts.</div>
+            </div>
+            <div class="pill-card accent">
+              <div class="big-num">68.68% WER</div>
+              <div class="label">Out-of-domain <code>FLEURS om_et</code> (down from 150.42% zero-shot).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CONTINUED TRAINING CURVES -->
+    <section class="slide" data-notes="Because Whisper-LoRA (2k) hadn't converged yet, we continued training for +1,000 steps (2 hours 10 minutes on 2xT4) from LR 3.51e-4, evaluating every 250 steps on a balanced 300-clip dev subset (150 seen, 150 unseen). Notice how both seen AND unseen WER fall steadily throughout.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 1: Continued Training (<code>2k → 3k</code>)</div>
+          <h2>Still Learning at Step 3,000 — On Both Seen &amp; Unseen Sentences</h2>
+        </div>
+        <span class="takeaway">+2h 10m on 2×T4 • Unseen WER drops too</span>
+      </div>
+      <div class="body">
+        <div class="hero-fig">
+          <img src="docs/figures/asr_research/fig5_continued_training_curves.png" alt="Continued Training Curves"/>
+        </div>
+        <div class="fig-strip">
+          <div class="pill-card primary"><div class="label"><strong>Dev WER (4-beam):</strong> 29.57% → <strong>26.54%</strong> (−3.03 pts)</div></div>
+          <div class="pill-card accent"><div class="label"><strong>Unseen Dev WER:</strong> 33.14% → <strong>30.73%</strong> (−2.41 pts, not memorization)</div></div>
+          <div class="pill-card"><div class="label"><strong>Clip-level Impact:</strong> 861 dev clips improved, 371 worsened, 1,155 unchanged.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BEFORE/AFTER & BENCHMARK TABLE -->
+    <section class="slide" data-notes="Here is the before/after breakdown across dialects and seen/unseen buckets, plus how our final 3k 4-beam model compares to published Oromo ASR systems. On Sagalee test (n=1,178), we reach 23.29% WER and 5.13% CER—beating published full fine-tuning of Whisper-small on WAXAL (24.6%) while updating only 1.4% of weights.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 1: Final Test &amp; Literature Benchmark</div>
+          <h2>23.29% Sagalee Test WER — Competitive with Full Fine-Tuning</h2>
+        </div>
+        <span class="takeaway">1.4% trainable params vs. 100% full FT</span>
+      </div>
+      <div class="body">
+        <div class="split-50-50">
+          <div class="hero-fig">
+            <img src="docs/figures/asr_research/fig6_continued_before_after.png" alt="Continued Training Before vs After"/>
+          </div>
+          <div class="stack">
+            <table>
+              <thead>
+                <tr><th>System (Training)</th><th>Test Set</th><th>WER</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Whisper-large-v3, full FT (15 ep.)</td><td>Sagalee</td><td>10.82%</td></tr>
+                <tr><td>Conformer, from scratch</td><td>Sagalee</td><td>15.32%</td></tr>
+                <tr><td>Whisper-small, full FT</td><td>WAXAL</td><td>24.6%</td></tr>
+                <tr><td>MMS-300M, FT</td><td>WAXAL</td><td>25.5%</td></tr>
+                <tr class="hi"><td><strong>Ours: <code>Whisper-LoRA (3k)</code></strong></td><td>Sagalee</td><td><strong>23.29%</strong></td></tr>
+              </tbody>
+            </table>
+            <div class="pill-card accent">
+              <div class="label"><strong>Sagalee Test (n=1,178, 8 unseen speakers):</strong><br/>
+              <strong>23.29% WER</strong> / <strong>5.13% CER</strong> &bull; Seen: 22.20% &bull; Unseen: 27.77%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: ASR ERROR BREAKDOWN -->
+    <section class="slide" data-notes="We audited all 6,093 substitutions, 664 deletions, and 643 insertions on Sagalee dev. Substitutions dominate (~82% of all errors). Even more revealing: 31.6% of one-to-one substitutions are pure vowel-length slips, and neither 4-beam search nor +1,000 LoRA steps reduced that percentage. Even native letter-level MMS-1B makes 26.3% vowel-length slips.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 1: Empirical Error Audit</div>
+          <h2>82% of ASR Errors Are Substitutions — 31.6% Vowel Length</h2>
+        </div>
+        <span class="takeaway">Acoustic-subword bottleneck, not beam search</span>
+      </div>
+      <div class="body">
+        <div class="split-65-35">
+          <div class="hero-fig">
+            <img src="docs/figures/asr_research/fig3_whisper_error_breakdown.png" alt="Whisper Error Breakdown"/>
+          </div>
+          <div class="stack">
+            <div class="pill-card warn">
+              <div class="big-num">1,053 / 3,333</div>
+              <div class="label"><strong>31.6%</strong> of 1-to-1 dev substitutions differ <em>only</em> in vowel length (<em>keessa</em> vs. <em>keessaa</em>).</div>
+            </div>
+            <div class="pill-card">
+              <div class="big-num">26.3% in MMS-1B</div>
+              <div class="label">Even native letter-level <code>MMS-1B</code> makes 976 vowel-length slips → acoustic duration modeling is the bottleneck.</div>
+            </div>
+            <div class="pill-card danger">
+              <div class="big-num">50 <code>hin-</code> Drops</div>
+              <div class="label">Negation deletions flip polarity (52 in MMS-1B).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: TOP SUBSTITUTIONS FIGURE -->
+    <section class="slide" data-notes="Here are the most frequent individual word substitutions on Sagalee and their impact. Notice how nearly all top errors are either vowel-length pairs, gemination, accepted spelling variants like tahe/ta'e, or hin- negation drops.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 1: Word-Level Diagnostics</div>
+          <h2>Top Word Substitutions &amp; Dialect Confounding</h2>
+        </div>
+        <span class="takeaway">8–12 eval speakers confound dialect WER</span>
+      </div>
+      <div class="body">
+        <div class="hero-fig">
+          <img src="docs/figures/asr_research/fig4_top_substitutions_and_impact.png" alt="Top Substitutions and Impact"/>
+        </div>
+        <div class="fig-strip-2">
+          <div class="pill-card"><div class="label"><strong>Spelling Variants:</strong> <em>tahe/ta'e</em> and <em>yookiin/ykn</em> are penalized by strict WER despite identical meaning.</div></div>
+          <div class="pill-card warn"><div class="label"><strong>Speaker vs. Dialect:</strong> Shawaa-Tuulama is hardest on dev (41.97% WER) yet easiest on test (16.18%, 1 speaker).</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: STAGE 2 TITLE DEPENDENCE -->
+    <section class="slide" data-notes="Now Stage 2—our biggest discovery. When mBART-50 was trained with article titles, it scored 19.46 ROUGE-1 (still behind a trivial 24.23 title-copy baseline). Real radio broadcasts have NO titles. Removing titles at inference collapsed mBART-50 to 11.32 ROUGE-1 and spiked Opening-Copy Rate to 55.5%. Extending context to 1,024 tokens left ROUGE-1 flat (11.35), proving title dependence—not truncation—caused the collapse.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 2: The Broadcast Reality Check</div>
+          <h2>Title-Trained <code>mBART-50</code> Collapses Without Titles</h2>
+        </div>
+        <span class="takeaway">55.5% opening-sentence copying</span>
+      </div>
+      <div class="body">
+        <div class="split-65-35">
+          <div class="hero-fig">
+            <img src="docs/figures/summarization/fig7_title_dependence.png" alt="Title Dependence Ablation"/>
+          </div>
+          <div class="stack">
+            <div class="pill-card danger">
+              <div class="big-num">19.46 → 11.32</div>
+              <div class="label">ROUGE-1 collapses below <strong>Lead-1 (12.52)</strong> when titles are removed.</div>
+            </div>
+            <div class="pill-card warn">
+              <div class="big-num">55.5% Copy Rate</div>
+              <div class="label">Without a title anchor, mBART copies the first 300 characters over half the time.</div>
+            </div>
+            <div class="pill-card">
+              <div class="big-num">1,024 tok = 11.35</div>
+              <div class="label">Doubling context window didn't help → <strong>title dependence, not truncation</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: STAGE 2 FAIR COMPARISON -->
+    <section class="slide" data-notes="Retraining mBART-50 without titles cut opening copying to 20.0%, but it still trailed Lead-1 (11.75 vs 12.52 ROUGE-1)—and a 50-row manual audit showed 60% of outputs hallucinated entities! Why? mBART-50 was never pretrained on Oromo. When we swapped in Oromo-pretrained AfriTeVa V2 Base under the exact same title-free LoRA setup, ROUGE-1 jumped to 15.01, opening copying dropped to 3.4%, and it beat both Lead-1 and Lead-2.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Stage 2: Oromo Pretraining Breakthrough</div>
+          <h2><code>AfriTeVa V2 Base</code> Beats Lead-1 &amp; Lead-2 Without Titles</h2>
+        </div>
+        <span class="takeaway">15.01 ROUGE-1 • Only 3.4% opening copy</span>
+      </div>
+      <div class="body">
+        <div class="split-65-35">
+          <div class="hero-fig">
+            <img src="docs/figures/summarization/fig6_fair_comparison.png" alt="Fair Summarization Comparison"/>
+          </div>
+          <div class="stack">
+            <div class="pill-card accent">
+              <div class="big-num">15.01 ROUGE-1</div>
+              <div class="label"><code>AfriTeVa V2 Base (Title-free)</code> beats Lead-1 (12.52) &amp; Lead-2 (13.62) with <strong>3.4%</strong> copying.</div>
+            </div>
+            <div class="pill-card">
+              <div class="big-num">13.81 / 27.05</div>
+              <div class="label">ASR-style bullets: <strong>13.81 ROUGE-1</strong> &amp; <strong>27.05 chrF++</strong> (16.06 best bullet).</div>
+            </div>
+            <div class="pill-card danger">
+              <div class="big-num">60% Hallucinations</div>
+              <div class="label">50-row audit of title-free mBART-50 found 30/50 outputs injected false entity priors.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: BULLETS & FAITHFULNESS -->
+    <section class="slide" data-notes="For multi-topic broadcasts, we chunk transcripts into <=400-token windows and deduplicate bullets at Jaccard >= 0.6, yielding 2.61 bullets per article on average. Guarded decoding (no_repeat_ngram_size=3, repetition_penalty=1.2) cuts repeated trigrams from 13.21% to 0.26%. End-to-end on 215 seconds of Sagalee dev audio on a T4 GPU, ASR took 12.4s and summarization took 1.8s. However, AfriTeVa's higher abstraction raises unsupported-entity flags to 14.3% (clean) and 31.2% (bullets).">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">End-to-End Cascade &amp; Faithfulness</div>
+          <h2>Chunked Bullets, Speed &amp; The Entity-Grounding Gap</h2>
+        </div>
+        <span class="takeaway">215s audio → 14.2s total on T4 GPU</span>
+      </div>
+      <div class="body">
+        <div class="split-65-35">
+          <div class="hero-fig">
+            <img src="docs/figures/summarization/fig8_bullets_and_faithfulness.png" alt="Bullets and Faithfulness"/>
+          </div>
+          <div class="stack">
+            <div class="pill-card accent">
+              <div class="big-num">12.4s + 1.8s</div>
+              <div class="label">215s Sagalee dev audio on T4: <strong>12.4s ASR</strong> (28.31% WER) + <strong>1.8s summary</strong> (3 bullets).</div>
+            </div>
+            <div class="pill-card primary">
+              <div class="big-num">13.21% → 0.26%</div>
+              <div class="label">Guarded 4-beam decoding eliminates 3-gram repetition loops on ASR text.</div>
+            </div>
+            <div class="pill-card warn">
+              <div class="big-num">31.2% Flagged</div>
+              <div class="label">AfriTeVa bullets have higher unsupported-entity flags → entity grounding is next.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: QUALITATIVE FAILURE EXAMPLES -->
+    <section class="slide" data-notes="Here are three concrete qualitative examples from our saved dev predictions and 50-row manual audit. Top left: vowel-length slip changing 'from the pitch' to 'inside the pitch'. Bottom left: dropping 'hin' flips 'should not continue'. Right: title-free mBART-50 hallucinating Prime Minister Abiy Ahmed into an article about online church services, contrasted with a grounded WHO Covid-19 vaccine bullet.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Qualitative Audit</div>
+          <h2>Real Examples From Saved Predictions &amp; Manual Audit</h2>
+        </div>
+        <span class="takeaway">Table 7 in paper • Verified outputs</span>
+      </div>
+      <div class="body">
+        <div class="split-50-50">
+          <div class="stack">
+            <div class="pill-card warn">
+              <div class="label"><strong>1. Vowel-Length Slip (<code>SPKR009_101</code>)</strong><br/>
+              <span class="muted">Ref:</span> "...dirree <strong>keessaa</strong> bahuun arsenaaliif oduu gaarii hin turre" <em>(leaving <strong>from</strong> the pitch)</em><br/>
+              <span style="color:#b45309;"><strong>4-beam:</strong></span> "...dirree <strong>keessa</strong> bahuun..." <em>(<strong>inside</strong> the pitch)</em></div>
+            </div>
+            <div class="pill-card danger">
+              <div class="label"><strong>2. Negation Deletion (<code>SPKR034_010</code>)</strong><br/>
+              <span class="muted">Ref:</span> "sun itti fufuu <strong>hin</strong> qabaatu" <em>(that should <strong>not</strong> continue)</em><br/>
+              <span style="color:#b91c1c;"><strong>4-beam:</strong></span> "sun itti fufuu<strong>n</strong> qabaatu" <em>(drops negation, flips polarity)</em></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="pill-card accent">
+              <div class="label"><strong>3. Grounded Bullet (<code>oduu-56466797</code>)</strong><br/>
+              <span class="muted">Src:</span> Talaallii Covid-19 &amp; Dhaabbata Fayyaa Addunyaa (WHO)<br/>
+              <span style="color:#0f766e;"><strong>Output:</strong></span> Faithfully summarizes WHO vaccine-sharing patent rights.</div>
+            </div>
+            <div class="pill-card danger">
+              <div class="label"><strong>4. Entity-Prior Hallucination (<code>oduu-52260258</code>)</strong><br/>
+              <span class="muted">Src:</span> Religious leaders holding online church services<br/>
+              <span style="color:#b91c1c;"><strong>Title-free mBART:</strong></span> Injects <em>"<strong>Ministirri Muummee Itoophiyaa Abiy Ahimad</strong>"</em> watching services online (absent from source!).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: LIVE DEMO -->
+    <section class="slide" data-notes="Now let's switch to our live Streamlit dashboard (app.py). We will run an audio clip through Whisper-LoRA (3k), inspect the Qubee normalization and script-purity check, compare mBART-50 Title-Free vs AfriTeVa V2 Base bulleted summaries, and show the Evaluation Metrics tab.">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Live Demonstration</div>
+          <h2>Interactive Dashboard (<code>app.py</code>)</h2>
+        </div>
+        <span class="takeaway">Local GPU or Kaggle + Pinggy Tunnel</span>
+      </div>
+      <div class="body">
+        <div class="fig-strip">
+          <div class="pill-card primary">
+            <div class="big-num">1. Audio Input</div>
+            <div class="label">Upload <code>.wav/.mp3</code>, pick a sample clip, or record live via microphone → 16 kHz chunked ASR.</div>
+          </div>
+          <div class="pill-card accent">
+            <div class="big-num">2. Live Backbone Swap</div>
+            <div class="label">Compare <code>mBART-50 Title-Free</code> vs. <code>AfriTeVa V2 Base</code> + experimental faithfulness guards.</div>
+          </div>
+          <div class="pill-card">
+            <div class="big-num">3. Audit &amp; Metrics</div>
+            <div class="label">Inspect Qubee script purity, per-stage latency, token fertility, and benchmark tables.</div>
+          </div>
+        </div>
+        <div class="pill-card" style="background:#0f172a; color:#f8fafc; border-color:#1e293b; text-align:center; padding:18px;">
+          <div class="label" style="color:#e2e8f0; font-size:15px;">
+            <strong>Run Locally:</strong> <code>streamlit run app.py</code> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <strong>Kaggle 2×T4:</strong> <code>notebooks/21_streamlit_live_demo/21_streamlit_live_demo.ipynb</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: LIMITATIONS & ROADMAP -->
+    <section class="slide" data-notes="To conclude: we showed that a parameter-efficient cascade can transcribe and summarize Afaan Oromoo on free 2xT4 GPUs. Our error audit pinpoints exactly where future gains must come from: (1) curating 5-10 real BBC/VOA broadcast clips, (2) faithfulness-constrained decoding to curb entity hallucinations, (3) multi-epoch full Whisper fine-tuning + Oromo LM rescoring for vowel-length and hin- errors, and (4) scaling Stage 2 to AfriTeVa V2 Large. Thank you—questions?">
+      <div class="slide-top">
+        <div>
+          <div class="kicker">Limitations &amp; Future Work</div>
+          <h2>Where Future Gains Must Come From</h2>
+        </div>
+        <span class="takeaway">Clear, empirically grounded roadmap</span>
+      </div>
+      <div class="body">
+        <div class="split-50-50">
+          <div class="pill-card warn" style="padding:20px;">
+            <h3 style="margin:0 0 10px; color:#b45309;">Honest Limitations</h3>
+            <ul class="label" style="margin:0 0 0 18px; line-height:1.6;">
+              <li><strong>Read vs. Broadcast Speech:</strong> Sagalee lacks background music, crosstalk, and unseen proper nouns.</li>
+              <li><strong>Undertraining:</strong> 2×T4 limits capped ASR to ~2 LoRA epochs while dev WER was still falling.</li>
+              <li><strong>Eval Skew:</strong> 78% dev sentence overlap; 8–12 speakers confound dialect comparisons.</li>
+              <li><strong>Entity Grounding:</strong> 31.2% unsupported-entity flags on AfriTeVa bullets.</li>
+            </ul>
+          </div>
+          <div class="pill-card primary" style="padding:20px;">
+            <h3 style="margin:0 0 10px; color:#1d4ed8;">Next Engineering Steps</h3>
+            <ol class="label" style="margin:0 0 0 18px; line-height:1.6;">
+              <li><strong>Real Broadcast Eval:</strong> Curate 5–10 verified BBC/VOA clips for true cascade WER &amp; faithfulness.</li>
+              <li><strong>Faithfulness Decoding:</strong> Source-gated person/title prior penalties &amp; diverse beam reranking.</li>
+              <li><strong>ASR Length &amp; Negation:</strong> Multi-epoch full Whisper-small FT + Oromo LM rescoring.</li>
+              <li><strong>Scale Stage 2:</strong> Evaluate <code>AfriTeVa V2 Large</code> &amp; ablate proxy tokens.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="pill-card accent" style="text-align:center;">
+          <div class="label"><strong>Core Takeaway:</strong> Oromo pretraining (<code>AfriTeVa V2</code>) breaks the lead-baseline ceiling; entity grounding &amp; acoustic vowel-length modeling are the next frontiers.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="notes-drawer" id="notesDrawer">
+    <h4>Speaker Notes</h4>
+    <p id="notesText"></p>
+  </div>
+
+  <footer class="controls">
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn" id="prevBtn">← Prev</button>
+      <button class="btn" id="nextBtn">Next →</button>
+      <span class="label muted" id="slideCounter" style="margin-left:8px;">1 / 16</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn" id="notesBtn">Speaker Notes (N)</button>
+      <button class="btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('slideCounter');
+    const progressBar = document.getElementById('progressBar');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesText = document.getElementById('notesText');
+    const notesBtn = document.getElementById('notesBtn');
+    let idx = 0;
+
+    function render(newIdx) {
+      idx = Math.max(0, Math.min(slides.length - 1, newIdx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      progressBar.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      notesText.textContent = slides[idx].dataset.notes || 'No notes for this slide.';
+      history.replaceState(null, '', `#slide-${idx + 1}`);
+    }
+
+    function toggleNotes() {
+      const open = notesDrawer.classList.toggle('open');
+      notesBtn.classList.toggle('active', open);
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => render(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => render(idx + 1));
+    notesBtn.addEventListener('click', toggleNotes);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        render(idx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        render(idx - 1);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      }
+    });
+
+    const hashMatch = location.hash.match(/^#slide-(\d+)$/);
+    render(hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0);
+  </script>
+</body>
+</html>
