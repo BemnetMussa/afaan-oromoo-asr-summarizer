@@ -1,0 +1,4662 @@
+{
+  "experiment": "Proposal A: Meaning-critical post-ASR error audit & lexicon post-correction",
+  "split": "turiabu/Sagalee (dev, n=2387) — test split untouched",
+  "lexicon_source": "dev_sentence_disjoint_5fold_cv_proxy",
+  "lexicon_caveat": "Sentence-disjoint CV groups all speaker occurrences of each unique normalized dev sentence into the same fold (0 exact sentence leakage), but remains an in-domain small-corpus proxy (~22k tokens/fold, 12 near_duplicate dev items); replace with Sagalee train + XL-Sum train lexicon via --lexicon-json for deployment.",
+  "ablation_configs": {
+    "skel_all_mc2_r1.5": {
+      "mode": "skeleton",
+      "only_oov": false,
+      "allow_hin_restore": false,
+      "min_count": 2,
+      "min_gain_ratio": 1.5
+    },
+    "skel_oov_mc2_r1.5": {
+      "mode": "skeleton",
+      "only_oov": true,
+      "allow_hin_restore": false,
+      "min_count": 2,
+      "min_gain_ratio": 1.5
+    },
+    "skel_all_mc3_r3.0": {
+      "mode": "skeleton",
+      "only_oov": false,
+      "allow_hin_restore": false,
+      "min_count": 3,
+      "min_gain_ratio": 3.0
+    },
+    "skel_all_mc5_r5.0": {
+      "mode": "skeleton",
+      "only_oov": false,
+      "allow_hin_restore": false,
+      "min_count": 5,
+      "min_gain_ratio": 5.0
+    },
+    "skel_hin_mc3_r3.0": {
+      "mode": "skeleton",
+      "only_oov": false,
+      "allow_hin_restore": true,
+      "min_count": 3,
+      "min_gain_ratio": 3.0,
+      "hin_restore_min_count": 3
+    },
+    "var1_all_mc2_r1.5_hin": {
+      "mode": "variants",
+      "max_hops": 1,
+      "only_oov": false,
+      "allow_hin_restore": true,
+      "min_count": 2,
+      "min_gain_ratio": 1.5
+    },
+    "var2_all_mc2_r1.5_hin": {
+      "mode": "variants",
+      "max_hops": 2,
+      "only_oov": false,
+      "allow_hin_restore": true,
+      "min_count": 2,
+      "min_gain_ratio": 1.5
+    }
+  },
+  "systems": {
+    "ckpt2000_greedy": {
+      "n": 2387,
+      "unique_refs": 2267,
+      "conditions": {
+        "baseline": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 32.14,
+            "cer_pct": 7.25,
+            "spaceless_cer_pct": 6.92,
+            "hits": 19855,
+            "substitutions": 7239,
+            "deletions": 786,
+            "insertions": 935,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1031,
+              "gemination_only": 143,
+              "hudhaa_only": 22,
+              "other_lexical_sub": 2232
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 39
+            },
+            "one_to_one_subs": 3428
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 0,
+            "utts_regressed": 0,
+            "utts_unchanged": 2387
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 30.85,
+                "cer_pct": 6.79,
+                "spaceless_cer_pct": 6.46,
+                "hits": 14643,
+                "substitutions": 5055,
+                "deletions": 504,
+                "insertions": 673,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 724,
+                  "gemination_only": 104,
+                  "hudhaa_only": 13,
+                  "other_lexical_sub": 1587
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 13,
+                  "total_hin_deletions": 27
+                },
+                "one_to_one_subs": 2428
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 65,
+                "pct_flip_risk_among_negated": 18.57,
+                "n_utts_with_extra_negation": 61,
+                "n_affirmative_with_false_negation": 24,
+                "pct_false_neg_among_affirmative": 1.58,
+                "mean_polarity_precision": 0.8256,
+                "mean_polarity_recall": 0.8143
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 35.64,
+                "cer_pct": 8.44,
+                "spaceless_cer_pct": 8.1,
+                "hits": 5073,
+                "substitutions": 2135,
+                "deletions": 279,
+                "insertions": 254,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 301,
+                  "gemination_only": 38,
+                  "hudhaa_only": 9,
+                  "other_lexical_sub": 627
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 5,
+                  "total_hin_deletions": 12
+                },
+                "one_to_one_subs": 975
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 8,
+                "pct_false_neg_among_affirmative": 1.88,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 27.62,
+              "cer_pct": 5.06
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 23.7,
+              "cer_pct": 5.06
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 46.86,
+              "cer_pct": 12.51
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 31.94,
+              "cer_pct": 7.14
+            }
+          }
+        },
+        "skel_all_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 34.96,
+            "cer_pct": 7.76,
+            "spaceless_cer_pct": 7.51,
+            "hits": 19064,
+            "substitutions": 8033,
+            "deletions": 783,
+            "insertions": 932,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1362,
+              "gemination_only": 150,
+              "hudhaa_only": 21,
+              "other_lexical_sub": 2138
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 18,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 36
+            },
+            "one_to_one_subs": 3671
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 209,
+            "utts_regressed": 777,
+            "utts_unchanged": 1401
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1966,
+            "vowel_length_fixes": 1613,
+            "gemination_fixes": 145,
+            "hudhaa_fixes": 27,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 181
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 33.93,
+                "cer_pct": 7.34,
+                "spaceless_cer_pct": 7.09,
+                "hits": 14019,
+                "substitutions": 5681,
+                "deletions": 502,
+                "insertions": 671,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 997,
+                  "gemination_only": 109,
+                  "hudhaa_only": 13,
+                  "other_lexical_sub": 1534
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 13,
+                  "hin_standalone_deletions": 13,
+                  "total_hin_deletions": 26
+                },
+                "one_to_one_subs": 2653
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 65,
+                "pct_flip_risk_among_negated": 18.57,
+                "n_utts_with_extra_negation": 61,
+                "n_affirmative_with_false_negation": 24,
+                "pct_false_neg_among_affirmative": 1.58,
+                "mean_polarity_precision": 0.8256,
+                "mean_polarity_recall": 0.8143
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 37.77,
+                "cer_pct": 8.84,
+                "spaceless_cer_pct": 8.57,
+                "hits": 4912,
+                "substitutions": 2297,
+                "deletions": 278,
+                "insertions": 253,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 357,
+                  "gemination_only": 41,
+                  "hudhaa_only": 8,
+                  "other_lexical_sub": 589
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 5,
+                  "hin_standalone_deletions": 5,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 995
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 8,
+                "pct_false_neg_among_affirmative": 1.88,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 29.83,
+              "cer_pct": 5.66
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 27.68,
+              "cer_pct": 5.79
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 48.17,
+              "cer_pct": 12.69
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 34.78,
+              "cer_pct": 7.65
+            }
+          }
+        },
+        "skel_oov_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 33.04,
+            "cer_pct": 7.46,
+            "spaceless_cer_pct": 7.16,
+            "hits": 19603,
+            "substitutions": 7491,
+            "deletions": 786,
+            "insertions": 935,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1128,
+              "gemination_only": 143,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2238
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3529
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 171,
+            "utts_regressed": 393,
+            "utts_unchanged": 1823
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 993,
+            "vowel_length_fixes": 748,
+            "gemination_fixes": 104,
+            "hudhaa_fixes": 15,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 126
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 31.88,
+                "cer_pct": 7.01,
+                "spaceless_cer_pct": 6.72,
+                "hits": 14435,
+                "substitutions": 5263,
+                "deletions": 504,
+                "insertions": 673,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 820,
+                  "gemination_only": 104,
+                  "hudhaa_only": 12,
+                  "other_lexical_sub": 1594
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 13,
+                  "hin_standalone_deletions": 13,
+                  "total_hin_deletions": 26
+                },
+                "one_to_one_subs": 2530
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 65,
+                "pct_flip_risk_among_negated": 18.57,
+                "n_utts_with_extra_negation": 61,
+                "n_affirmative_with_false_negation": 24,
+                "pct_false_neg_among_affirmative": 1.58,
+                "mean_polarity_precision": 0.8256,
+                "mean_polarity_recall": 0.8143
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 36.2,
+                "cer_pct": 8.59,
+                "spaceless_cer_pct": 8.3,
+                "hits": 5031,
+                "substitutions": 2177,
+                "deletions": 279,
+                "insertions": 254,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 302,
+                  "gemination_only": 39,
+                  "hudhaa_only": 8,
+                  "other_lexical_sub": 628
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 5,
+                  "total_hin_deletions": 12
+                },
+                "one_to_one_subs": 977
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 8,
+                "pct_false_neg_among_affirmative": 1.88,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 28.18,
+              "cer_pct": 5.36
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 25.0,
+              "cer_pct": 5.37
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 47.21,
+              "cer_pct": 12.53
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 32.85,
+              "cer_pct": 7.35
+            }
+          }
+        },
+        "skel_all_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 33.36,
+            "cer_pct": 7.49,
+            "spaceless_cer_pct": 7.2,
+            "hits": 19512,
+            "substitutions": 7584,
+            "deletions": 784,
+            "insertions": 933,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1176,
+              "gemination_only": 150,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2197
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3543
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 161,
+            "utts_regressed": 435,
+            "utts_unchanged": 1791
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1063,
+            "vowel_length_fixes": 846,
+            "gemination_fixes": 84,
+            "hudhaa_fixes": 18,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 115
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 32.22,
+                "cer_pct": 7.06,
+                "spaceless_cer_pct": 6.77,
+                "hits": 14365,
+                "substitutions": 5334,
+                "deletions": 503,
+                "insertions": 672,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 846,
+                  "gemination_only": 109,
+                  "hudhaa_only": 13,
+                  "other_lexical_sub": 1561
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 13,
+                  "total_hin_deletions": 27
+                },
+                "one_to_one_subs": 2529
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 65,
+                "pct_flip_risk_among_negated": 18.57,
+                "n_utts_with_extra_negation": 61,
+                "n_affirmative_with_false_negation": 24,
+                "pct_false_neg_among_affirmative": 1.58,
+                "mean_polarity_precision": 0.8256,
+                "mean_polarity_recall": 0.8143
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 36.45,
+                "cer_pct": 8.61,
+                "spaceless_cer_pct": 8.31,
+                "hits": 5011,
+                "substitutions": 2198,
+                "deletions": 278,
+                "insertions": 253,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 322,
+                  "gemination_only": 40,
+                  "hudhaa_only": 7,
+                  "other_lexical_sub": 619
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 6,
+                  "hin_standalone_deletions": 5,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 988
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 8,
+                "pct_false_neg_among_affirmative": 1.88,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 28.73,
+              "cer_pct": 5.44
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 25.54,
+              "cer_pct": 5.4
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 47.03,
+              "cer_pct": 12.55
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 33.18,
+              "cer_pct": 7.39
+            }
+          }
+        },
+        "skel_all_mc5_r5.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 33.03,
+            "cer_pct": 7.42,
+            "spaceless_cer_pct": 7.12,
+            "hits": 19605,
+            "substitutions": 7490,
+            "deletions": 785,
+            "insertions": 934,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1161,
+              "gemination_only": 153,
+              "hudhaa_only": 23,
+              "other_lexical_sub": 2212
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3549
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 127,
+            "utts_regressed": 340,
+            "utts_unchanged": 1920
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 729,
+            "vowel_length_fixes": 574,
+            "gemination_fixes": 67,
+            "hudhaa_fixes": 13,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 75
+          }
+        },
+        "skel_hin_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 33.36,
+            "cer_pct": 7.49,
+            "spaceless_cer_pct": 7.2,
+            "hits": 19512,
+            "substitutions": 7584,
+            "deletions": 784,
+            "insertions": 933,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1176,
+              "gemination_only": 150,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2197
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3543
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 161,
+            "utts_regressed": 435,
+            "utts_unchanged": 1791
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1063,
+            "vowel_length_fixes": 846,
+            "gemination_fixes": 84,
+            "hudhaa_fixes": 18,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 115
+          }
+        },
+        "var1_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 34.66,
+            "cer_pct": 7.64,
+            "spaceless_cer_pct": 7.38,
+            "hits": 19148,
+            "substitutions": 7949,
+            "deletions": 783,
+            "insertions": 932,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1365,
+              "gemination_only": 154,
+              "hudhaa_only": 25,
+              "other_lexical_sub": 2109
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 19,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 37
+            },
+            "one_to_one_subs": 3653
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 86,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.7974,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 210,
+            "utts_regressed": 727,
+            "utts_unchanged": 1450
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1780,
+            "vowel_length_fixes": 1570,
+            "gemination_fixes": 153,
+            "hudhaa_fixes": 16,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 1,
+            "other_lexicon_swaps": 40
+          }
+        },
+        "var2_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 34.9,
+            "cer_pct": 7.72,
+            "spaceless_cer_pct": 7.46,
+            "hits": 19082,
+            "substitutions": 8015,
+            "deletions": 783,
+            "insertions": 932,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1366,
+              "gemination_only": 151,
+              "hudhaa_only": 22,
+              "other_lexical_sub": 2131
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 19,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 37
+            },
+            "one_to_one_subs": 3670
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 94,
+            "pct_flip_risk_among_negated": 21.86,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 33,
+            "pct_false_neg_among_affirmative": 1.69,
+            "mean_polarity_precision": 0.7962,
+            "mean_polarity_recall": 0.7826
+          },
+          "vs_baseline": {
+            "utts_improved": 209,
+            "utts_regressed": 765,
+            "utts_unchanged": 1413
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1932,
+            "vowel_length_fixes": 1607,
+            "gemination_fixes": 142,
+            "hudhaa_fixes": 11,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 1,
+            "other_lexicon_swaps": 171
+          }
+        },
+        "oracle_meaning_only": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 27.73,
+            "cer_pct": 6.67,
+            "spaceless_cer_pct": 6.27,
+            "hits": 21083,
+            "substitutions": 6022,
+            "deletions": 775,
+            "insertions": 935,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 0,
+              "gemination_only": 0,
+              "hudhaa_only": 0,
+              "other_lexical_sub": 2211
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 0,
+              "hin_standalone_deletions": 7,
+              "total_hin_deletions": 7
+            },
+            "one_to_one_subs": 2211
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 65,
+            "pct_flip_risk_among_negated": 15.12,
+            "n_utts_with_extra_negation": 87,
+            "n_affirmative_with_false_negation": 32,
+            "pct_false_neg_among_affirmative": 1.64,
+            "mean_polarity_precision": 0.8241,
+            "mean_polarity_recall": 0.8512
+          },
+          "vs_baseline": {
+            "utts_improved": 938,
+            "utts_regressed": 0,
+            "utts_unchanged": 1449
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 26.57,
+                "cer_pct": 6.22,
+                "spaceless_cer_pct": 5.82,
+                "hits": 15507,
+                "substitutions": 4200,
+                "deletions": 495,
+                "insertions": 673,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 1573
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 4
+                },
+                "one_to_one_subs": 1573
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 44,
+                "pct_flip_risk_among_negated": 12.57,
+                "n_utts_with_extra_negation": 61,
+                "n_affirmative_with_false_negation": 24,
+                "pct_false_neg_among_affirmative": 1.58,
+                "mean_polarity_precision": 0.8494,
+                "mean_polarity_recall": 0.8757
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 30.87,
+                "cer_pct": 7.83,
+                "spaceless_cer_pct": 7.41,
+                "hits": 5430,
+                "substitutions": 1780,
+                "deletions": 277,
+                "insertions": 254,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 620
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 3,
+                  "total_hin_deletions": 3
+                },
+                "one_to_one_subs": 620
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 21,
+                "pct_flip_risk_among_negated": 26.92,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 8,
+                "pct_false_neg_among_affirmative": 1.88,
+                "mean_polarity_precision": 0.7051,
+                "mean_polarity_recall": 0.7372
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 23.76,
+              "cer_pct": 4.47
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 19.79,
+              "cer_pct": 4.52
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 42.76,
+              "cer_pct": 11.89
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 27.49,
+              "cer_pct": 6.56
+            }
+          }
+        }
+      },
+      "best_lexicon_config_by_wer": null,
+      "recoverable_wer_pts": 4.41
+    },
+    "ckpt2000_beam4": {
+      "n": 2387,
+      "unique_refs": 2267,
+      "conditions": {
+        "baseline": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.57,
+            "cer_pct": 6.44,
+            "spaceless_cer_pct": 6.23,
+            "hits": 20388,
+            "substitutions": 6760,
+            "deletions": 732,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1058,
+              "gemination_only": 135,
+              "hudhaa_only": 19,
+              "other_lexical_sub": 2225
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 22,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 40
+            },
+            "one_to_one_subs": 3437
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 0,
+            "utts_regressed": 0,
+            "utts_unchanged": 2387
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 28.27,
+                "cer_pct": 5.93,
+                "spaceless_cer_pct": 5.73,
+                "hits": 15018,
+                "substitutions": 4724,
+                "deletions": 460,
+                "insertions": 527,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 746,
+                  "gemination_only": 97,
+                  "hudhaa_only": 11,
+                  "other_lexical_sub": 1583
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 14,
+                  "total_hin_deletions": 29
+                },
+                "one_to_one_subs": 2437
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 61,
+                "pct_flip_risk_among_negated": 17.43,
+                "n_utts_with_extra_negation": 57,
+                "n_affirmative_with_false_negation": 23,
+                "pct_false_neg_among_affirmative": 1.51,
+                "mean_polarity_precision": 0.8353,
+                "mean_polarity_recall": 0.8257
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 33.14,
+                "cer_pct": 7.76,
+                "spaceless_cer_pct": 7.53,
+                "hits": 5224,
+                "substitutions": 1995,
+                "deletions": 268,
+                "insertions": 218,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 307,
+                  "gemination_only": 37,
+                  "hudhaa_only": 8,
+                  "other_lexical_sub": 623
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 975
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 27,
+                "pct_flip_risk_among_negated": 34.62,
+                "n_utts_with_extra_negation": 23,
+                "n_affirmative_with_false_negation": 4,
+                "pct_false_neg_among_affirmative": 0.94,
+                "mean_polarity_precision": 0.6933,
+                "mean_polarity_recall": 0.6603
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 19.34,
+              "cer_pct": 3.43
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 22.01,
+              "cer_pct": 4.86
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 45.64,
+              "cer_pct": 12.2
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 29.3,
+              "cer_pct": 6.28
+            }
+          }
+        },
+        "skel_all_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 32.59,
+            "cer_pct": 6.96,
+            "spaceless_cer_pct": 6.83,
+            "hits": 19543,
+            "substitutions": 7607,
+            "deletions": 730,
+            "insertions": 750,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1421,
+              "gemination_only": 149,
+              "hudhaa_only": 19,
+              "other_lexical_sub": 2128
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 19,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 37
+            },
+            "one_to_one_subs": 3717
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 201,
+            "utts_regressed": 812,
+            "utts_unchanged": 1374
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1932,
+            "vowel_length_fixes": 1589,
+            "gemination_fixes": 140,
+            "hudhaa_fixes": 27,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 176
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 31.51,
+                "cer_pct": 6.49,
+                "spaceless_cer_pct": 6.38,
+                "hits": 14362,
+                "substitutions": 5382,
+                "deletions": 458,
+                "insertions": 525,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 1041,
+                  "gemination_only": 110,
+                  "hudhaa_only": 12,
+                  "other_lexical_sub": 1524
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 14,
+                  "total_hin_deletions": 28
+                },
+                "one_to_one_subs": 2687
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 61,
+                "pct_flip_risk_among_negated": 17.43,
+                "n_utts_with_extra_negation": 57,
+                "n_affirmative_with_false_negation": 23,
+                "pct_false_neg_among_affirmative": 1.51,
+                "mean_polarity_precision": 0.8353,
+                "mean_polarity_recall": 0.8257
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 35.57,
+                "cer_pct": 8.18,
+                "spaceless_cer_pct": 8.01,
+                "hits": 5042,
+                "substitutions": 2177,
+                "deletions": 268,
+                "insertions": 218,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 371,
+                  "gemination_only": 39,
+                  "hudhaa_only": 7,
+                  "other_lexical_sub": 586
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 5,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 9
+                },
+                "one_to_one_subs": 1003
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 27,
+                "pct_flip_risk_among_negated": 34.62,
+                "n_utts_with_extra_negation": 23,
+                "n_affirmative_with_false_negation": 4,
+                "pct_false_neg_among_affirmative": 0.94,
+                "mean_polarity_precision": 0.6933,
+                "mean_polarity_recall": 0.6603
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 22.65,
+              "cer_pct": 3.95
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 26.23,
+              "cer_pct": 5.64
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 46.68,
+              "cer_pct": 12.29
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 32.35,
+              "cer_pct": 6.8
+            }
+          }
+        },
+        "skel_oov_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.61,
+            "cer_pct": 6.65,
+            "spaceless_cer_pct": 6.48,
+            "hits": 20099,
+            "substitutions": 7049,
+            "deletions": 732,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1178,
+              "gemination_only": 137,
+              "hudhaa_only": 18,
+              "other_lexical_sub": 2229
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 39
+            },
+            "one_to_one_subs": 3562
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 160,
+            "utts_regressed": 410,
+            "utts_unchanged": 1817
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 956,
+            "vowel_length_fixes": 723,
+            "gemination_fixes": 99,
+            "hudhaa_fixes": 14,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 120
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 29.39,
+                "cer_pct": 6.16,
+                "spaceless_cer_pct": 6.0,
+                "hits": 14791,
+                "substitutions": 4951,
+                "deletions": 460,
+                "insertions": 527,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 858,
+                  "gemination_only": 100,
+                  "hudhaa_only": 11,
+                  "other_lexical_sub": 1593
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 14,
+                  "total_hin_deletions": 28
+                },
+                "one_to_one_subs": 2562
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 61,
+                "pct_flip_risk_among_negated": 17.43,
+                "n_utts_with_extra_negation": 57,
+                "n_affirmative_with_false_negation": 23,
+                "pct_false_neg_among_affirmative": 1.51,
+                "mean_polarity_precision": 0.8353,
+                "mean_polarity_recall": 0.8257
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 33.93,
+                "cer_pct": 7.93,
+                "spaceless_cer_pct": 7.73,
+                "hits": 5165,
+                "substitutions": 2054,
+                "deletions": 268,
+                "insertions": 218,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 314,
+                  "gemination_only": 37,
+                  "hudhaa_only": 7,
+                  "other_lexical_sub": 617
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 975
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 27,
+                "pct_flip_risk_among_negated": 34.62,
+                "n_utts_with_extra_negation": 23,
+                "n_affirmative_with_false_negation": 4,
+                "pct_false_neg_among_affirmative": 0.94,
+                "mean_polarity_precision": 0.6933,
+                "mean_polarity_recall": 0.6603
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 20.44,
+              "cer_pct": 3.57
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 23.54,
+              "cer_pct": 5.22
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 45.55,
+              "cer_pct": 12.15
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 30.37,
+              "cer_pct": 6.5
+            }
+          }
+        },
+        "skel_all_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.92,
+            "cer_pct": 6.69,
+            "spaceless_cer_pct": 6.52,
+            "hits": 20012,
+            "substitutions": 7136,
+            "deletions": 732,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1221,
+              "gemination_only": 149,
+              "hudhaa_only": 18,
+              "other_lexical_sub": 2194
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 39
+            },
+            "one_to_one_subs": 3582
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 150,
+            "utts_regressed": 449,
+            "utts_unchanged": 1788
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1041,
+            "vowel_length_fixes": 830,
+            "gemination_fixes": 82,
+            "hudhaa_fixes": 19,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 110
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 29.76,
+                "cer_pct": 6.21,
+                "spaceless_cer_pct": 6.05,
+                "hits": 14716,
+                "substitutions": 5026,
+                "deletions": 460,
+                "insertions": 527,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 882,
+                  "gemination_only": 110,
+                  "hudhaa_only": 12,
+                  "other_lexical_sub": 1557
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 14,
+                  "total_hin_deletions": 29
+                },
+                "one_to_one_subs": 2561
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 61,
+                "pct_flip_risk_among_negated": 17.43,
+                "n_utts_with_extra_negation": 57,
+                "n_affirmative_with_false_negation": 23,
+                "pct_false_neg_among_affirmative": 1.51,
+                "mean_polarity_precision": 0.8353,
+                "mean_polarity_recall": 0.8257
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 34.07,
+                "cer_pct": 7.94,
+                "spaceless_cer_pct": 7.73,
+                "hits": 5154,
+                "substitutions": 2065,
+                "deletions": 268,
+                "insertions": 218,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 331,
+                  "gemination_only": 38,
+                  "hudhaa_only": 6,
+                  "other_lexical_sub": 619
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 6,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 994
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 27,
+                "pct_flip_risk_among_negated": 34.62,
+                "n_utts_with_extra_negation": 23,
+                "n_affirmative_with_false_negation": 4,
+                "pct_false_neg_among_affirmative": 0.94,
+                "mean_polarity_precision": 0.6933,
+                "mean_polarity_recall": 0.6603
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 20.99,
+              "cer_pct": 3.65
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 24.0,
+              "cer_pct": 5.23
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 45.72,
+              "cer_pct": 12.17
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 30.67,
+              "cer_pct": 6.54
+            }
+          }
+        },
+        "skel_all_mc5_r5.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.54,
+            "cer_pct": 6.61,
+            "spaceless_cer_pct": 6.43,
+            "hits": 20117,
+            "substitutions": 7031,
+            "deletions": 732,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1205,
+              "gemination_only": 148,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2202
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 39
+            },
+            "one_to_one_subs": 3575
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 120,
+            "utts_regressed": 354,
+            "utts_unchanged": 1913
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 715,
+            "vowel_length_fixes": 565,
+            "gemination_fixes": 67,
+            "hudhaa_fixes": 13,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 70
+          }
+        },
+        "skel_hin_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.92,
+            "cer_pct": 6.69,
+            "spaceless_cer_pct": 6.52,
+            "hits": 20012,
+            "substitutions": 7136,
+            "deletions": 732,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1221,
+              "gemination_only": 149,
+              "hudhaa_only": 18,
+              "other_lexical_sub": 2194
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 39
+            },
+            "one_to_one_subs": 3582
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8109,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 150,
+            "utts_regressed": 449,
+            "utts_unchanged": 1788
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1041,
+            "vowel_length_fixes": 830,
+            "gemination_fixes": 82,
+            "hudhaa_fixes": 19,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 110
+          }
+        },
+        "var1_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 32.28,
+            "cer_pct": 6.84,
+            "spaceless_cer_pct": 6.7,
+            "hits": 19630,
+            "substitutions": 7520,
+            "deletions": 730,
+            "insertions": 750,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1425,
+              "gemination_only": 155,
+              "hudhaa_only": 23,
+              "other_lexical_sub": 2094
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3697
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 79,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8128,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 199,
+            "utts_regressed": 755,
+            "utts_unchanged": 1433
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1751,
+            "vowel_length_fixes": 1544,
+            "gemination_fixes": 149,
+            "hudhaa_fixes": 15,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 1,
+            "other_lexicon_swaps": 42
+          }
+        },
+        "var2_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 32.51,
+            "cer_pct": 6.92,
+            "spaceless_cer_pct": 6.79,
+            "hits": 19565,
+            "substitutions": 7585,
+            "deletions": 730,
+            "insertions": 750,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1429,
+              "gemination_only": 151,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2118
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 20,
+              "hin_standalone_deletions": 18,
+              "total_hin_deletions": 38
+            },
+            "one_to_one_subs": 3718
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 88,
+            "pct_flip_risk_among_negated": 20.47,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 28,
+            "pct_false_neg_among_affirmative": 1.43,
+            "mean_polarity_precision": 0.8116,
+            "mean_polarity_recall": 0.7965
+          },
+          "vs_baseline": {
+            "utts_improved": 200,
+            "utts_regressed": 797,
+            "utts_unchanged": 1390
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1903,
+            "vowel_length_fixes": 1582,
+            "gemination_fixes": 139,
+            "hudhaa_fixes": 11,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 1,
+            "other_lexicon_swaps": 170
+          }
+        },
+        "oracle_meaning_only": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 25.1,
+            "cer_pct": 5.86,
+            "spaceless_cer_pct": 5.58,
+            "hits": 21634,
+            "substitutions": 5526,
+            "deletions": 720,
+            "insertions": 752,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 0,
+              "gemination_only": 0,
+              "hudhaa_only": 0,
+              "other_lexical_sub": 2203
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 0,
+              "hin_standalone_deletions": 6,
+              "total_hin_deletions": 6
+            },
+            "one_to_one_subs": 2203
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 57,
+            "pct_flip_risk_among_negated": 13.26,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 27,
+            "pct_false_neg_among_affirmative": 1.38,
+            "mean_polarity_precision": 0.8399,
+            "mean_polarity_recall": 0.8698
+          },
+          "vs_baseline": {
+            "utts_improved": 963,
+            "utts_regressed": 0,
+            "utts_unchanged": 1424
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 23.91,
+                "cer_pct": 5.36,
+                "spaceless_cer_pct": 5.09,
+                "hits": 15898,
+                "substitutions": 3855,
+                "deletions": 449,
+                "insertions": 527,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 1568
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 3,
+                  "total_hin_deletions": 3
+                },
+                "one_to_one_subs": 1568
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 37,
+                "pct_flip_risk_among_negated": 10.57,
+                "n_utts_with_extra_negation": 57,
+                "n_affirmative_with_false_negation": 23,
+                "pct_false_neg_among_affirmative": 1.51,
+                "mean_polarity_precision": 0.861,
+                "mean_polarity_recall": 0.8957
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 28.33,
+                "cer_pct": 7.16,
+                "spaceless_cer_pct": 6.85,
+                "hits": 5584,
+                "substitutions": 1636,
+                "deletions": 267,
+                "insertions": 218,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 616
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 3,
+                  "total_hin_deletions": 3
+                },
+                "one_to_one_subs": 616
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 20,
+                "pct_flip_risk_among_negated": 25.64,
+                "n_utts_with_extra_negation": 23,
+                "n_affirmative_with_false_negation": 4,
+                "pct_false_neg_among_affirmative": 0.94,
+                "mean_polarity_precision": 0.7368,
+                "mean_polarity_recall": 0.75
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 14.36,
+              "cer_pct": 2.68
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 18.25,
+              "cer_pct": 4.35
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 41.62,
+              "cer_pct": 11.64
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 24.78,
+              "cer_pct": 5.7
+            }
+          }
+        }
+      },
+      "best_lexicon_config_by_wer": null,
+      "recoverable_wer_pts": 4.47
+    },
+    "continued_greedy": {
+      "n": 2387,
+      "unique_refs": 2267,
+      "conditions": {
+        "baseline": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 27.86,
+            "cer_pct": 6.12,
+            "spaceless_cer_pct": 5.92,
+            "hits": 20797,
+            "substitutions": 6391,
+            "deletions": 692,
+            "insertions": 684,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1044,
+              "gemination_only": 135,
+              "hudhaa_only": 16,
+              "other_lexical_sub": 2141
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 24,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 46
+            },
+            "one_to_one_subs": 3336
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 0,
+            "utts_regressed": 0,
+            "utts_unchanged": 2387
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 26.2,
+                "cer_pct": 5.57,
+                "spaceless_cer_pct": 5.39,
+                "hits": 15360,
+                "substitutions": 4399,
+                "deletions": 443,
+                "insertions": 451,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 731,
+                  "gemination_only": 102,
+                  "hudhaa_only": 10,
+                  "other_lexical_sub": 1529
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 16,
+                  "hin_standalone_deletions": 18,
+                  "total_hin_deletions": 34
+                },
+                "one_to_one_subs": 2372
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 66,
+                "pct_flip_risk_among_negated": 18.86,
+                "n_utts_with_extra_negation": 56,
+                "n_affirmative_with_false_negation": 18,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.8363,
+                "mean_polarity_recall": 0.8114
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 32.4,
+                "cer_pct": 7.58,
+                "spaceless_cer_pct": 7.31,
+                "hits": 5289,
+                "substitutions": 1952,
+                "deletions": 246,
+                "insertions": 228,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 307,
+                  "gemination_only": 32,
+                  "hudhaa_only": 6,
+                  "other_lexical_sub": 598
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 8,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 12
+                },
+                "one_to_one_subs": 943
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 7,
+                "pct_false_neg_among_affirmative": 1.65,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 21.55,
+              "cer_pct": 4.62
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 19.17,
+              "cer_pct": 4.03
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 43.54,
+              "cer_pct": 11.65
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 27.64,
+              "cer_pct": 5.99
+            }
+          }
+        },
+        "skel_all_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 31.06,
+            "cer_pct": 6.66,
+            "spaceless_cer_pct": 6.55,
+            "hits": 19899,
+            "substitutions": 7294,
+            "deletions": 687,
+            "insertions": 679,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1440,
+              "gemination_only": 156,
+              "hudhaa_only": 22,
+              "other_lexical_sub": 2066
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 43
+            },
+            "one_to_one_subs": 3684
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 197,
+            "utts_regressed": 826,
+            "utts_unchanged": 1364
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1976,
+            "vowel_length_fixes": 1641,
+            "gemination_fixes": 146,
+            "hudhaa_fixes": 20,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 169
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 29.61,
+                "cer_pct": 6.14,
+                "spaceless_cer_pct": 6.06,
+                "hits": 14668,
+                "substitutions": 5094,
+                "deletions": 440,
+                "insertions": 448,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 1050,
+                  "gemination_only": 118,
+                  "hudhaa_only": 16,
+                  "other_lexical_sub": 1479
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 18,
+                  "total_hin_deletions": 33
+                },
+                "one_to_one_subs": 2663
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 66,
+                "pct_flip_risk_among_negated": 18.86,
+                "n_utts_with_extra_negation": 56,
+                "n_affirmative_with_false_negation": 18,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.8363,
+                "mean_polarity_recall": 0.8114
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 35.06,
+                "cer_pct": 8.02,
+                "spaceless_cer_pct": 7.83,
+                "hits": 5089,
+                "substitutions": 2153,
+                "deletions": 245,
+                "insertions": 227,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 382,
+                  "gemination_only": 37,
+                  "hudhaa_only": 6,
+                  "other_lexical_sub": 573
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 6,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 998
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 7,
+                "pct_false_neg_among_affirmative": 1.65,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 23.2,
+              "cer_pct": 4.91
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 23.47,
+              "cer_pct": 4.81
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 44.85,
+              "cer_pct": 11.75
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 30.88,
+              "cer_pct": 6.53
+            }
+          }
+        },
+        "skel_oov_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 28.97,
+            "cer_pct": 6.34,
+            "spaceless_cer_pct": 6.17,
+            "hits": 20485,
+            "substitutions": 6706,
+            "deletions": 689,
+            "insertions": 681,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1186,
+              "gemination_only": 149,
+              "hudhaa_only": 19,
+              "other_lexical_sub": 2146
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 23,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 45
+            },
+            "one_to_one_subs": 3500
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 166,
+            "utts_regressed": 433,
+            "utts_unchanged": 1788
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 960,
+            "vowel_length_fixes": 741,
+            "gemination_fixes": 102,
+            "hudhaa_fixes": 9,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 108
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 27.41,
+                "cer_pct": 5.8,
+                "spaceless_cer_pct": 5.66,
+                "hits": 15113,
+                "substitutions": 4648,
+                "deletions": 441,
+                "insertions": 449,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 851,
+                  "gemination_only": 110,
+                  "hudhaa_only": 14,
+                  "other_lexical_sub": 1532
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 18,
+                  "total_hin_deletions": 33
+                },
+                "one_to_one_subs": 2507
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 66,
+                "pct_flip_risk_among_negated": 18.86,
+                "n_utts_with_extra_negation": 56,
+                "n_affirmative_with_false_negation": 18,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.8363,
+                "mean_polarity_recall": 0.8114
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 33.23,
+                "cer_pct": 7.74,
+                "spaceless_cer_pct": 7.51,
+                "hits": 5227,
+                "substitutions": 2014,
+                "deletions": 246,
+                "insertions": 228,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 330,
+                  "gemination_only": 38,
+                  "hudhaa_only": 5,
+                  "other_lexical_sub": 600
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 8,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 12
+                },
+                "one_to_one_subs": 973
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 7,
+                "pct_false_neg_among_affirmative": 1.65,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 22.1,
+              "cer_pct": 4.69
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 20.86,
+              "cer_pct": 4.41
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 43.72,
+              "cer_pct": 11.58
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 28.77,
+              "cer_pct": 6.21
+            }
+          }
+        },
+        "skel_all_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.32,
+            "cer_pct": 6.38,
+            "spaceless_cer_pct": 6.22,
+            "hits": 20388,
+            "substitutions": 6802,
+            "deletions": 690,
+            "insertions": 682,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1228,
+              "gemination_only": 152,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2123
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 43
+            },
+            "one_to_one_subs": 3523
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 165,
+            "utts_regressed": 478,
+            "utts_unchanged": 1744
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1086,
+            "vowel_length_fixes": 890,
+            "gemination_fixes": 82,
+            "hudhaa_fixes": 13,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 101
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 27.79,
+                "cer_pct": 5.85,
+                "spaceless_cer_pct": 5.72,
+                "hits": 15038,
+                "substitutions": 4722,
+                "deletions": 442,
+                "insertions": 450,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 877,
+                  "gemination_only": 115,
+                  "hudhaa_only": 15,
+                  "other_lexical_sub": 1517
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 18,
+                  "total_hin_deletions": 32
+                },
+                "one_to_one_subs": 2524
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 66,
+                "pct_flip_risk_among_negated": 18.86,
+                "n_utts_with_extra_negation": 56,
+                "n_affirmative_with_false_negation": 18,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.8363,
+                "mean_polarity_recall": 0.8114
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 33.51,
+                "cer_pct": 7.77,
+                "spaceless_cer_pct": 7.54,
+                "hits": 5205,
+                "substitutions": 2037,
+                "deletions": 245,
+                "insertions": 227,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 342,
+                  "gemination_only": 36,
+                  "hudhaa_only": 5,
+                  "other_lexical_sub": 592
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 975
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 29,
+                "pct_flip_risk_among_negated": 37.18,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 7,
+                "pct_false_neg_among_affirmative": 1.65,
+                "mean_polarity_precision": 0.6579,
+                "mean_polarity_recall": 0.6346
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 22.1,
+              "cer_pct": 4.69
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 21.09,
+              "cer_pct": 4.37
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 43.72,
+              "cer_pct": 11.66
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 29.14,
+              "cer_pct": 6.26
+            }
+          }
+        },
+        "skel_all_mc5_r5.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.02,
+            "cer_pct": 6.32,
+            "spaceless_cer_pct": 6.15,
+            "hits": 20471,
+            "substitutions": 6718,
+            "deletions": 691,
+            "insertions": 683,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1218,
+              "gemination_only": 154,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2129
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 22,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 44
+            },
+            "one_to_one_subs": 3521
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 112,
+            "utts_regressed": 386,
+            "utts_unchanged": 1889
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 740,
+            "vowel_length_fixes": 608,
+            "gemination_fixes": 69,
+            "hudhaa_fixes": 6,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 57
+          }
+        },
+        "skel_hin_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.32,
+            "cer_pct": 6.38,
+            "spaceless_cer_pct": 6.22,
+            "hits": 20388,
+            "substitutions": 6802,
+            "deletions": 690,
+            "insertions": 682,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1228,
+              "gemination_only": 152,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2123
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 22,
+              "total_hin_deletions": 43
+            },
+            "one_to_one_subs": 3523
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 95,
+            "pct_flip_risk_among_negated": 22.09,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8046,
+            "mean_polarity_recall": 0.7802
+          },
+          "vs_baseline": {
+            "utts_improved": 165,
+            "utts_regressed": 478,
+            "utts_unchanged": 1744
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1086,
+            "vowel_length_fixes": 890,
+            "gemination_fixes": 82,
+            "hudhaa_fixes": 13,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 101
+          }
+        },
+        "var1_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.73,
+            "cer_pct": 6.56,
+            "spaceless_cer_pct": 6.44,
+            "hits": 19991,
+            "substitutions": 7202,
+            "deletions": 687,
+            "insertions": 679,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1450,
+              "gemination_only": 163,
+              "hudhaa_only": 23,
+              "other_lexical_sub": 2020
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 26,
+              "total_hin_deletions": 47
+            },
+            "one_to_one_subs": 3656
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 96,
+            "pct_flip_risk_among_negated": 22.33,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8139,
+            "mean_polarity_recall": 0.7779
+          },
+          "vs_baseline": {
+            "utts_improved": 196,
+            "utts_regressed": 769,
+            "utts_unchanged": 1422
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1806,
+            "vowel_length_fixes": 1602,
+            "gemination_fixes": 153,
+            "hudhaa_fixes": 10,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 6,
+            "other_lexicon_swaps": 35
+          }
+        },
+        "var2_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 30.98,
+            "cer_pct": 6.63,
+            "spaceless_cer_pct": 6.51,
+            "hits": 19922,
+            "substitutions": 7271,
+            "deletions": 687,
+            "insertions": 679,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1447,
+              "gemination_only": 157,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2058
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 26,
+              "total_hin_deletions": 47
+            },
+            "one_to_one_subs": 3682
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 96,
+            "pct_flip_risk_among_negated": 22.33,
+            "n_utts_with_extra_negation": 79,
+            "n_affirmative_with_false_negation": 26,
+            "pct_false_neg_among_affirmative": 1.33,
+            "mean_polarity_precision": 0.8107,
+            "mean_polarity_recall": 0.7779
+          },
+          "vs_baseline": {
+            "utts_improved": 200,
+            "utts_regressed": 811,
+            "utts_unchanged": 1376
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1949,
+            "vowel_length_fixes": 1631,
+            "gemination_fixes": 144,
+            "hudhaa_fixes": 6,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 6,
+            "other_lexicon_swaps": 162
+          }
+        },
+        "oracle_meaning_only": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 23.44,
+            "cer_pct": 5.55,
+            "spaceless_cer_pct": 5.27,
+            "hits": 22029,
+            "substitutions": 5172,
+            "deletions": 679,
+            "insertions": 684,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 0,
+              "gemination_only": 0,
+              "hudhaa_only": 0,
+              "other_lexical_sub": 2117
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 0,
+              "hin_standalone_deletions": 9,
+              "total_hin_deletions": 9
+            },
+            "one_to_one_subs": 2117
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 64,
+            "pct_flip_risk_among_negated": 14.88,
+            "n_utts_with_extra_negation": 82,
+            "n_affirmative_with_false_negation": 25,
+            "pct_false_neg_among_affirmative": 1.28,
+            "mean_polarity_precision": 0.8364,
+            "mean_polarity_recall": 0.8558
+          },
+          "vs_baseline": {
+            "utts_improved": 947,
+            "utts_regressed": 0,
+            "utts_unchanged": 1440
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 21.89,
+                "cer_pct": 5.0,
+                "spaceless_cer_pct": 4.75,
+                "hits": 16231,
+                "substitutions": 3540,
+                "deletions": 431,
+                "insertions": 451,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 1513
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 6,
+                  "total_hin_deletions": 6
+                },
+                "one_to_one_subs": 1513
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 42,
+                "pct_flip_risk_among_negated": 12.0,
+                "n_utts_with_extra_negation": 56,
+                "n_affirmative_with_false_negation": 18,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.8639,
+                "mean_polarity_recall": 0.8829
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 27.67,
+                "cer_pct": 6.98,
+                "spaceless_cer_pct": 6.64,
+                "hits": 5643,
+                "substitutions": 1599,
+                "deletions": 245,
+                "insertions": 228,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 590
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 3,
+                  "total_hin_deletions": 3
+                },
+                "one_to_one_subs": 590
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 22,
+                "pct_flip_risk_among_negated": 28.21,
+                "n_utts_with_extra_negation": 26,
+                "n_affirmative_with_false_negation": 7,
+                "pct_false_neg_among_affirmative": 1.65,
+                "mean_polarity_precision": 0.7078,
+                "mean_polarity_recall": 0.7308
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 17.68,
+              "cer_pct": 4.02
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 15.57,
+              "cer_pct": 3.53
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 39.62,
+              "cer_pct": 11.14
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 23.15,
+              "cer_pct": 5.41
+            }
+          }
+        }
+      },
+      "best_lexicon_config_by_wer": null,
+      "recoverable_wer_pts": 4.42
+    },
+    "continued_beam4": {
+      "n": 2387,
+      "unique_refs": 2267,
+      "conditions": {
+        "baseline": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 26.54,
+            "cer_pct": 5.75,
+            "spaceless_cer_pct": 5.61,
+            "hits": 21123,
+            "substitutions": 6093,
+            "deletions": 664,
+            "insertions": 643,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1053,
+              "gemination_only": 138,
+              "hudhaa_only": 19,
+              "other_lexical_sub": 2123
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 26,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 50
+            },
+            "one_to_one_subs": 3333
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 0,
+            "utts_regressed": 0,
+            "utts_unchanged": 2387
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 25.01,
+                "cer_pct": 5.22,
+                "spaceless_cer_pct": 5.09,
+                "hits": 15575,
+                "substitutions": 4199,
+                "deletions": 428,
+                "insertions": 425,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 737,
+                  "gemination_only": 105,
+                  "hudhaa_only": 11,
+                  "other_lexical_sub": 1519
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 16,
+                  "hin_standalone_deletions": 20,
+                  "total_hin_deletions": 36
+                },
+                "one_to_one_subs": 2372
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 70,
+                "pct_flip_risk_among_negated": 20.0,
+                "n_utts_with_extra_negation": 53,
+                "n_affirmative_with_false_negation": 14,
+                "pct_false_neg_among_affirmative": 0.92,
+                "mean_polarity_precision": 0.8419,
+                "mean_polarity_recall": 0.8
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 30.73,
+                "cer_pct": 7.14,
+                "spaceless_cer_pct": 6.95,
+                "hits": 5399,
+                "substitutions": 1854,
+                "deletions": 234,
+                "insertions": 213,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 309,
+                  "gemination_only": 32,
+                  "hudhaa_only": 8,
+                  "other_lexical_sub": 589
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 10,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 14
+                },
+                "one_to_one_subs": 938
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 28,
+                "pct_flip_risk_among_negated": 35.9,
+                "n_utts_with_extra_negation": 24,
+                "n_affirmative_with_false_negation": 5,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.68,
+                "mean_polarity_recall": 0.6474
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 19.89,
+              "cer_pct": 4.1
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 18.87,
+              "cer_pct": 4.04
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 41.97,
+              "cer_pct": 11.06
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 26.29,
+              "cer_pct": 5.61
+            }
+          }
+        },
+        "skel_all_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.9,
+            "cer_pct": 6.31,
+            "spaceless_cer_pct": 6.26,
+            "hits": 20184,
+            "substitutions": 7036,
+            "deletions": 660,
+            "insertions": 639,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1469,
+              "gemination_only": 162,
+              "hudhaa_only": 23,
+              "other_lexical_sub": 2045
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 22,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 46
+            },
+            "one_to_one_subs": 3699
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 188,
+            "utts_regressed": 850,
+            "utts_unchanged": 1349
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1942,
+            "vowel_length_fixes": 1619,
+            "gemination_fixes": 135,
+            "hudhaa_fixes": 21,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 167
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 28.55,
+                "cer_pct": 5.81,
+                "spaceless_cer_pct": 5.77,
+                "hits": 14858,
+                "substitutions": 4918,
+                "deletions": 426,
+                "insertions": 423,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 1070,
+                  "gemination_only": 125,
+                  "hudhaa_only": 15,
+                  "other_lexical_sub": 1472
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 20,
+                  "total_hin_deletions": 35
+                },
+                "one_to_one_subs": 2682
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 70,
+                "pct_flip_risk_among_negated": 20.0,
+                "n_utts_with_extra_negation": 53,
+                "n_affirmative_with_false_negation": 14,
+                "pct_false_neg_among_affirmative": 0.92,
+                "mean_polarity_precision": 0.8419,
+                "mean_polarity_recall": 0.8
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 33.6,
+                "cer_pct": 7.62,
+                "spaceless_cer_pct": 7.5,
+                "hits": 5183,
+                "substitutions": 2071,
+                "deletions": 233,
+                "insertions": 212,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 390,
+                  "gemination_only": 36,
+                  "hudhaa_only": 8,
+                  "other_lexical_sub": 558
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 7,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 992
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 28,
+                "pct_flip_risk_among_negated": 35.9,
+                "n_utts_with_extra_negation": 24,
+                "n_affirmative_with_false_negation": 5,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.68,
+                "mean_polarity_recall": 0.6474
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 21.55,
+              "cer_pct": 4.47
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 23.08,
+              "cer_pct": 4.83
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 43.28,
+              "cer_pct": 11.17
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 29.7,
+              "cer_pct": 6.18
+            }
+          }
+        },
+        "skel_oov_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 27.78,
+            "cer_pct": 5.99,
+            "spaceless_cer_pct": 5.88,
+            "hits": 20777,
+            "substitutions": 6441,
+            "deletions": 662,
+            "insertions": 641,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1212,
+              "gemination_only": 154,
+              "hudhaa_only": 20,
+              "other_lexical_sub": 2120
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 24,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 48
+            },
+            "one_to_one_subs": 3506
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 150,
+            "utts_regressed": 446,
+            "utts_unchanged": 1791
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 929,
+            "vowel_length_fixes": 721,
+            "gemination_fixes": 94,
+            "hudhaa_fixes": 10,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 104
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 26.33,
+                "cer_pct": 5.47,
+                "spaceless_cer_pct": 5.38,
+                "hits": 15307,
+                "substitutions": 4468,
+                "deletions": 427,
+                "insertions": 424,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 865,
+                  "gemination_only": 116,
+                  "hudhaa_only": 13,
+                  "other_lexical_sub": 1521
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 15,
+                  "hin_standalone_deletions": 20,
+                  "total_hin_deletions": 35
+                },
+                "one_to_one_subs": 2515
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 70,
+                "pct_flip_risk_among_negated": 20.0,
+                "n_utts_with_extra_negation": 53,
+                "n_affirmative_with_false_negation": 14,
+                "pct_false_neg_among_affirmative": 0.92,
+                "mean_polarity_precision": 0.8419,
+                "mean_polarity_recall": 0.8
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 31.74,
+                "cer_pct": 7.34,
+                "spaceless_cer_pct": 7.18,
+                "hits": 5324,
+                "substitutions": 1929,
+                "deletions": 234,
+                "insertions": 213,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 341,
+                  "gemination_only": 37,
+                  "hudhaa_only": 7,
+                  "other_lexical_sub": 584
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 13
+                },
+                "one_to_one_subs": 969
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 28,
+                "pct_flip_risk_among_negated": 35.9,
+                "n_utts_with_extra_negation": 24,
+                "n_affirmative_with_false_negation": 5,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.68,
+                "mean_polarity_recall": 0.6474
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 20.44,
+              "cer_pct": 4.24
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 20.48,
+              "cer_pct": 4.43
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 42.15,
+              "cer_pct": 11.02
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 27.55,
+              "cer_pct": 5.85
+            }
+          }
+        },
+        "skel_all_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 28.12,
+            "cer_pct": 6.03,
+            "spaceless_cer_pct": 5.92,
+            "hits": 20683,
+            "substitutions": 6534,
+            "deletions": 663,
+            "insertions": 642,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1255,
+              "gemination_only": 158,
+              "hudhaa_only": 21,
+              "other_lexical_sub": 2099
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 23,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 47
+            },
+            "one_to_one_subs": 3533
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 151,
+            "utts_regressed": 492,
+            "utts_unchanged": 1744
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1075,
+            "vowel_length_fixes": 884,
+            "gemination_fixes": 75,
+            "hudhaa_fixes": 14,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 102
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 26.71,
+                "cer_pct": 5.52,
+                "spaceless_cer_pct": 5.43,
+                "hits": 15232,
+                "substitutions": 4542,
+                "deletions": 428,
+                "insertions": 425,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 893,
+                  "gemination_only": 122,
+                  "hudhaa_only": 14,
+                  "other_lexical_sub": 1504
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 14,
+                  "hin_standalone_deletions": 20,
+                  "total_hin_deletions": 34
+                },
+                "one_to_one_subs": 2533
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 70,
+                "pct_flip_risk_among_negated": 20.0,
+                "n_utts_with_extra_negation": 53,
+                "n_affirmative_with_false_negation": 14,
+                "pct_false_neg_among_affirmative": 0.92,
+                "mean_polarity_precision": 0.8419,
+                "mean_polarity_recall": 0.8
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 31.98,
+                "cer_pct": 7.36,
+                "spaceless_cer_pct": 7.2,
+                "hits": 5305,
+                "substitutions": 1949,
+                "deletions": 233,
+                "insertions": 212,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 352,
+                  "gemination_only": 35,
+                  "hudhaa_only": 7,
+                  "other_lexical_sub": 580
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 13
+                },
+                "one_to_one_subs": 974
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 28,
+                "pct_flip_risk_among_negated": 35.9,
+                "n_utts_with_extra_negation": 24,
+                "n_affirmative_with_false_negation": 5,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.68,
+                "mean_polarity_recall": 0.6474
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 20.44,
+              "cer_pct": 4.24
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 20.78,
+              "cer_pct": 4.38
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 42.15,
+              "cer_pct": 11.07
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 27.91,
+              "cer_pct": 5.9
+            }
+          }
+        },
+        "skel_all_mc5_r5.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 27.76,
+            "cer_pct": 5.96,
+            "spaceless_cer_pct": 5.84,
+            "hits": 20782,
+            "substitutions": 6435,
+            "deletions": 663,
+            "insertions": 642,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1233,
+              "gemination_only": 160,
+              "hudhaa_only": 23,
+              "other_lexical_sub": 2107
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 24,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 48
+            },
+            "one_to_one_subs": 3523
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 108,
+            "utts_regressed": 398,
+            "utts_unchanged": 1881
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 741,
+            "vowel_length_fixes": 609,
+            "gemination_fixes": 63,
+            "hudhaa_fixes": 6,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 63
+          }
+        },
+        "skel_hin_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 28.12,
+            "cer_pct": 6.03,
+            "spaceless_cer_pct": 5.92,
+            "hits": 20683,
+            "substitutions": 6534,
+            "deletions": 663,
+            "insertions": 642,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1255,
+              "gemination_only": 158,
+              "hudhaa_only": 21,
+              "other_lexical_sub": 2099
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 23,
+              "hin_standalone_deletions": 24,
+              "total_hin_deletions": 47
+            },
+            "one_to_one_subs": 3533
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 98,
+            "pct_flip_risk_among_negated": 22.79,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.813,
+            "mean_polarity_recall": 0.7733
+          },
+          "vs_baseline": {
+            "utts_improved": 151,
+            "utts_regressed": 492,
+            "utts_unchanged": 1744
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1075,
+            "vowel_length_fixes": 884,
+            "gemination_fixes": 75,
+            "hudhaa_fixes": 14,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 102
+          }
+        },
+        "var1_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.57,
+            "cer_pct": 6.2,
+            "spaceless_cer_pct": 6.14,
+            "hits": 20276,
+            "substitutions": 6944,
+            "deletions": 660,
+            "insertions": 639,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1482,
+              "gemination_only": 169,
+              "hudhaa_only": 24,
+              "other_lexical_sub": 1993
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 27,
+              "total_hin_deletions": 48
+            },
+            "one_to_one_subs": 3668
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 99,
+            "pct_flip_risk_among_negated": 23.02,
+            "n_utts_with_extra_negation": 73,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.8205,
+            "mean_polarity_recall": 0.7709
+          },
+          "vs_baseline": {
+            "utts_improved": 194,
+            "utts_regressed": 795,
+            "utts_unchanged": 1398
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1780,
+            "vowel_length_fixes": 1581,
+            "gemination_fixes": 144,
+            "hudhaa_fixes": 12,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 5,
+            "other_lexicon_swaps": 38
+          }
+        },
+        "var2_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 29.82,
+            "cer_pct": 6.28,
+            "spaceless_cer_pct": 6.22,
+            "hits": 20205,
+            "substitutions": 7015,
+            "deletions": 660,
+            "insertions": 639,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1475,
+              "gemination_only": 163,
+              "hudhaa_only": 21,
+              "other_lexical_sub": 2034
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 21,
+              "hin_standalone_deletions": 27,
+              "total_hin_deletions": 48
+            },
+            "one_to_one_subs": 3693
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 99,
+            "pct_flip_risk_among_negated": 23.02,
+            "n_utts_with_extra_negation": 75,
+            "n_affirmative_with_false_negation": 20,
+            "pct_false_neg_among_affirmative": 1.02,
+            "mean_polarity_precision": 0.8173,
+            "mean_polarity_recall": 0.7709
+          },
+          "vs_baseline": {
+            "utts_improved": 190,
+            "utts_regressed": 835,
+            "utts_unchanged": 1362
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1922,
+            "vowel_length_fixes": 1613,
+            "gemination_fixes": 134,
+            "hudhaa_fixes": 7,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 5,
+            "other_lexicon_swaps": 163
+          }
+        },
+        "oracle_meaning_only": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 22.05,
+            "cer_pct": 5.17,
+            "spaceless_cer_pct": 4.95,
+            "hits": 22376,
+            "substitutions": 4857,
+            "deletions": 647,
+            "insertions": 643,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 0,
+              "gemination_only": 0,
+              "hudhaa_only": 0,
+              "other_lexical_sub": 2097
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 0,
+              "hin_standalone_deletions": 7,
+              "total_hin_deletions": 7
+            },
+            "one_to_one_subs": 2097
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 61,
+            "pct_flip_risk_among_negated": 14.19,
+            "n_utts_with_extra_negation": 77,
+            "n_affirmative_with_false_negation": 19,
+            "pct_false_neg_among_affirmative": 0.97,
+            "mean_polarity_precision": 0.8491,
+            "mean_polarity_recall": 0.8628
+          },
+          "vs_baseline": {
+            "utts_improved": 957,
+            "utts_regressed": 0,
+            "utts_unchanged": 1430
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 20.63,
+                "cer_pct": 4.64,
+                "spaceless_cer_pct": 4.44,
+                "hits": 16460,
+                "substitutions": 3330,
+                "deletions": 412,
+                "insertions": 425,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 1503
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 4,
+                  "total_hin_deletions": 4
+                },
+                "one_to_one_subs": 1503
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 42,
+                "pct_flip_risk_among_negated": 12.0,
+                "n_utts_with_extra_negation": 53,
+                "n_affirmative_with_false_negation": 14,
+                "pct_false_neg_among_affirmative": 0.92,
+                "mean_polarity_precision": 0.8714,
+                "mean_polarity_recall": 0.8829
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 25.92,
+                "cer_pct": 6.55,
+                "spaceless_cer_pct": 6.28,
+                "hits": 5759,
+                "substitutions": 1495,
+                "deletions": 233,
+                "insertions": 213,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 579
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 3,
+                  "total_hin_deletions": 3
+                },
+                "one_to_one_subs": 579
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 19,
+                "pct_flip_risk_among_negated": 24.36,
+                "n_utts_with_extra_negation": 24,
+                "n_affirmative_with_false_negation": 5,
+                "pct_false_neg_among_affirmative": 1.18,
+                "mean_polarity_precision": 0.7434,
+                "mean_polarity_recall": 0.7692
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 15.47,
+              "cer_pct": 3.43
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 15.26,
+              "cer_pct": 3.54
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 37.78,
+              "cer_pct": 10.47
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 21.73,
+              "cer_pct": 5.02
+            }
+          }
+        }
+      },
+      "best_lexicon_config_by_wer": null,
+      "recoverable_wer_pts": 4.49
+    },
+    "mms_zero_shot": {
+      "n": 2387,
+      "unique_refs": 2267,
+      "conditions": {
+        "baseline": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 42.74,
+            "cer_pct": 9.19,
+            "spaceless_cer_pct": 8.72,
+            "hits": 16867,
+            "substitutions": 9718,
+            "deletions": 1295,
+            "insertions": 902,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 976,
+              "gemination_only": 150,
+              "hudhaa_only": 15,
+              "other_lexical_sub": 2565
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 13,
+              "hin_standalone_deletions": 39,
+              "total_hin_deletions": 52
+            },
+            "one_to_one_subs": 3706
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 0,
+            "utts_regressed": 0,
+            "utts_unchanged": 2387
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 41.37,
+                "cer_pct": 8.64,
+                "spaceless_cer_pct": 8.17,
+                "hits": 12486,
+                "substitutions": 6843,
+                "deletions": 873,
+                "insertions": 642,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 699,
+                  "gemination_only": 111,
+                  "hudhaa_only": 10,
+                  "other_lexical_sub": 1900
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 33,
+                  "total_hin_deletions": 42
+                },
+                "one_to_one_subs": 2720
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 97,
+                "pct_flip_risk_among_negated": 27.71,
+                "n_utts_with_extra_negation": 55,
+                "n_affirmative_with_false_negation": 20,
+                "pct_false_neg_among_affirmative": 1.31,
+                "mean_polarity_precision": 0.8235,
+                "mean_polarity_recall": 0.7229
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 46.0,
+                "cer_pct": 10.48,
+                "spaceless_cer_pct": 9.98,
+                "hits": 4294,
+                "substitutions": 2782,
+                "deletions": 411,
+                "insertions": 251,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 272,
+                  "gemination_only": 39,
+                  "hudhaa_only": 5,
+                  "other_lexical_sub": 647
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 4,
+                  "hin_standalone_deletions": 6,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 963
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 33,
+                "pct_flip_risk_among_negated": 42.31,
+                "n_utts_with_extra_negation": 25,
+                "n_affirmative_with_false_negation": 9,
+                "pct_false_neg_among_affirmative": 2.12,
+                "mean_polarity_precision": 0.6479,
+                "mean_polarity_recall": 0.5833
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 33.7,
+              "cer_pct": 6.33
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 32.36,
+              "cer_pct": 6.42
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 52.97,
+              "cer_pct": 13.36
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 42.87,
+              "cer_pct": 9.17
+            }
+          }
+        },
+        "skel_all_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 43.62,
+            "cer_pct": 9.47,
+            "spaceless_cer_pct": 9.08,
+            "hits": 16626,
+            "substitutions": 9953,
+            "deletions": 1301,
+            "insertions": 908,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1108,
+              "gemination_only": 132,
+              "hudhaa_only": 14,
+              "other_lexical_sub": 2586
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 12,
+              "hin_standalone_deletions": 41,
+              "total_hin_deletions": 53
+            },
+            "one_to_one_subs": 3840
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 438,
+            "utts_regressed": 634,
+            "utts_unchanged": 1315
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 2566,
+            "vowel_length_fixes": 1988,
+            "gemination_fixes": 252,
+            "hudhaa_fixes": 40,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 286
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 42.41,
+                "cer_pct": 8.93,
+                "spaceless_cer_pct": 8.55,
+                "hits": 12281,
+                "substitutions": 7044,
+                "deletions": 877,
+                "insertions": 646,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 816,
+                  "gemination_only": 96,
+                  "hudhaa_only": 11,
+                  "other_lexical_sub": 1907
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 35,
+                  "total_hin_deletions": 44
+                },
+                "one_to_one_subs": 2830
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 97,
+                "pct_flip_risk_among_negated": 27.71,
+                "n_utts_with_extra_negation": 55,
+                "n_affirmative_with_false_negation": 20,
+                "pct_false_neg_among_affirmative": 1.31,
+                "mean_polarity_precision": 0.8235,
+                "mean_polarity_recall": 0.7229
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 46.53,
+                "cer_pct": 10.7,
+                "spaceless_cer_pct": 10.28,
+                "hits": 4256,
+                "substitutions": 2818,
+                "deletions": 413,
+                "insertions": 253,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 290,
+                  "gemination_only": 36,
+                  "hudhaa_only": 3,
+                  "other_lexical_sub": 661
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 3,
+                  "hin_standalone_deletions": 6,
+                  "total_hin_deletions": 9
+                },
+                "one_to_one_subs": 990
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 33,
+                "pct_flip_risk_among_negated": 42.31,
+                "n_utts_with_extra_negation": 25,
+                "n_affirmative_with_false_negation": 9,
+                "pct_false_neg_among_affirmative": 2.12,
+                "mean_polarity_precision": 0.6479,
+                "mean_polarity_recall": 0.5833
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 32.04,
+              "cer_pct": 6.48
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 35.28,
+              "cer_pct": 6.93
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 51.57,
+              "cer_pct": 13.16
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 43.78,
+              "cer_pct": 9.45
+            }
+          }
+        },
+        "skel_oov_mc2_r1.5": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 42.19,
+            "cer_pct": 9.22,
+            "spaceless_cer_pct": 8.78,
+            "hits": 17027,
+            "substitutions": 9550,
+            "deletions": 1303,
+            "insertions": 910,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 980,
+              "gemination_only": 129,
+              "hudhaa_only": 15,
+              "other_lexical_sub": 2676
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 14,
+              "hin_standalone_deletions": 41,
+              "total_hin_deletions": 55
+            },
+            "one_to_one_subs": 3800
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 421,
+            "utts_regressed": 316,
+            "utts_unchanged": 1650
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1587,
+            "vowel_length_fixes": 1143,
+            "gemination_fixes": 199,
+            "hudhaa_fixes": 26,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 219
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 40.92,
+                "cer_pct": 8.68,
+                "spaceless_cer_pct": 8.24,
+                "hits": 12582,
+                "substitutions": 6742,
+                "deletions": 878,
+                "insertions": 647,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 720,
+                  "gemination_only": 92,
+                  "hudhaa_only": 12,
+                  "other_lexical_sub": 1975
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 35,
+                  "total_hin_deletions": 44
+                },
+                "one_to_one_subs": 2799
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 97,
+                "pct_flip_risk_among_negated": 27.71,
+                "n_utts_with_extra_negation": 55,
+                "n_affirmative_with_false_negation": 20,
+                "pct_false_neg_among_affirmative": 1.31,
+                "mean_polarity_precision": 0.8235,
+                "mean_polarity_recall": 0.7229
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 45.21,
+                "cer_pct": 10.47,
+                "spaceless_cer_pct": 10.0,
+                "hits": 4356,
+                "substitutions": 2717,
+                "deletions": 414,
+                "insertions": 254,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 257,
+                  "gemination_only": 37,
+                  "hudhaa_only": 3,
+                  "other_lexical_sub": 683
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 5,
+                  "hin_standalone_deletions": 6,
+                  "total_hin_deletions": 11
+                },
+                "one_to_one_subs": 980
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 33,
+                "pct_flip_risk_among_negated": 42.31,
+                "n_utts_with_extra_negation": 25,
+                "n_affirmative_with_false_negation": 9,
+                "pct_false_neg_among_affirmative": 2.12,
+                "mean_polarity_precision": 0.6479,
+                "mean_polarity_recall": 0.5833
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 31.49,
+              "cer_pct": 6.18
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 32.9,
+              "cer_pct": 6.57
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 50.87,
+              "cer_pct": 13.06
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 42.35,
+              "cer_pct": 9.21
+            }
+          }
+        },
+        "skel_all_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 42.64,
+            "cer_pct": 9.28,
+            "spaceless_cer_pct": 8.85,
+            "hits": 16904,
+            "substitutions": 9671,
+            "deletions": 1305,
+            "insertions": 912,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1036,
+              "gemination_only": 134,
+              "hudhaa_only": 11,
+              "other_lexical_sub": 2646
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 13,
+              "hin_standalone_deletions": 41,
+              "total_hin_deletions": 54
+            },
+            "one_to_one_subs": 3827
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 398,
+            "utts_regressed": 383,
+            "utts_unchanged": 1606
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1655,
+            "vowel_length_fixes": 1231,
+            "gemination_fixes": 182,
+            "hudhaa_fixes": 31,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 211
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 41.39,
+                "cer_pct": 8.74,
+                "spaceless_cer_pct": 8.32,
+                "hits": 12490,
+                "substitutions": 6831,
+                "deletions": 881,
+                "insertions": 650,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 756,
+                  "gemination_only": 98,
+                  "hudhaa_only": 9,
+                  "other_lexical_sub": 1960
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 9,
+                  "hin_standalone_deletions": 35,
+                  "total_hin_deletions": 44
+                },
+                "one_to_one_subs": 2823
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 97,
+                "pct_flip_risk_among_negated": 27.71,
+                "n_utts_with_extra_negation": 55,
+                "n_affirmative_with_false_negation": 20,
+                "pct_false_neg_among_affirmative": 1.31,
+                "mean_polarity_precision": 0.8235,
+                "mean_polarity_recall": 0.7229
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 45.61,
+                "cer_pct": 10.52,
+                "spaceless_cer_pct": 10.05,
+                "hits": 4325,
+                "substitutions": 2749,
+                "deletions": 413,
+                "insertions": 253,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 278,
+                  "gemination_only": 36,
+                  "hudhaa_only": 2,
+                  "other_lexical_sub": 669
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 4,
+                  "hin_standalone_deletions": 6,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 985
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 33,
+                "pct_flip_risk_among_negated": 42.31,
+                "n_utts_with_extra_negation": 25,
+                "n_affirmative_with_false_negation": 9,
+                "pct_false_neg_among_affirmative": 2.12,
+                "mean_polarity_precision": 0.6479,
+                "mean_polarity_recall": 0.5833
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 32.04,
+              "cer_pct": 6.11
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 33.36,
+              "cer_pct": 6.64
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 51.31,
+              "cer_pct": 13.13
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 42.8,
+              "cer_pct": 9.26
+            }
+          }
+        },
+        "skel_all_mc5_r5.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 42.59,
+            "cer_pct": 9.23,
+            "spaceless_cer_pct": 8.78,
+            "hits": 16916,
+            "substitutions": 9662,
+            "deletions": 1302,
+            "insertions": 909,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1015,
+              "gemination_only": 140,
+              "hudhaa_only": 15,
+              "other_lexical_sub": 2623
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 13,
+              "hin_standalone_deletions": 40,
+              "total_hin_deletions": 53
+            },
+            "one_to_one_subs": 3793
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 323,
+            "utts_regressed": 304,
+            "utts_unchanged": 1760
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1202,
+            "vowel_length_fixes": 897,
+            "gemination_fixes": 157,
+            "hudhaa_fixes": 19,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 129
+          }
+        },
+        "skel_hin_mc3_r3.0": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 42.64,
+            "cer_pct": 9.28,
+            "spaceless_cer_pct": 8.85,
+            "hits": 16904,
+            "substitutions": 9671,
+            "deletions": 1305,
+            "insertions": 912,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1036,
+              "gemination_only": 134,
+              "hudhaa_only": 11,
+              "other_lexical_sub": 2646
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 13,
+              "hin_standalone_deletions": 41,
+              "total_hin_deletions": 54
+            },
+            "one_to_one_subs": 3827
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.7916,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 398,
+            "utts_regressed": 383,
+            "utts_unchanged": 1606
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 1655,
+            "vowel_length_fixes": 1231,
+            "gemination_fixes": 182,
+            "hudhaa_fixes": 31,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 0,
+            "other_lexicon_swaps": 211
+          }
+        },
+        "var1_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 43.38,
+            "cer_pct": 9.35,
+            "spaceless_cer_pct": 8.95,
+            "hits": 16694,
+            "substitutions": 9886,
+            "deletions": 1300,
+            "insertions": 907,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1139,
+              "gemination_only": 138,
+              "hudhaa_only": 16,
+              "other_lexical_sub": 2547
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 12,
+              "hin_standalone_deletions": 42,
+              "total_hin_deletions": 54
+            },
+            "one_to_one_subs": 3840
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 130,
+            "pct_flip_risk_among_negated": 30.23,
+            "n_utts_with_extra_negation": 78,
+            "n_affirmative_with_false_negation": 28,
+            "pct_false_neg_among_affirmative": 1.43,
+            "mean_polarity_precision": 0.7958,
+            "mean_polarity_recall": 0.6988
+          },
+          "vs_baseline": {
+            "utts_improved": 441,
+            "utts_regressed": 582,
+            "utts_unchanged": 1364
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 2265,
+            "vowel_length_fixes": 1912,
+            "gemination_fixes": 254,
+            "hudhaa_fixes": 19,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 3,
+            "other_lexicon_swaps": 77
+          }
+        },
+        "var2_all_mc2_r1.5_hin": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 43.54,
+            "cer_pct": 9.43,
+            "spaceless_cer_pct": 9.04,
+            "hits": 16650,
+            "substitutions": 9929,
+            "deletions": 1301,
+            "insertions": 908,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 1127,
+              "gemination_only": 138,
+              "hudhaa_only": 15,
+              "other_lexical_sub": 2565
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 12,
+              "hin_standalone_deletions": 42,
+              "total_hin_deletions": 54
+            },
+            "one_to_one_subs": 3845
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 129,
+            "pct_flip_risk_among_negated": 30.0,
+            "n_utts_with_extra_negation": 100,
+            "n_affirmative_with_false_negation": 51,
+            "pct_false_neg_among_affirmative": 2.61,
+            "mean_polarity_precision": 0.7525,
+            "mean_polarity_recall": 0.7012
+          },
+          "vs_baseline": {
+            "utts_improved": 438,
+            "utts_regressed": 616,
+            "utts_unchanged": 1333
+          },
+          "postcorrect_stats": {
+            "tokens_changed": 2539,
+            "vowel_length_fixes": 1979,
+            "gemination_fixes": 237,
+            "hudhaa_fixes": 12,
+            "hin_prefix_restores": 0,
+            "hin_prefix_strips": 3,
+            "other_lexicon_swaps": 308
+          }
+        },
+        "oracle_meaning_only": {
+          "metrics": {
+            "n": 2387,
+            "wer_pct": 38.51,
+            "cer_pct": 8.62,
+            "spaceless_cer_pct": 8.08,
+            "hits": 18045,
+            "substitutions": 8564,
+            "deletions": 1271,
+            "insertions": 902,
+            "total_ref_words": 27880,
+            "1to1_sub_breakdown": {
+              "vowel_length_only": 0,
+              "gemination_only": 0,
+              "hudhaa_only": 0,
+              "other_lexical_sub": 2552
+            },
+            "hin_negation_errors": {
+              "hin_prefix_del_subs": 0,
+              "hin_standalone_deletions": 15,
+              "total_hin_deletions": 15
+            },
+            "one_to_one_subs": 2552
+          },
+          "polarity": {
+            "n_utterances": 2387,
+            "n_with_ref_negation": 430,
+            "n_polarity_flip_risk": 100,
+            "pct_flip_risk_among_negated": 23.26,
+            "n_utts_with_extra_negation": 80,
+            "n_affirmative_with_false_negation": 29,
+            "pct_false_neg_among_affirmative": 1.48,
+            "mean_polarity_precision": 0.8166,
+            "mean_polarity_recall": 0.7709
+          },
+          "vs_baseline": {
+            "utts_improved": 909,
+            "utts_regressed": 0,
+            "utts_unchanged": 1478
+          },
+          "by_bucket": {
+            "seen_exact": {
+              "metrics": {
+                "n": 1872,
+                "wer_pct": 37.15,
+                "cer_pct": 8.06,
+                "spaceless_cer_pct": 7.53,
+                "hits": 13338,
+                "substitutions": 6014,
+                "deletions": 850,
+                "insertions": 642,
+                "total_ref_words": 20202,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 1891
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 10,
+                  "total_hin_deletions": 10
+                },
+                "one_to_one_subs": 1891
+              },
+              "polarity": {
+                "n_utterances": 1872,
+                "n_with_ref_negation": 350,
+                "n_polarity_flip_risk": 69,
+                "pct_flip_risk_among_negated": 19.71,
+                "n_utts_with_extra_negation": 55,
+                "n_affirmative_with_false_negation": 20,
+                "pct_false_neg_among_affirmative": 1.31,
+                "mean_polarity_precision": 0.8466,
+                "mean_polarity_recall": 0.8029
+              }
+            },
+            "unseen": {
+              "metrics": {
+                "n": 503,
+                "wer_pct": 41.71,
+                "cer_pct": 9.9,
+                "spaceless_cer_pct": 9.33,
+                "hits": 4615,
+                "substitutions": 2462,
+                "deletions": 410,
+                "insertions": 251,
+                "total_ref_words": 7487,
+                "1to1_sub_breakdown": {
+                  "vowel_length_only": 0,
+                  "gemination_only": 0,
+                  "hudhaa_only": 0,
+                  "other_lexical_sub": 643
+                },
+                "hin_negation_errors": {
+                  "hin_prefix_del_subs": 0,
+                  "hin_standalone_deletions": 5,
+                  "total_hin_deletions": 5
+                },
+                "one_to_one_subs": 643
+              },
+              "polarity": {
+                "n_utterances": 503,
+                "n_with_ref_negation": 78,
+                "n_polarity_flip_risk": 31,
+                "pct_flip_risk_among_negated": 39.74,
+                "n_utts_with_extra_negation": 25,
+                "n_affirmative_with_false_negation": 9,
+                "pct_false_neg_among_affirmative": 2.12,
+                "mean_polarity_precision": 0.6737,
+                "mean_polarity_recall": 0.6218
+              }
+            }
+          },
+          "by_dialect": {
+            "Arsii-Baale": {
+              "n": 26,
+              "wer_pct": 26.52,
+              "cer_pct": 5.29
+            },
+            "Giddugala (Shawaa)": {
+              "n": 106,
+              "wer_pct": 27.53,
+              "cer_pct": 5.7
+            },
+            "Giddugala/Shawaa-Tuulama": {
+              "n": 106,
+              "wer_pct": 47.73,
+              "cer_pct": 12.66
+            },
+            "Wallagga-Maccaa": {
+              "n": 2149,
+              "wer_pct": 38.75,
+              "cer_pct": 8.61
+            }
+          }
+        }
+      },
+      "best_lexicon_config_by_wer": "skel_oov_mc2_r1.5",
+      "recoverable_wer_pts": 4.23
+    }
+  }
+}
