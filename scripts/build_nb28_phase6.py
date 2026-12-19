@@ -1,14 +1,10 @@
-"""Generate notebooks/28_phase6_grounding_train/ for Phase 6 grounding-aware AfriTeVa V2 Base training on Kaggle."""
+"""Generate Kaggle notebooks for Phase 6 grounding-aware AfriTeVa V2 Base training."""
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
-
-KERNEL_ID = "bemnetmussa/afaan-oromoo-phase6-grounding"
-NB_DIR = Path("notebooks/28_phase6_grounding_train")
-NB_PATH = NB_DIR / "28_phase6_grounding_train.ipynb"
-META_PATH = NB_DIR / "kernel-metadata.json"
 
 
 def md_cell(source: str) -> dict:
@@ -19,9 +15,10 @@ def code_cell(source: str) -> dict:
     return {"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": source.splitlines(keepends=True)}
 
 
-cells = [
-    md_cell(
-        """# Phase 6 — Grounding-Aware Fine-Tuning (`AfriTeVa V2 Base`, 1024 Tokens)
+def build_notebook(condition: str, smoke_test: bool, eval_baseline_a: bool) -> dict:
+    cells = [
+        md_cell(
+            """# Phase 6 — Grounding-Aware Fine-Tuning (`AfriTeVa V2 Base`, 1024 Tokens)
 
 Controlled Kaggle T4 (`16 GB`) notebook for `scripts/train_phase6_afriteva.py`:
 - **A (`A_baseline_512`):** Existing `artifacts/models/afriteva_title_free_om` (validation-only eval, untouched).
@@ -33,10 +30,10 @@ Controlled Kaggle T4 (`16 GB`) notebook for `scripts/train_phase6_afriteva.py`:
 - `925` `ambiguous` and `1,862` `excluded` examples are excluded from **C-4ep** and **C-step**.
 - Every epoch checkpoint is saved (`save_total_limit=None`, `load_best_model_at_end=False`).
 - Validation ROUGE and factuality metrics are logged separately on `validation` only; held-out `test` (`n = 757`) is untouched."""
-    ),
-    md_cell("## 1. Environment & Repository Setup"),
-    code_cell(
-        """import os, subprocess, sys
+        ),
+        md_cell("## 1. Environment & Repository Setup"),
+        code_cell(
+            """import os, subprocess, sys
 from pathlib import Path
 
 REPO_URL = "https://github.com/BemnetMussa/afaan-oromoo-asr-summarizer.git"
@@ -58,22 +55,22 @@ if not Path("scripts/train_phase6_afriteva.py").exists():
 subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao"], check=False)
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "rouge-score", "evaluate", "datasets==3.6.0"], check=True)
 print("Working directory:", os.getcwd())"""
-    ),
-    md_cell("## 2. Select Condition & Smoke-Test Guard"),
-    code_cell(
-        """import os
+        ),
+        md_cell("## 2. Select Condition & Smoke-Test Guard"),
+        code_cell(
+            f"""import os
 
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # Single T4: bs=2 * grad_accum=8 = exact effective batch size 16
 
 # Choose one of: "B_1024_unfiltered", "C_4ep_1024_clean", "C_step_1024_clean"
-CONDITION = "C_4ep_1024_clean"
-SMOKE_TEST = False  # Keep True for 64-example 1-epoch preflight; set False for full run
+CONDITION = {condition!r}
+SMOKE_TEST = {smoke_test!r}  # Keep True for 64-example 1-epoch preflight; set False for full run
 OUTPUT_ROOT = "/kaggle/working/phase6_outputs"
-EVAL_BASELINE_A = False  # Set True to also evaluate existing Condition A on validation only"""
-    ),
-    md_cell("## 3. Preflight Dry-Run (Deterministic Splits & Zero-Leakage Check)"),
-    code_cell(
-        """import subprocess, sys
+EVAL_BASELINE_A = {eval_baseline_a!r}  # Set True to also evaluate existing Condition A on validation only"""
+        ),
+        md_cell("## 3. Preflight Dry-Run (Deterministic Splits & Zero-Leakage Check)"),
+        code_cell(
+            """import subprocess, sys
 
 cmd = [
     sys.executable,
@@ -85,10 +82,10 @@ cmd = [
 if SMOKE_TEST:
     cmd.append("--smoke-test")
 subprocess.run(cmd, check=True)"""
-    ),
-    md_cell("## 4. Run Training (Saves Every Epoch & Logs ROUGE + Factuality Separately)"),
-    code_cell(
-        """import subprocess, sys
+        ),
+        md_cell("## 4. Run Training (Saves Every Epoch & Logs ROUGE + Factuality Separately)"),
+        code_cell(
+            """import subprocess, sys
 
 cmd = [
     sys.executable,
@@ -114,10 +111,10 @@ if EVAL_BASELINE_A:
         ],
         check=True,
     )"""
-    ),
-    md_cell("## 5. Review Validation Epoch Metrics (ROUGE & Factuality Reported Separately)"),
-    code_cell(
-        """import pandas as pd
+        ),
+        md_cell("## 5. Review Validation Epoch Metrics (ROUGE & Factuality Reported Separately)"),
+        code_cell(
+            """import pandas as pd
 from pathlib import Path
 
 sub = Path(OUTPUT_ROOT) / ("smoke_test" if SMOKE_TEST else "") / CONDITION / "epoch_metrics.csv"
@@ -125,36 +122,58 @@ if sub.exists():
     display(pd.read_csv(sub))
 else:
     print("No epoch_metrics.csv found at", sub)"""
-    ),
-]
+        ),
+    ]
+    return {
+        "cells": cells,
+        "metadata": {
+            "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
+            "language_info": {"name": "python", "version": "3.12"},
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
 
-notebook = {
-    "cells": cells,
-    "metadata": {
-        "kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
-        "language_info": {"name": "python", "version": "3.12"},
-    },
-    "nbformat": 4,
-    "nbformat_minor": 5,
-}
 
-kernel_metadata = {
-    "id": KERNEL_ID,
-    "title": "afaan-oromoo-phase6-grounding",
-    "code_file": NB_PATH.name,
-    "language": "python",
-    "kernel_type": "notebook",
-    "is_private": True,
-    "enable_gpu": True,
-    "enable_tpu": False,
-    "enable_internet": True,
-    "dataset_sources": [],
-    "competition_sources": [],
-    "kernel_sources": [],
-    "model_sources": [],
-}
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Phase 6 Kaggle notebook.")
+    parser.add_argument("--condition", default="C_4ep_1024_clean")
+    parser.add_argument("--out-dir", type=Path, default=Path("notebooks/28_phase6_grounding_train"))
+    parser.add_argument("--nb-name", default=None)
+    parser.add_argument("--kernel-id", default="bemnetmussa/afaan-oromoo-phase6-grounding")
+    parser.add_argument("--title", default=None)
+    parser.add_argument("--smoke-test", action="store_true")
+    parser.add_argument("--eval-baseline-a", action="store_true")
+    args = parser.parse_args()
 
-NB_DIR.mkdir(parents=True, exist_ok=True)
-NB_PATH.write_text(json.dumps(notebook, indent=2) + "\n", encoding="utf-8")
-META_PATH.write_text(json.dumps(kernel_metadata, indent=2) + "\n", encoding="utf-8")
-print(f"Created {NB_PATH} ({len(cells)} cells) and {META_PATH}")
+    nb_name = args.nb_name or f"{args.out_dir.name}.ipynb"
+    nb_path = args.out_dir / nb_name
+    meta_path = args.out_dir / "kernel-metadata.json"
+    title = args.title or args.kernel_id.split("/")[-1]
+
+    notebook = build_notebook(args.condition, args.smoke_test, args.eval_baseline_a)
+    kernel_metadata = {
+        "id": args.kernel_id,
+        "title": title,
+        "code_file": nb_path.name,
+        "language": "python",
+        "kernel_type": "notebook",
+        "is_private": True,
+        "enable_gpu": True,
+        "enable_tpu": False,
+        "enable_internet": True,
+        "dataset_sources": [],
+        "competition_sources": [],
+        "kernel_sources": [],
+        "model_sources": [],
+    }
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    nb_path.write_text(json.dumps(notebook, indent=2) + "\n", encoding="utf-8")
+    meta_path.write_text(json.dumps(kernel_metadata, indent=2) + "\n", encoding="utf-8")
+    print(f"Created {nb_path} ({len(notebook['cells'])} cells) and {meta_path}")
+
+
+if __name__ == "__main__":
+    main()
+
