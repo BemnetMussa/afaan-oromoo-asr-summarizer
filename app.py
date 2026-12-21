@@ -187,18 +187,20 @@ def render_pipeline_tab(
             c3.metric("Summary time", f"{result.timings.get('summary_s', 0):.2f} s")
             c4.metric("Bullets", len(result.bullets))
 
-            st.markdown("### Bulleted Summary")
-            if result.bullets:
-                for idx, b in enumerate(result.bullets):
-                    flagged = result.flagged_entities[idx] if idx < len(result.flagged_entities) else []
-                    st.markdown(f"- {b}")
-                    if flagged:
-                        st.warning(f"Ungrounded entity flag: {', '.join(flagged)}")
-            else:
-                st.info("No summary bullets generated.")
-
-            st.markdown("### Qubee-Normalized Transcript")
-            st.text_area("Transcript", value=result.transcript, height=180)
+            col_s1, col_s2 = st.columns(2)
+            with col_s1:
+                st.markdown("### Stage 1 · Qubee-Normalized Transcript")
+                st.text_area("Transcript", value=result.transcript, height=220, label_visibility="collapsed")
+            with col_s2:
+                st.markdown("### Stage 2 · Bulleted Summary")
+                if result.bullets:
+                    for idx, b in enumerate(result.bullets):
+                        flagged = result.flagged_entities[idx] if idx < len(result.flagged_entities) else []
+                        st.markdown(f"- {b}")
+                        if flagged:
+                            st.warning(f"Ungrounded entity flag: {', '.join(flagged)}")
+                else:
+                    st.info("No summary bullets generated.")
 
             export_text = (
                 "BULLETED SUMMARY\n"
@@ -331,7 +333,7 @@ def main() -> None:
         layout="wide",
     )
     st.title("Afaan Oromoo Broadcast ASR & Summarizer")
-    st.caption("Group 07 — Whisper-small + LoRA -> Qubee Normalization -> mBART-50 + LoRA")
+    st.caption("Group 07 — Whisper-small + LoRA -> Qubee Normalization -> AfriTeVa V2 Base / mBART-50 + LoRA")
 
     whisper_dir, mbart_dir, window_tokens, faithfulness_rerank, entity_guard, diverse_beams = render_sidebar()
     tab_pipe, tab_norm, tab_tok, tab_metrics = st.tabs(
