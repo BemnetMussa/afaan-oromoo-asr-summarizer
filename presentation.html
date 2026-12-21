@@ -346,6 +346,144 @@
   </aside>
 </section>
 
+<!-- 9: STAGE 2 FOLLOW-UP — DATA CLEANING & PROGRESSION -->
+<section class="slide" data-title="Stage 2 Follow-up Setup">
+  <div class="kicker">5 · Stage 2 follow-up · data &amp; configurations</div>
+  <h2>Testing longer 1,024-token inputs and cleaned training data</h2>
+  <div class="body">
+    <div class="col center">
+      <h3>1 · Data cleaning (from 6,062 to 3,275 examples)</h3>
+      <svg viewBox="0 0 740 280" width="100%" height="260" style="margin:8px 0 14px;">
+        <text x="0" y="26" font-size="20" font-weight="700" fill="#111">Unfiltered XL-Sum train: 6,062 examples</text>
+        <rect x="0" y="42" width="720" height="34" fill="#8a8a8a"/>
+        <text x="14" y="66" font-size="18" font-weight="700" fill="#fff">All 6,062 examples (used in A and B)</text>
+
+        <text x="0" y="122" font-size="20" font-weight="700" fill="#111">Cleaned split: entities checked in first 1,024 source tokens</text>
+        <rect x="0" y="138" width="389" height="38" fill="#1f5fbf"/>
+        <rect x="389" y="138" width="221" height="38" fill="#c8102e"/>
+        <rect x="610" y="138" width="110" height="38" fill="#d9d9d9"/>
+        <text x="194" y="164" font-size="18" font-weight="800" text-anchor="middle" fill="#fff">3,275 Retained</text>
+        <text x="499" y="164" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">1,862 Excluded</text>
+        <text x="665" y="164" font-size="16" font-weight="700" text-anchor="middle" fill="#111">925</text>
+
+        <text x="0" y="212" font-size="19" fill="#1f5fbf" font-weight="700">■ 3,275 Retained (used in C):</text><text x="275" y="212" font-size="19" fill="#333">reference entities appear in first 1,024 source tokens</text>
+        <text x="0" y="242" font-size="19" fill="#c8102e" font-weight="700">■ 1,862 Excluded:</text><text x="180" y="242" font-size="19" fill="#333">reference contains ungrounded entities</text>
+        <text x="0" y="272" font-size="19" fill="#666" font-weight="700">■ 925 Set aside:</text><text x="165" y="272" font-size="19" fill="#333">ambiguous entity matches</text>
+      </svg>
+      <div class="box soft">
+        <p class="small"><strong>Shared setup:</strong> All four models use <code>AfriTeVa V2 Base</code>, LoRA, title-free inputs, and a 50/50 clean + ASR-style mix.</p>
+      </div>
+    </div>
+    <div class="col center">
+      <h3>2 · Experimental progression (what changed)</h3>
+      <div class="box soft" style="margin-bottom:14px; padding:16px 22px;">
+        <p class="small"><strong>A · Baseline:</strong> <code>512</code>-token input · <code>6,062</code> <strong>unfiltered</strong> examples</p>
+      </div>
+      <div class="box soft" style="margin-bottom:14px; padding:16px 22px;">
+        <p class="small"><strong>B · Longer input:</strong> <code>1,024</code>-token input · <code>6,062</code> <strong>unfiltered</strong> examples (Epoch 4)</p>
+      </div>
+      <div class="box" style="border-color:var(--upd); margin-bottom:14px; padding:16px 22px;">
+        <p class="small"><strong class="blue">C-Ep2 · Cleaned data:</strong> <code>1,024</code>-token input · <code>3,275</code> <strong>cleaned</strong> examples (Checkpoint 410)</p>
+      </div>
+      <div class="box" style="border-color:var(--accent); padding:16px 22px;">
+        <p class="small"><strong class="acc">C-Ep6 · Longer training:</strong> Same <code>1,024</code>-token <strong>cleaned</strong> setup (Checkpoint 1230)</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Unfiltered = all 6,062 deduplicated XL-Sum training examples · Cleaned = 3,275 grounded examples</span><span class="num"></span></div>
+</section>
+
+<!-- 10: STAGE 2 FOLLOW-UP — VALIDATION RESULTS & FINDINGS -->
+<section class="slide" data-title="Stage 2 Follow-up Results">
+  <div class="kicker">5 · Stage 2 follow-up · validation results</div>
+  <h2>Longer context and cleaned training improve validation ROUGE, led by C-Ep6</h2>
+  <div class="body">
+    <div class="col wide center">
+      <svg viewBox="0 0 920 340" width="100%" height="320" style="margin-bottom:18px;">
+        <text x="10" y="24" font-size="19" font-weight="800" fill="#111">VALIDATION ROUGE (200 DOCUMENTS: 100 CLEAN + 100 ASR-STYLE)</text>
+        <rect x="520" y="38" width="16" height="16" fill="#8a8a8a"/><text x="542" y="52" font-size="16" fill="#333">A (512)</text>
+        <rect x="615" y="38" width="16" height="16" fill="#555"/><text x="637" y="52" font-size="16" fill="#333">B (1024 unf.)</text>
+        <rect x="745" y="38" width="16" height="16" fill="#1f5fbf"/><text x="767" y="52" font-size="16" fill="#333">C-Ep2</text>
+        <rect x="830" y="38" width="16" height="16" fill="#c8102e"/><text x="852" y="52" font-size="16" fill="#333">C-Ep6</text>
+
+        <line x1="60" y1="290" x2="900" y2="290" stroke="#111" stroke-width="2"/>
+        <line x1="60" y1="215" x2="900" y2="215" stroke="#e5e5e5" stroke-width="1"/>
+        <line x1="60" y1="140" x2="900" y2="140" stroke="#e5e5e5" stroke-width="1"/>
+        <line x1="60" y1="65" x2="900" y2="65" stroke="#e5e5e5" stroke-width="1"/>
+        <text x="48" y="295" font-size="15" text-anchor="end" fill="#666">0</text>
+        <text x="48" y="220" font-size="15" text-anchor="end" fill="#666">6</text>
+        <text x="48" y="145" font-size="15" text-anchor="end" fill="#666">12</text>
+        <text x="48" y="70" font-size="15" text-anchor="end" fill="#666">18</text>
+
+        <!-- ROUGE-1 -->
+        <rect x="95" y="108.6" width="42" height="181.4" fill="#8a8a8a"/><text x="116" y="100" font-size="15" font-weight="700" text-anchor="middle" fill="#555">14.51</text>
+        <rect x="143" y="95.5" width="42" height="194.5" fill="#555"/><text x="164" y="87" font-size="15" font-weight="700" text-anchor="middle" fill="#333">15.56</text>
+        <rect x="191" y="99.9" width="42" height="190.1" fill="#1f5fbf"/><text x="212" y="91" font-size="15" font-weight="700" text-anchor="middle" fill="#1f5fbf">15.21</text>
+        <rect x="239" y="89.1" width="42" height="200.9" fill="#c8102e"/><text x="260" y="80" font-size="16" font-weight="800" text-anchor="middle" fill="#c8102e">16.07</text>
+        <text x="188" y="320" font-size="18" font-weight="700" text-anchor="middle" fill="#111">ROUGE-1</text>
+
+        <!-- ROUGE-2 -->
+        <rect x="375" y="230.8" width="42" height="59.2" fill="#8a8a8a"/><text x="396" y="222" font-size="15" font-weight="700" text-anchor="middle" fill="#555">4.74</text>
+        <rect x="423" y="223.8" width="42" height="66.2" fill="#555"/><text x="444" y="215" font-size="15" font-weight="700" text-anchor="middle" fill="#333">5.30</text>
+        <rect x="471" y="231.9" width="42" height="58.1" fill="#1f5fbf"/><text x="492" y="223" font-size="15" font-weight="700" text-anchor="middle" fill="#1f5fbf">4.65</text>
+        <rect x="519" y="223.8" width="42" height="66.2" fill="#c8102e"/><text x="540" y="215" font-size="16" font-weight="800" text-anchor="middle" fill="#c8102e">5.30</text>
+        <text x="468" y="320" font-size="18" font-weight="700" text-anchor="middle" fill="#111">ROUGE-2</text>
+
+        <!-- ROUGE-L -->
+        <rect x="655" y="133.4" width="42" height="156.6" fill="#8a8a8a"/><text x="676" y="125" font-size="15" font-weight="700" text-anchor="middle" fill="#555">12.53</text>
+        <rect x="703" y="123.5" width="42" height="166.5" fill="#555"/><text x="724" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#333">13.32</text>
+        <rect x="751" y="123.1" width="42" height="166.9" fill="#1f5fbf"/><text x="772" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#1f5fbf">13.35</text>
+        <rect x="799" y="114.5" width="42" height="175.5" fill="#c8102e"/><text x="820" y="106" font-size="16" font-weight="800" text-anchor="middle" fill="#c8102e">14.04</text>
+        <text x="748" y="320" font-size="18" font-weight="700" text-anchor="middle" fill="#111">ROUGE-L</text>
+      </svg>
+      <table class="tiny">
+        <thead><tr><th>Model</th><th>Configuration</th><th>ROUGE-1</th><th>ROUGE-2</th><th>ROUGE-L</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>512, unfiltered</td><td>14.51</td><td>4.74</td><td>12.53</td></tr>
+          <tr><td>B</td><td>1024, unfiltered, Ep4</td><td>15.56</td><td>5.30</td><td>13.32</td></tr>
+          <tr><td>C-Ep2</td><td>1024, cleaned, ckpt 410</td><td>15.21</td><td>4.65</td><td>13.35</td></tr>
+          <tr class="hl"><td><strong>C-Ep6</strong></td><td><strong>1024, cleaned, ckpt 1230</strong></td><td><strong>16.07</strong></td><td><strong>5.30</strong></td><td><strong>14.04</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="col narrow center">
+      <h3>Key findings</h3>
+      <ul class="small">
+        <li><strong>Longer context helps:</strong> All three <code>1,024</code>-token models beat the <code>512</code> baseline (<code>A</code>) on ROUGE-1 and ROUGE-L.</li>
+        <li><strong>Checkpoint gain:</strong> <code>C-Ep6</code> outperformed <code>C-Ep2</code> across all three metrics.</li>
+        <li><strong>Strongest validation score:</strong> <code>C-Ep6</code> achieved the best overall ROUGE-1 (<strong>16.07</strong>), ROUGE-2 (<strong>5.30</strong>), and ROUGE-L (<strong>14.04</strong>).</li>
+        <li><strong>Combined factors:</strong> <code>B</code> and <code>C</code> differ in both data cleaning and training steps, so cleaning alone did not cause the improvement.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Validation metrics only · 757-document held-out test set remains untouched</span><span class="num"></span></div>
+</section>
+
+<!-- 11: STAGE 2 FOLLOW-UP — EVALUATION PROTOCOL & BOUNDARIES -->
+<section class="slide" data-title="Stage 2 Evaluation Scope">
+  <div class="kicker">5 · Stage 2 follow-up · evaluation &amp; scope</div>
+  <h2>How we evaluated the four models and what the scores do—and do not—show</h2>
+  <div class="body">
+    <div class="col center">
+      <h3>200-document validation protocol</h3>
+      <ul class="small">
+        <li><strong>Evaluation split:</strong> <code>100</code> clean Qubee examples + <code>100</code> ASR-style examples from the validation set.</li>
+        <li><strong>Fixed decoding:</strong> Identical document order, standard <code>4</code>-beam decoding, and no entity guards or reranking.</li>
+        <li><strong>Reproducibility check:</strong> Re-evaluating all four models reproduced the exact reported ROUGE scores.</li>
+      </ul>
+    </div>
+    <div class="col center">
+      <h3>Scientific boundaries</h3>
+      <ul class="small">
+        <li><strong>Test set untouched:</strong> All comparisons use validation data; the <code>757</code>-document held-out test set remains untouched.</li>
+        <li><strong>ROUGE ≠ factuality:</strong> Higher ROUGE does not prove fewer entity hallucinations.</li>
+        <li><strong>Scope of claim:</strong> <code>C-Ep6</code> performed best in this validation check, not universally across all settings.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Exact reproduction confirms evaluation consistency, not a new performance improvement</span><span class="num"></span></div>
+</section>
+
 <!-- 9: ENTITY GROUNDING & RUNTIME -->
 <section class="slide" data-title="Faithfulness &amp; Latency">
   <div class="kicker">5 · Stage 2 faithfulness &amp; runtime demonstration</div>
