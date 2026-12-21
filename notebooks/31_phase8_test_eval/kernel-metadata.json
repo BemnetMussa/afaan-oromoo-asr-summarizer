@@ -1,0 +1,15 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-phase8-test",
+  "title": "afaan-oromoo-phase8-test",
+  "code_file": "31_phase8_test_eval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["bemnetmussa/afaan-oromoo-phase6-ckpts"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
