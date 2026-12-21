@@ -1,0 +1,298 @@
+[
+  {
+    "epoch": 1.0,
+    "global_step": 205,
+    "train_loss": 30.59197021484375,
+    "eval_loss": 3.22,
+    "train_wall_s": 1607.0,
+    "train_peak_gpu_mb": 3061.3,
+    "eval_peak_gpu_mb": 4395.2,
+    "peak_gpu_mb": 4395.2,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 12.76,
+      "rouge2": 3.99,
+      "rougeL": 11.5
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.0,
+      "mean_words": 11.3
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 98.97,
+      "entities_total": 290,
+      "entities_unsupported": 3,
+      "pct_summaries_with_unsupported_entity": 1.5,
+      "person_title_prior_hits": 121,
+      "pct_summaries_with_person_title_prior": 58.0
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 98.97,
+      "entities_total": 290,
+      "entities_unsupported": 3,
+      "pct_summaries_with_unsupported_entity": 1.5,
+      "person_title_prior_hits": 102,
+      "pct_summaries_with_person_title_prior": 50.0
+    },
+    "eval_wall_s": 108.04
+  },
+  {
+    "epoch": 2.0,
+    "global_step": 410,
+    "train_loss": 29.17031494140625,
+    "eval_loss": 3.1849,
+    "train_wall_s": 3208.5,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4388.1,
+    "peak_gpu_mb": 4388.1,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 15.21,
+      "rouge2": 4.65,
+      "rougeL": 13.35
+    },
+    "fluency": {
+      "repeat_3gram_pct": 1.0,
+      "mean_words": 13.12
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 98.47,
+      "entities_total": 261,
+      "entities_unsupported": 4,
+      "pct_summaries_with_unsupported_entity": 2.0,
+      "person_title_prior_hits": 62,
+      "pct_summaries_with_person_title_prior": 30.5
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 98.85,
+      "entities_total": 261,
+      "entities_unsupported": 3,
+      "pct_summaries_with_unsupported_entity": 1.5,
+      "person_title_prior_hits": 53,
+      "pct_summaries_with_person_title_prior": 26.0
+    },
+    "eval_wall_s": 113.86
+  },
+  {
+    "epoch": 3.0,
+    "global_step": 615,
+    "train_loss": 28.55881591796875,
+    "eval_loss": 3.1491,
+    "train_wall_s": 4803.7,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4401.6,
+    "peak_gpu_mb": 4401.6,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 15.81,
+      "rouge2": 5.43,
+      "rougeL": 13.55
+    },
+    "fluency": {
+      "repeat_3gram_pct": 1.0,
+      "mean_words": 12.82
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 97.07,
+      "entities_total": 307,
+      "entities_unsupported": 9,
+      "pct_summaries_with_unsupported_entity": 4.5,
+      "person_title_prior_hits": 116,
+      "pct_summaries_with_person_title_prior": 55.5
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 97.72,
+      "entities_total": 307,
+      "entities_unsupported": 7,
+      "pct_summaries_with_unsupported_entity": 3.5,
+      "person_title_prior_hits": 99,
+      "pct_summaries_with_person_title_prior": 48.0
+    },
+    "eval_wall_s": 113.03
+  },
+  {
+    "epoch": 4.0,
+    "global_step": 820,
+    "train_loss": 28.5587939453125,
+    "eval_loss": 3.1227,
+    "train_wall_s": 6387.2,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4369.9,
+    "peak_gpu_mb": 4369.9,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 15.34,
+      "rouge2": 5.35,
+      "rougeL": 13.44
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.5,
+      "mean_words": 12.36
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 96.61,
+      "entities_total": 295,
+      "entities_unsupported": 10,
+      "pct_summaries_with_unsupported_entity": 4.5,
+      "person_title_prior_hits": 120,
+      "pct_summaries_with_person_title_prior": 56.5
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 97.63,
+      "entities_total": 295,
+      "entities_unsupported": 7,
+      "pct_summaries_with_unsupported_entity": 3.5,
+      "person_title_prior_hits": 103,
+      "pct_summaries_with_person_title_prior": 48.5
+    },
+    "eval_wall_s": 105.6
+  },
+  {
+    "epoch": 5.0,
+    "global_step": 1025,
+    "train_loss": 27.8493359375,
+    "eval_loss": 3.1122,
+    "train_wall_s": 7970.4,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4371.4,
+    "peak_gpu_mb": 4371.4,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 15.9,
+      "rouge2": 5.49,
+      "rougeL": 13.82
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.5,
+      "mean_words": 12.33
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 97.0,
+      "entities_total": 300,
+      "entities_unsupported": 9,
+      "pct_summaries_with_unsupported_entity": 4.5,
+      "person_title_prior_hits": 117,
+      "pct_summaries_with_person_title_prior": 51.0
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 97.67,
+      "entities_total": 300,
+      "entities_unsupported": 7,
+      "pct_summaries_with_unsupported_entity": 3.5,
+      "person_title_prior_hits": 107,
+      "pct_summaries_with_person_title_prior": 46.0
+    },
+    "eval_wall_s": 107.71
+  },
+  {
+    "epoch": 6.0,
+    "global_step": 1230,
+    "train_loss": 27.53505859375,
+    "eval_loss": 3.1096,
+    "train_wall_s": 9563.0,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4377.6,
+    "peak_gpu_mb": 4377.6,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 16.07,
+      "rouge2": 5.3,
+      "rougeL": 14.04
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.0,
+      "mean_words": 13.46
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 96.82,
+      "entities_total": 314,
+      "entities_unsupported": 10,
+      "pct_summaries_with_unsupported_entity": 5.0,
+      "person_title_prior_hits": 117,
+      "pct_summaries_with_person_title_prior": 44.0
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 97.13,
+      "entities_total": 314,
+      "entities_unsupported": 9,
+      "pct_summaries_with_unsupported_entity": 4.5,
+      "person_title_prior_hits": 108,
+      "pct_summaries_with_person_title_prior": 40.5
+    },
+    "eval_wall_s": 111.59
+  },
+  {
+    "epoch": 7.0,
+    "global_step": 1435,
+    "train_loss": 27.17501953125,
+    "eval_loss": 3.1016,
+    "train_wall_s": 11156.5,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4377.6,
+    "peak_gpu_mb": 4377.6,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 16.05,
+      "rouge2": 5.36,
+      "rougeL": 13.97
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.0,
+      "mean_words": 13.38
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 96.14,
+      "entities_total": 311,
+      "entities_unsupported": 12,
+      "pct_summaries_with_unsupported_entity": 6.0,
+      "person_title_prior_hits": 118,
+      "pct_summaries_with_person_title_prior": 42.0
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 96.46,
+      "entities_total": 311,
+      "entities_unsupported": 11,
+      "pct_summaries_with_unsupported_entity": 5.5,
+      "person_title_prior_hits": 109,
+      "pct_summaries_with_person_title_prior": 38.5
+    },
+    "eval_wall_s": 112.56
+  },
+  {
+    "epoch": 7.4,
+    "global_step": 1516,
+    "train_loss": 27.13391845703125,
+    "eval_loss": 3.1045,
+    "train_wall_s": 11906.1,
+    "train_peak_gpu_mb": 3061.6,
+    "eval_peak_gpu_mb": 4377.6,
+    "peak_gpu_mb": 4377.6,
+    "n_docs": 200,
+    "rouge": {
+      "rouge1": 15.68,
+      "rouge2": 5.03,
+      "rougeL": 13.79
+    },
+    "fluency": {
+      "repeat_3gram_pct": 0.0,
+      "mean_words": 13.32
+    },
+    "factuality_original": {
+      "entity_precision_source_pct": 96.86,
+      "entities_total": 318,
+      "entities_unsupported": 10,
+      "pct_summaries_with_unsupported_entity": 5.0,
+      "person_title_prior_hits": 118,
+      "pct_summaries_with_person_title_prior": 45.5
+    },
+    "factuality_canonical": {
+      "entity_precision_source_pct": 97.17,
+      "entities_total": 318,
+      "entities_unsupported": 9,
+      "pct_summaries_with_unsupported_entity": 4.5,
+      "person_title_prior_hits": 109,
+      "pct_summaries_with_person_title_prior": 42.0
+    },
+    "eval_wall_s": 109.48
+  }
+]

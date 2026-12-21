@@ -1,0 +1,30 @@
+{
+  "n_docs": 200,
+  "rouge": {
+    "rouge1": 14.51,
+    "rouge2": 4.74,
+    "rougeL": 12.53
+  },
+  "fluency": {
+    "repeat_3gram_pct": 0.5,
+    "mean_words": 12.94
+  },
+  "factuality_original": {
+    "entity_precision_source_pct": 89.44,
+    "entities_total": 341,
+    "entities_unsupported": 36,
+    "pct_summaries_with_unsupported_entity": 15.5,
+    "person_title_prior_hits": 256,
+    "pct_summaries_with_person_title_prior": 74.0
+  },
+  "factuality_canonical": {
+    "entity_precision_source_pct": 90.03,
+    "entities_total": 341,
+    "entities_unsupported": 34,
+    "pct_summaries_with_unsupported_entity": 14.5,
+    "person_title_prior_hits": 241,
+    "pct_summaries_with_person_title_prior": 67.0
+  },
+  "eval_wall_s": 64.56,
+  "peak_gpu_mb": 3086.8
+}

@@ -1,0 +1,60 @@
+{
+  "condition": "B_1024_unfiltered",
+  "smoke_test": false,
+  "model_id": "castorini/afriteva_v2_base",
+  "max_input_tokens": 1024,
+  "train_group": "all_dedup",
+  "counts": {
+    "train_selected": 6062,
+    "validation": 757,
+    "test_untouched": 757,
+    "ambiguous_excluded": 0
+  },
+  "train_style_counts": {
+    "clean_qubee": 3031,
+    "asr_style": 3031
+  },
+  "val_style_counts": {
+    "clean_qubee": 379,
+    "asr_style": 378
+  },
+  "first_5_train_ids": [
+    "oduu-50716381",
+    "oduu-42956357",
+    "oduu-53882663",
+    "oduu-44493748",
+    "43028251"
+  ],
+  "first_5_val_ids": [
+    "oduu-51440304",
+    "oduu-55054982",
+    "oduu-53712566",
+    "oduu-48197492",
+    "oduu-48508782"
+  ],
+  "n_gpu": 1,
+  "cuda_visible_devices": "0",
+  "per_device_train_batch_size": 2,
+  "gradient_accumulation_steps": 8,
+  "effective_batch_size": 16,
+  "steps_per_epoch": 379,
+  "num_train_epochs": 4,
+  "max_steps": -1,
+  "planned_optimizer_steps": 1516,
+  "scheduler_total_steps": 1516,
+  "warmup_steps": 50,
+  "lora_config": {
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+      "q",
+      "k",
+      "v",
+      "o"
+    ],
+    "lora_dropout": 0.05,
+    "bias": "none"
+  },
+  "output_dir": "/kaggle/working/phase6_outputs/B_1024_unfiltered",
+  "test_set_untouched": true
+}

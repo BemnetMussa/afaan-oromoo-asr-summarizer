@@ -1,0 +1,231 @@
+{
+  "n_docs": 200,
+  "unique_doc_ids": 200,
+  "identical_order_across_all_4_models": true,
+  "identical_sources_and_references": true,
+  "held_out_test_set_accessed": false,
+  "generation_settings": {
+    "max_new_tokens": 96,
+    "num_beams": 4,
+    "no_repeat_ngram_size": 3,
+    "length_penalty": 1.0,
+    "early_stopping": true,
+    "entity_guard": false,
+    "source_entity_suppression": false,
+    "faithfulness_rerank": false
+  },
+  "models": [
+    {
+      "model_key": "A",
+      "checkpoint_id": "afriteva_title_free_om",
+      "checkpoint_path": "artifacts/models/afriteva_title_free_om",
+      "base_model": "castorini/afriteva_v2_base",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "global_step": null,
+      "max_input_tokens": 512,
+      "weights_bytes": 14196208,
+      "device": "cuda",
+      "batch_size": 2,
+      "eval_wall_s": 129.23,
+      "peak_gpu_mb": 2029.6,
+      "reproduced": {
+        "rouge": {
+          "rouge1": 14.51,
+          "rouge2": 4.74,
+          "rougeL": 12.53
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 90.03,
+          "entities_total": 341,
+          "entities_unsupported": 34,
+          "pct_summaries_with_unsupported_entity": 14.5,
+          "person_title_prior_hits": 241,
+          "pct_summaries_with_person_title_prior": 67.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.5,
+          "mean_words": 12.94
+        }
+      },
+      "phase6_logged": {
+        "rouge": {
+          "rouge1": 14.51,
+          "rouge2": 4.74,
+          "rougeL": 12.53
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 90.03,
+          "entities_total": 341,
+          "entities_unsupported": 34,
+          "pct_summaries_with_unsupported_entity": 14.5,
+          "person_title_prior_hits": 241,
+          "pct_summaries_with_person_title_prior": 67.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.5,
+          "mean_words": 12.94
+        }
+      }
+    },
+    {
+      "model_key": "B",
+      "checkpoint_id": "B_1024_unfiltered/checkpoint-1516",
+      "checkpoint_path": "artifacts/models/phase6/B_1024_unfiltered/checkpoint-1516",
+      "base_model": "castorini/afriteva_v2_base",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "global_step": 1516,
+      "max_input_tokens": 1024,
+      "weights_bytes": 14196208,
+      "device": "cuda",
+      "batch_size": 2,
+      "eval_wall_s": 331.29,
+      "peak_gpu_mb": 2340.8,
+      "reproduced": {
+        "rouge": {
+          "rouge1": 15.56,
+          "rouge2": 5.3,
+          "rougeL": 13.32
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 92.26,
+          "entities_total": 336,
+          "entities_unsupported": 26,
+          "pct_summaries_with_unsupported_entity": 11.0,
+          "person_title_prior_hits": 196,
+          "pct_summaries_with_person_title_prior": 60.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.5,
+          "mean_words": 13.41
+        }
+      },
+      "phase6_logged": {
+        "rouge": {
+          "rouge1": 15.56,
+          "rouge2": 5.3,
+          "rougeL": 13.32
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 92.26,
+          "entities_total": 336,
+          "entities_unsupported": 26,
+          "pct_summaries_with_unsupported_entity": 11.0,
+          "person_title_prior_hits": 196,
+          "pct_summaries_with_person_title_prior": 60.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.5,
+          "mean_words": 13.41
+        }
+      }
+    },
+    {
+      "model_key": "C-Ep2",
+      "checkpoint_id": "C_step_1024_clean/checkpoint-410",
+      "checkpoint_path": "artifacts/models/phase6/C_step_1024_clean/checkpoint-410",
+      "base_model": "castorini/afriteva_v2_base",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "global_step": 410,
+      "max_input_tokens": 1024,
+      "weights_bytes": 14196208,
+      "device": "cuda",
+      "batch_size": 2,
+      "eval_wall_s": 321.79,
+      "peak_gpu_mb": 2339.7,
+      "reproduced": {
+        "rouge": {
+          "rouge1": 15.21,
+          "rouge2": 4.65,
+          "rougeL": 13.35
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 98.85,
+          "entities_total": 261,
+          "entities_unsupported": 3,
+          "pct_summaries_with_unsupported_entity": 1.5,
+          "person_title_prior_hits": 53,
+          "pct_summaries_with_person_title_prior": 26.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 1.0,
+          "mean_words": 13.12
+        }
+      },
+      "phase6_logged": {
+        "rouge": {
+          "rouge1": 15.21,
+          "rouge2": 4.65,
+          "rougeL": 13.35
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 98.85,
+          "entities_total": 261,
+          "entities_unsupported": 3,
+          "pct_summaries_with_unsupported_entity": 1.5,
+          "person_title_prior_hits": 53,
+          "pct_summaries_with_person_title_prior": 26.0
+        },
+        "fluency": {
+          "repeat_3gram_pct": 1.0,
+          "mean_words": 13.12
+        }
+      }
+    },
+    {
+      "model_key": "C-Ep6",
+      "checkpoint_id": "C_step_1024_clean/checkpoint-1230",
+      "checkpoint_path": "artifacts/models/phase6/C_step_1024_clean/checkpoint-1230",
+      "base_model": "castorini/afriteva_v2_base",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "global_step": 1230,
+      "max_input_tokens": 1024,
+      "weights_bytes": 14196208,
+      "device": "cuda",
+      "batch_size": 2,
+      "eval_wall_s": 235.11,
+      "peak_gpu_mb": 2340.7,
+      "reproduced": {
+        "rouge": {
+          "rouge1": 16.07,
+          "rouge2": 5.3,
+          "rougeL": 14.04
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 97.13,
+          "entities_total": 314,
+          "entities_unsupported": 9,
+          "pct_summaries_with_unsupported_entity": 4.5,
+          "person_title_prior_hits": 108,
+          "pct_summaries_with_person_title_prior": 40.5
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.0,
+          "mean_words": 13.46
+        }
+      },
+      "phase6_logged": {
+        "rouge": {
+          "rouge1": 16.07,
+          "rouge2": 5.3,
+          "rougeL": 14.04
+        },
+        "factuality_canonical": {
+          "entity_precision_source_pct": 97.13,
+          "entities_total": 314,
+          "entities_unsupported": 9,
+          "pct_summaries_with_unsupported_entity": 4.5,
+          "person_title_prior_hits": 108,
+          "pct_summaries_with_person_title_prior": 40.5
+        },
+        "fluency": {
+          "repeat_3gram_pct": 0.0,
+          "mean_words": 13.46
+        }
+      }
+    }
+  ]
+}
