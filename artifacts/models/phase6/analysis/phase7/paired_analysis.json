@@ -1,0 +1,695 @@
+{
+  "n_docs": 200,
+  "subgroups": {
+    "all": {
+      "A": {
+        "n": 200,
+        "rouge1": 14.51,
+        "rouge2": 4.74,
+        "rougeL": 12.53,
+        "ent_prec_pct": 90.03,
+        "unsup_total": 34,
+        "pct_unsup_docs": 14.5,
+        "prior_hits": 241,
+        "pct_prior_docs": 67.0
+      },
+      "B": {
+        "n": 200,
+        "rouge1": 15.56,
+        "rouge2": 5.3,
+        "rougeL": 13.32,
+        "ent_prec_pct": 92.26,
+        "unsup_total": 26,
+        "pct_unsup_docs": 11.0,
+        "prior_hits": 196,
+        "pct_prior_docs": 60.0
+      },
+      "C-Ep2": {
+        "n": 200,
+        "rouge1": 15.21,
+        "rouge2": 4.65,
+        "rougeL": 13.35,
+        "ent_prec_pct": 98.85,
+        "unsup_total": 3,
+        "pct_unsup_docs": 1.5,
+        "prior_hits": 53,
+        "pct_prior_docs": 26.0
+      },
+      "C-Ep6": {
+        "n": 200,
+        "rouge1": 16.07,
+        "rouge2": 5.3,
+        "rougeL": 14.04,
+        "ent_prec_pct": 97.13,
+        "unsup_total": 9,
+        "pct_unsup_docs": 4.5,
+        "prior_hits": 108,
+        "pct_prior_docs": 40.5
+      }
+    },
+    "clean_qubee": {
+      "A": {
+        "n": 100,
+        "rouge1": 15.59,
+        "rouge2": 5.27,
+        "rougeL": 13.49,
+        "ent_prec_pct": 91.81,
+        "unsup_total": 14,
+        "pct_unsup_docs": 12.0,
+        "prior_hits": 123,
+        "pct_prior_docs": 69.0
+      },
+      "B": {
+        "n": 100,
+        "rouge1": 16.17,
+        "rouge2": 5.25,
+        "rougeL": 13.56,
+        "ent_prec_pct": 92.9,
+        "unsup_total": 12,
+        "pct_unsup_docs": 10.0,
+        "prior_hits": 105,
+        "pct_prior_docs": 63.0
+      },
+      "C-Ep2": {
+        "n": 100,
+        "rouge1": 15.66,
+        "rouge2": 4.98,
+        "rougeL": 13.62,
+        "ent_prec_pct": 98.65,
+        "unsup_total": 2,
+        "pct_unsup_docs": 2.0,
+        "prior_hits": 35,
+        "pct_prior_docs": 34.0
+      },
+      "C-Ep6": {
+        "n": 100,
+        "rouge1": 17.3,
+        "rouge2": 5.9,
+        "rougeL": 15.15,
+        "ent_prec_pct": 98.12,
+        "unsup_total": 3,
+        "pct_unsup_docs": 3.0,
+        "prior_hits": 52,
+        "pct_prior_docs": 38.0
+      }
+    },
+    "asr_style": {
+      "A": {
+        "n": 100,
+        "rouge1": 13.44,
+        "rouge2": 4.22,
+        "rougeL": 11.57,
+        "ent_prec_pct": 88.24,
+        "unsup_total": 20,
+        "pct_unsup_docs": 17.0,
+        "prior_hits": 118,
+        "pct_prior_docs": 65.0
+      },
+      "B": {
+        "n": 100,
+        "rouge1": 14.94,
+        "rouge2": 5.34,
+        "rougeL": 13.07,
+        "ent_prec_pct": 91.62,
+        "unsup_total": 14,
+        "pct_unsup_docs": 12.0,
+        "prior_hits": 91,
+        "pct_prior_docs": 57.0
+      },
+      "C-Ep2": {
+        "n": 100,
+        "rouge1": 14.75,
+        "rouge2": 4.31,
+        "rougeL": 13.08,
+        "ent_prec_pct": 99.12,
+        "unsup_total": 1,
+        "pct_unsup_docs": 1.0,
+        "prior_hits": 18,
+        "pct_prior_docs": 18.0
+      },
+      "C-Ep6": {
+        "n": 100,
+        "rouge1": 14.83,
+        "rouge2": 4.7,
+        "rougeL": 12.92,
+        "ent_prec_pct": 96.1,
+        "unsup_total": 6,
+        "pct_unsup_docs": 6.0,
+        "prior_hits": 56,
+        "pct_prior_docs": 43.0
+      }
+    }
+  },
+  "paired_bootstrap_95ci": {
+    "B vs A": {
+      "r1": {
+        "mean_diff": 1.043,
+        "ci95_low": -0.15,
+        "ci95_high": 2.2,
+        "excludes_zero": false,
+        "wins": 91,
+        "ties": 40,
+        "losses": 69
+      },
+      "rl": {
+        "mean_diff": 0.786,
+        "ci95_low": -0.138,
+        "ci95_high": 1.658,
+        "excludes_zero": false,
+        "wins": 91,
+        "ties": 42,
+        "losses": 67
+      },
+      "n_unsup": {
+        "mean_diff": -0.04,
+        "ci95_low": -0.1,
+        "ci95_high": 0.02,
+        "excludes_zero": false,
+        "wins": 12,
+        "ties": 169,
+        "losses": 19
+      },
+      "has_unsup": {
+        "mean_diff": -0.035,
+        "ci95_low": -0.085,
+        "ci95_high": 0.015,
+        "excludes_zero": false,
+        "wins": 11,
+        "ties": 171,
+        "losses": 18
+      },
+      "n_priors": {
+        "mean_diff": -0.225,
+        "ci95_low": -0.35,
+        "ci95_high": -0.105,
+        "excludes_zero": true,
+        "wins": 16,
+        "ties": 145,
+        "losses": 39
+      },
+      "has_prior": {
+        "mean_diff": -0.07,
+        "ci95_low": -0.12,
+        "ci95_high": -0.025,
+        "excludes_zero": true,
+        "wins": 6,
+        "ties": 174,
+        "losses": 20
+      }
+    },
+    "C-Ep2 vs A": {
+      "r1": {
+        "mean_diff": 0.696,
+        "ci95_low": -0.603,
+        "ci95_high": 1.93,
+        "excludes_zero": false,
+        "wins": 104,
+        "ties": 20,
+        "losses": 76
+      },
+      "rl": {
+        "mean_diff": 0.819,
+        "ci95_low": -0.346,
+        "ci95_high": 1.892,
+        "excludes_zero": false,
+        "wins": 105,
+        "ties": 20,
+        "losses": 75
+      },
+      "n_unsup": {
+        "mean_diff": -0.155,
+        "ci95_low": -0.22,
+        "ci95_high": -0.095,
+        "excludes_zero": true,
+        "wins": 2,
+        "ties": 170,
+        "losses": 28
+      },
+      "has_unsup": {
+        "mean_diff": -0.13,
+        "ci95_low": -0.185,
+        "ci95_high": -0.08,
+        "excludes_zero": true,
+        "wins": 2,
+        "ties": 170,
+        "losses": 28
+      },
+      "n_priors": {
+        "mean_diff": -0.94,
+        "ci95_low": -1.12,
+        "ci95_high": -0.76,
+        "excludes_zero": true,
+        "wins": 10,
+        "ties": 86,
+        "losses": 104
+      },
+      "has_prior": {
+        "mean_diff": -0.41,
+        "ci95_low": -0.49,
+        "ci95_high": -0.33,
+        "excludes_zero": true,
+        "wins": 10,
+        "ties": 98,
+        "losses": 92
+      }
+    },
+    "C-Ep6 vs A": {
+      "r1": {
+        "mean_diff": 1.556,
+        "ci95_low": 0.23,
+        "ci95_high": 2.922,
+        "excludes_zero": true,
+        "wins": 100,
+        "ties": 25,
+        "losses": 75
+      },
+      "rl": {
+        "mean_diff": 1.506,
+        "ci95_low": 0.442,
+        "ci95_high": 2.615,
+        "excludes_zero": true,
+        "wins": 109,
+        "ties": 24,
+        "losses": 67
+      },
+      "n_unsup": {
+        "mean_diff": -0.125,
+        "ci95_low": -0.185,
+        "ci95_high": -0.07,
+        "excludes_zero": true,
+        "wins": 4,
+        "ties": 170,
+        "losses": 26
+      },
+      "has_unsup": {
+        "mean_diff": -0.1,
+        "ci95_low": -0.15,
+        "ci95_high": -0.05,
+        "excludes_zero": true,
+        "wins": 4,
+        "ties": 172,
+        "losses": 24
+      },
+      "n_priors": {
+        "mean_diff": -0.665,
+        "ci95_low": -0.84,
+        "ci95_high": -0.505,
+        "excludes_zero": true,
+        "wins": 14,
+        "ties": 104,
+        "losses": 82
+      },
+      "has_prior": {
+        "mean_diff": -0.265,
+        "ci95_low": -0.34,
+        "ci95_high": -0.19,
+        "excludes_zero": true,
+        "wins": 9,
+        "ties": 129,
+        "losses": 62
+      }
+    },
+    "C-Ep2 vs B": {
+      "r1": {
+        "mean_diff": -0.346,
+        "ci95_low": -1.543,
+        "ci95_high": 0.9,
+        "excludes_zero": false,
+        "wins": 92,
+        "ties": 18,
+        "losses": 90
+      },
+      "rl": {
+        "mean_diff": 0.033,
+        "ci95_low": -1.007,
+        "ci95_high": 1.088,
+        "excludes_zero": false,
+        "wins": 94,
+        "ties": 19,
+        "losses": 87
+      },
+      "n_unsup": {
+        "mean_diff": -0.115,
+        "ci95_low": -0.17,
+        "ci95_high": -0.06,
+        "excludes_zero": true,
+        "wins": 2,
+        "ties": 177,
+        "losses": 21
+      },
+      "has_unsup": {
+        "mean_diff": -0.095,
+        "ci95_low": -0.14,
+        "ci95_high": -0.05,
+        "excludes_zero": true,
+        "wins": 2,
+        "ties": 177,
+        "losses": 21
+      },
+      "n_priors": {
+        "mean_diff": -0.715,
+        "ci95_low": -0.88,
+        "ci95_high": -0.56,
+        "excludes_zero": true,
+        "wins": 14,
+        "ties": 95,
+        "losses": 91
+      },
+      "has_prior": {
+        "mean_diff": -0.34,
+        "ci95_low": -0.425,
+        "ci95_high": -0.255,
+        "excludes_zero": true,
+        "wins": 14,
+        "ties": 104,
+        "losses": 82
+      }
+    },
+    "C-Ep6 vs B": {
+      "r1": {
+        "mean_diff": 0.513,
+        "ci95_low": -0.658,
+        "ci95_high": 1.753,
+        "excludes_zero": false,
+        "wins": 89,
+        "ties": 36,
+        "losses": 75
+      },
+      "rl": {
+        "mean_diff": 0.72,
+        "ci95_low": -0.334,
+        "ci95_high": 1.827,
+        "excludes_zero": false,
+        "wins": 90,
+        "ties": 36,
+        "losses": 74
+      },
+      "n_unsup": {
+        "mean_diff": -0.085,
+        "ci95_low": -0.14,
+        "ci95_high": -0.03,
+        "excludes_zero": true,
+        "wins": 7,
+        "ties": 172,
+        "losses": 21
+      },
+      "has_unsup": {
+        "mean_diff": -0.065,
+        "ci95_low": -0.115,
+        "ci95_high": -0.015,
+        "excludes_zero": true,
+        "wins": 7,
+        "ties": 173,
+        "losses": 20
+      },
+      "n_priors": {
+        "mean_diff": -0.44,
+        "ci95_low": -0.595,
+        "ci95_high": -0.29,
+        "excludes_zero": true,
+        "wins": 23,
+        "ties": 107,
+        "losses": 70
+      },
+      "has_prior": {
+        "mean_diff": -0.195,
+        "ci95_low": -0.275,
+        "ci95_high": -0.115,
+        "excludes_zero": true,
+        "wins": 18,
+        "ties": 125,
+        "losses": 57
+      }
+    },
+    "C-Ep6 vs C-Ep2": {
+      "r1": {
+        "mean_diff": 0.86,
+        "ci95_low": -0.342,
+        "ci95_high": 2.188,
+        "excludes_zero": false,
+        "wins": 88,
+        "ties": 30,
+        "losses": 82
+      },
+      "rl": {
+        "mean_diff": 0.687,
+        "ci95_low": -0.367,
+        "ci95_high": 1.848,
+        "excludes_zero": false,
+        "wins": 91,
+        "ties": 29,
+        "losses": 80
+      },
+      "n_unsup": {
+        "mean_diff": 0.03,
+        "ci95_low": -0.005,
+        "ci95_high": 0.065,
+        "excludes_zero": false,
+        "wins": 9,
+        "ties": 188,
+        "losses": 3
+      },
+      "has_unsup": {
+        "mean_diff": 0.03,
+        "ci95_low": -0.005,
+        "ci95_high": 0.065,
+        "excludes_zero": false,
+        "wins": 9,
+        "ties": 188,
+        "losses": 3
+      },
+      "n_priors": {
+        "mean_diff": 0.275,
+        "ci95_low": 0.165,
+        "ci95_high": 0.395,
+        "excludes_zero": true,
+        "wins": 59,
+        "ties": 117,
+        "losses": 24
+      },
+      "has_prior": {
+        "mean_diff": 0.145,
+        "ci95_low": 0.06,
+        "ci95_high": 0.23,
+        "excludes_zero": true,
+        "wins": 53,
+        "ties": 123,
+        "losses": 24
+      }
+    }
+  },
+  "n_both_c_fixed_ab_hallucinations": 38,
+  "sample_fixed_examples": [
+    {
+      "doc_id": "oduu-51440304",
+      "input_style": "clean_qubee",
+      "reference": "Baqattuun Afgaanistaan Saamiyaa Tooraa da'oo baqattootaa Paakistaan keessatti guddatte, dhangala'uun dhiigaa jireenyasheerraa fagaatee hin beeku.",
+      "A": {
+        "pred": "Ministirri Barnootaa Paakistaan Saamiyaa Tooraa (bitaarraan teessee) bara 2002 Afgaanistaan keessatti barataa turte.",
+        "rl": 20.0,
+        "unsup": [],
+        "priors": [
+          "Ministirri"
+        ]
+      },
+      "B": {
+        "pred": "Ministirri Barnootaa Indiyaa Saamiyaa Tooraa (bitaarraan teessee) bara 2020 Paakistaan keessatti barataa turte.",
+        "rl": 26.67,
+        "unsup": [],
+        "priors": [
+          "Ministirri"
+        ]
+      },
+      "C-Ep2": {
+        "pred": "Dubartiin umurii waggaa 22 taate Saamiyaa Tooraa (bitaarraan teessee) bara 2020 barnootashee eegaluuf murteessite.",
+        "rl": 12.9
+      },
+      "C-Ep6": {
+        "pred": "Dhaabbanni carraa barnootaa tolaan kennu 'Rhodes Scholar' jedhamu bara 2020 irraa carraa argatte.",
+        "rl": 0.0
+      }
+    },
+    {
+      "doc_id": "45807530",
+      "input_style": "clean_qubee",
+      "reference": "Addi Bilisummaa Oromoo gara biyyaatti kan gale hidhannoo hiikkateeti, ammas kan hafe hiikkachuu qaba jedhan dubbi himaa itti aanaan mootummaa Itoophiyaa Obbo Kaasaahun Gofee.",
+      "A": {
+        "pred": "Pirezidantiin ABO Obbo Daawud Ibsaa hidhannoo hiikkachuu sarara diimaa mariif dhiyaate.",
+        "rl": 11.43,
+        "unsup": [],
+        "priors": [
+          "Pirezidantiin"
+        ]
+      },
+      "B": {
+        "pred": "Pirezidantiin ABO Obbo Daawud Ibsaa waa'een hidhannoo hiikkachuu sarara diimaa mariif dhiyaatu miti jedhan.",
+        "rl": 15.38,
+        "unsup": [],
+        "priors": [
+          "Pirezidantiin"
+        ]
+      },
+      "C-Ep2": {
+        "pred": "Qondaalli ABO Obbo Daawud Ibsaa hidhannoo hiikkachuu sarara diimaa mariif dhiyaatu hin qabu jedhan Obbo Kaasaahun.",
+        "rl": 25.0
+      },
+      "C-Ep6": {
+        "pred": "Manni maree nageenyaa Federaalaa (ABO) waa'een hidhannoo hiikkachuu sarara diimaa mariif dhiyaatu miti jedhan Obbo Kaasaahun.",
+        "rl": 24.39
+      }
+    },
+    {
+      "doc_id": "oduu-53694168",
+      "input_style": "asr_style",
+      "reference": "Barliinitti maanguddoon tokko osoo uffata baafatee caama qanqaammataa jiruu booyyeen daggalaa baatee borsaa isaa laaptooppiin kessa jiru jalaa fudhachuun fiiguu eegalte.",
+      "A": {
+        "pred": "Pirezidaantiin Ameerikaa Booyyeen Ameerikaatti qullaa isaa qanqaammachuun itti dabarse.",
+        "rl": 13.33,
+        "unsup": [],
+        "priors": [
+          "Pirezidaantiin"
+        ]
+      },
+      "B": {
+        "pred": "Ministirri Muummee Jarman M.S Laandaawur namoota qullaa isaanii taa'anii aduu qanqaammachuun beekama.",
+        "rl": 0.0,
+        "unsup": [],
+        "priors": [
+          "Ministirri",
+          "Muummee"
+        ]
+      },
+      "C-Ep2": {
+        "pred": "Itoophiyaa keessatti namoonni qullaa isaanii qaama dhiqatanii aduu qanqaammachuun baratamaadha.",
+        "rl": 0.0
+      },
+      "C-Ep6": {
+        "pred": "Itoophiyaa keessatti namoonni qullaa isaanii taa'anii aduu qanqaammachuun itti dabarsan hedduu ajaa'ibe.",
+        "rl": 0.0
+      }
+    },
+    {
+      "doc_id": "oduu-48482630",
+      "input_style": "asr_style",
+      "reference": "Baqattoonniifi koolu galtoonni 150 ol ta'an maagalaa gudditti Libiyaa Tiriippooliidhaa gara Xaaliyaaniitit geefamusaanii Dhaabbanni Mootummoota Gamtoomanii beeksiise.",
+      "A": {
+        "pred": "Ministirri Muummee Itoophiyaa Dr. Abiy Ahimad baqattoonni Itoophiyaa 130 ta'an keessaa 65 daa'imman yoo ta'u, 23 ammoo umuriin isaanii waggaa tokkoo gadiiti jedhameera.",
+        "rl": 9.09,
+        "unsup": [
+          "Abiy Ahimad"
+        ],
+        "priors": [
+          "Ministirri",
+          "Muummee",
+          "Abiy",
+          "Ahimad"
+        ]
+      },
+      "B": {
+        "pred": "Ministirri Mummee Gamtoomanii damee Liibiyaatti baqattoonni 100 ol ta'an keessaa 130 ta'ani daa'imman yoo ta'u, 65 ammoo umuriin isaanii waggaa tokkoo gadiidha.",
+        "rl": 13.64,
+        "unsup": [],
+        "priors": [
+          "Ministirri"
+        ]
+      },
+      "C-Ep2": {
+        "pred": "Itoophiyaafi Eertiraa dabalatee lammileen Itoophiyaa 130 kan ta'an daa'imman yoo ta'u, 23 ammoo kan umuriin isaanii waggaa tokkoo gadiiti jedhameera.",
+        "rl": 9.76
+      },
+      "C-Ep6": {
+        "pred": "Dhaabbanni Biyyoota Gamtoomanii baqattoota Liibiyaa keessaa 65 kan ta'an daa'imman, 13 ammoo umuriin isaanii waggaa tokkoo gadiiti jedhameera.",
+        "rl": 10.53
+      }
+    },
+    {
+      "doc_id": "48064372",
+      "input_style": "asr_style",
+      "reference": "Mootummaan Itoophiyaa lammii Ameerikaa yakka ajjechaa namoota lamaan shakkamee mootummaa Ameerikaan barbaadamaa jiru to'annaa jala oolchuu beeksise.",
+      "A": {
+        "pred": "Ministirri Muummee Abiy Ahimad yakkaan himatamuufi to'annaa jala oolee harka mootummaa Ameerikaatti dabarfamee kennuuf murteesseera.",
+        "rl": 17.65,
+        "unsup": [
+          "Ministirri Muummee Abiy Ahimad"
+        ],
+        "priors": [
+          "Ministirri",
+          "Muummee",
+          "Abiy",
+          "Ahimad"
+        ]
+      },
+      "B": {
+        "pred": "Ministirri Haqaa Itoophiyaa namtichi lammii Itoophiyaa ta'uu isaa BBC'tti himeera.",
+        "rl": 13.33,
+        "unsup": [],
+        "priors": [
+          "Ministirri"
+        ]
+      },
+      "C-Ep2": {
+        "pred": "Itoophiyaa keessatti shakkamaan lammii Ameerikaa ta'uu isaa BBC'tti himeera.",
+        "rl": 20.69
+      },
+      "C-Ep6": {
+        "pred": "Manni murtii kutaa biyyaa Varjiiniyaa ajjeechaa namoota lama ajjeesuufi itti fayyadamaa meeshaalee seeraan alaa lama to'annoo jala ooluu Abbaan Alangaa Waliigalaa Federaalaa beeksise.",
+        "rl": 19.05
+      }
+    }
+  ],
+  "n_remaining_both_c_priors": 28,
+  "sample_remaining_c_priors": [
+    {
+      "doc_id": "oduu-48197492",
+      "input_style": "asr_style",
+      "reference": "Hawaasa Muslimaa biratti Ji'i Ramadaanaa ji'a kabajamaa kan waan gaarii (khayirii) keessa dalagatanidha. Biiftuu baatee lixxu soomuudhaan akkasumas halkan ibaadaa (kadhannaa) rabbiitiin ji'i kun dabarfama.",
+      "C-Ep2": {
+        "pred": "Pirezidantiin amantii Islaamaa Ustaaz Hasan Taajuu Ramadaana keessa tamirii fi bishaanitti faxaraa turan.",
+        "priors": [
+          "Pirezidantiin"
+        ]
+      },
+      "C-Ep6": {
+        "pred": "Ministirri Fayyaa Itoophiyaa Ustaaz Hasan Taajuu Ramadaana keessa tamirii fayyadamuun bu'aansaa maali?",
+        "priors": [
+          "Ministirri"
+        ]
+      }
+    },
+    {
+      "doc_id": "oduu-48508782",
+      "input_style": "clean_qubee",
+      "reference": "Akaakuu sirbaa hip-hop jedhamuun kan beekamuufi abbaan manaa sirbituu beekamtuu Biyoonsee Jay-Z'n invastimantii fi kuusaa qabeenyaa bifa gara graa keessatti qabuun tarree biliyeenaraatti galmaa'eera.",
+      "C-Ep2": {
+        "pred": "Pirezidaantiin Ameerikaa Jay-Z fi Beyonce seera qabeessaan biliyeenaraa tarreessuun beekamtii guddaa argateera.",
+        "priors": [
+          "Pirezidaantiin"
+        ]
+      },
+      "C-Ep6": {
+        "pred": "Pirezidaantiin Ameerikaa duraanii Jay-Z'n beekamtii guddaa argateera.",
+        "priors": [
+          "Pirezidaantiin"
+        ]
+      }
+    },
+    {
+      "doc_id": "oduu-53379507",
+      "input_style": "asr_style",
+      "reference": "Balaa lolaa kaleessa naannoo Buraayyuu ganda Gafarsa Noonnoofi Gafarsa Gujee jedhamuutti mudateen lubbuun namoota sagalii darbuun alatti manneen 180 ol akkasumas, qabeenyi guddaan manca'uu Waajjirri Dhimmoota Komunikeeshinii magaalichaa BBC'tti hime.",
+      "C-Ep2": {
+        "pred": "Pirezidaantiin magaalaa Buraayyuu Obbo Abdallaa Tibbeessoo namoota lolaa kanaan lubbuun darbeera jedhan.",
+        "priors": [
+          "Pirezidaantiin"
+        ]
+      },
+      "C-Ep6": {
+        "pred": "Ministirri Muummee magaalaa Buraayyuu Obbo Abdallaa Tibbeessoo reeffi namoota torbaa hanga ammaatti awwalamuu himan.",
+        "priors": [
+          "Ministirri",
+          "Muummee"
+        ]
+      }
+    }
+  ]
+}

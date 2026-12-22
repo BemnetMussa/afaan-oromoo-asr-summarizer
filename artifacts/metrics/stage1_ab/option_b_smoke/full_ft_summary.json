@@ -1,0 +1,8 @@
+{
+  "smoke_test": true,
+  "max_steps": 32,
+  "best_checkpoint": "/kaggle/working/option_b_smoke/smoke_test/checkpoint-32",
+  "best_dev_wer": 97.96,
+  "train_wall_s": 140.4,
+  "peak_gpu_mb": 5154.5
+}
