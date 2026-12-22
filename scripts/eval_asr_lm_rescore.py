@@ -135,7 +135,7 @@ def _decode_batch(
 
     feats = processor.feature_extractor(arrays, sampling_rate=16000, return_tensors="pt").input_features
     feats = feats.to(device=device, dtype=model.dtype)
-    with torch.no_grad():
+    with torch.inference_mode():
         out = model.generate(
             feats,
             num_beams=num_beams,
@@ -169,7 +169,7 @@ def generate_nbest_beams(
     adapter_dir: Path,
     split: str,
     num_beams: int = 8,
-    batch_size: int = 4,
+    batch_size: int = 2,
     max_samples: int | None = None,
     device: str = "cuda",
 ) -> list[dict[str, Any]]:
@@ -226,7 +226,7 @@ def main() -> None:
     parser.add_argument("--adapter-dir", type=Path, default=DEFAULT_ADAPTER)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--num-beams", type=int, default=8)
-    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--max-dev", type=int, default=None)
     parser.add_argument("--max-test", type=int, default=None)
     parser.add_argument("--include-sagalee-train", action="store_true")
