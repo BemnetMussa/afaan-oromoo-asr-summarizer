@@ -357,15 +357,16 @@ Table~\ref{tab:qual} illustrates the three dominant failure modes observed direc
 To test whether entity hallucinations stem from 512-token truncation or ungrounded \texttt{XL-Sum} training targets, we applied a balanced entity-type grounding filter to the 6,062 deduplicated training articles, partitioning them into 3,275 clean grounded examples (54.0\%), 925 ambiguous partial matches (15.3\%, held separate), and 1,862 ungrounded examples (30.7\%, excluded). On a single T4 GPU (effective batch size 16, LoRA $r{=}16$, $\alpha{=}32$), we compared the existing 512-token baseline (\textbf{A}) against 1024-token unfiltered training (\textbf{B}, 6,062 examples, 1,516 steps) and step-matched 1024-token clean training (\textbf{C-step}, 3,275 examples, 1,516 steps) on the full \texttt{XL-Sum} Oromo test set ($n{=}757$, 50\% clean Qubee + 50\% ASR-style, standard 4-beam decoding without reranking or suppression).
 
 \begin{table}[t]
-\centering\small
+\centering\scriptsize
+\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Model & R1 / RL & EntPrec & Unsup (Docs) & Priors (Docs) \\
+Model & R1 / RL & EntPrec & Unsup & Priors \\
 \midrule
-\textbf{A} (512 unfilt.) & 14.35 / 12.87 & 91.05\% & 118 (13.3\%) & 848 (65.9\%) \\
+\textbf{A} (512) & 14.35 / 12.87 & 91.05\% & 118 (13.3\%) & 848 (65.9\%) \\
 \textbf{B} (1024 Ep4) & \textbf{15.51 / 13.81} & 92.17\% & 104 (11.9\%) & 725 (60.6\%) \\
-\textbf{C-Ep2} (ckpt-410) & 14.36 / 12.85 & \textbf{98.44\%} & \textbf{16 (2.1\%)} & \textbf{204 (26.6\%)} \\
-\textbf{C-Ep6} (ckpt-1230) & 15.12 / 13.29 & 97.26\% & 33 (4.1\%) & 391 (38.0\%) \\
+\textbf{C-Ep2} (410) & 14.36 / 12.85 & \textbf{98.44\%} & \textbf{16 (2.1\%)} & \textbf{204 (26.6\%)} \\
+\textbf{C-Ep6} (1230) & 15.12 / 13.29 & 97.26\% & 33 (4.1\%) & 391 (38.0\%) \\
 \bottomrule
 \end{tabular}
 \caption{Held-out \texttt{XL-Sum} Oromo test results ($n{=}757$, \texttt{canonical\_equiv=True}).}
