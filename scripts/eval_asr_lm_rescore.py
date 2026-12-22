@@ -169,7 +169,7 @@ def generate_nbest_beams(
     adapter_dir: Path,
     split: str,
     num_beams: int = 8,
-    batch_size: int = 8,
+    batch_size: int = 4,
     max_samples: int | None = None,
     device: str = "cuda",
 ) -> list[dict[str, Any]]:
@@ -180,7 +180,7 @@ def generate_nbest_beams(
     base.generation_config.task = "transcribe"
     base.generation_config.max_length = None
     base.generation_config.forced_decoder_ids = processor.get_decoder_prompt_ids(language=LANG_PROXY, task="transcribe")
-    model = PeftModel.from_pretrained(base, str(adapter_dir)).to(device)
+    model = PeftModel.from_pretrained(base, str(adapter_dir)).merge_and_unload().to(device)
     model.eval()
 
     ds = load_dataset("turiabu/Sagalee", split=split, streaming=True)
@@ -226,7 +226,7 @@ def main() -> None:
     parser.add_argument("--adapter-dir", type=Path, default=DEFAULT_ADAPTER)
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--num-beams", type=int, default=8)
-    parser.add_argument("--batch-size", type=int, default=8)
+    parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--max-dev", type=int, default=None)
     parser.add_argument("--max-test", type=int, default=None)
     parser.add_argument("--include-sagalee-train", action="store_true")
