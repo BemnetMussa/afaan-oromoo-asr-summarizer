@@ -1,0 +1,15 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-stage1-asr-ab",
+  "title": "afaan-oromoo-stage1-asr-ab",
+  "code_file": "32_stage1_asr_ab.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
