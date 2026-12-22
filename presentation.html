@@ -590,9 +590,9 @@
   </aside>
 </section>
 
-<!-- 15: ONGOING FIX — CONTEXT & GROUNDING FILTER -->
-<section class="slide" data-title="Ongoing Fix">
-  <div class="kicker">6 · Stage 2 · Ongoing Work (Validation Set, n=200)</div>
+<!-- 15: GROUNDING-AWARE EXTENSION -->
+<section class="slide" data-title="Grounding Extension">
+  <div class="kicker">6 · Stage 2 · Grounding-Aware Extension</div>
   <h2>Testing two fixes: longer context (1024) vs. clean training data</h2>
   <div class="body">
     <div class="col box soft center small">
@@ -612,7 +612,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Ongoing research · B and C-step trained on 1×T4 (effective batch size 16) · Held-out test set (n=757) untouched</span><span class="num"></span></div>
+  <div class="foot"><span>B and C-step trained on 1×T4 (effective batch size 16) · Evaluated on held-out XL-Sum test (n=757)</span><span class="num"></span></div>
   <aside class="notes">
     <ul>
       <li>Clarify that B and C-step are newly trained AfriTeVa LoRA models, both given 1,516 optimizer steps so the only difference is unfiltered (6,062) vs clean (3,275) data.</li>
@@ -620,10 +620,10 @@
   </aside>
 </section>
 
-<!-- 16: ONGOING RESULTS — VALIDATION SET -->
-<section class="slide" data-title="Ongoing Results">
-  <div class="kicker">6 · Stage 2 · Ongoing Validation Results (n=200 · Test Pending)</div>
-  <h2>Clean grounded data cuts hallucinations and lifts ROUGE</h2>
+<!-- 16: HELD-OUT TEST RESULTS -->
+<section class="slide" data-title="Grounding Results">
+  <div class="kicker">6 · Stage 2 · Held-Out Test Results (XL-Sum Test, n=757)</div>
+  <h2>Clean grounded data cuts unsupported entities by 68–85% on test</h2>
   <div class="body">
     <div class="col center">
       <table class="small">
@@ -641,46 +641,46 @@
           <tr>
             <td><strong>A (Baseline)</strong></td>
             <td><code>512</code>, <code>6,062</code> unfilt.</td>
-            <td><code>14.51 / 12.53</code></td>
-            <td><code>90.03%</code></td>
-            <td><code>34</code> (<code>14.5%</code>)</td>
-            <td><code>241</code> (<code>67.0%</code>)</td>
+            <td><code>14.35 / 12.87</code></td>
+            <td><code>91.05%</code></td>
+            <td><code>118</code> (<code>13.34%</code>)</td>
+            <td><code>848</code> (<code>65.92%</code>)</td>
           </tr>
           <tr>
             <td><strong>B (Ep 4)</strong></td>
             <td><code>1024</code>, <code>6,062</code> unfilt.</td>
-            <td><code>15.56 / 13.32</code></td>
-            <td><code>92.26%</code></td>
-            <td><code>26</code> (<code>11.0%</code>)</td>
-            <td><code>196</code> (<code>60.0%</code>)</td>
+            <td><strong><code>15.51 / 13.81</code></strong></td>
+            <td><code>92.17%</code></td>
+            <td><code>104</code> (<code>11.89%</code>)</td>
+            <td><code>725</code> (<code>60.63%</code>)</td>
           </tr>
           <tr class="ub">
-            <td><strong>C-step (Ep 2)</strong></td>
+            <td><strong>C-Ep2 (ckpt-410)</strong></td>
             <td><code>1024</code>, <code>3,275</code> clean</td>
-            <td><code>15.21 / 13.35</code></td>
-            <td><strong><code>98.85%</code></strong></td>
-            <td><strong><code>3</code> (<code>1.5%</code>)</strong></td>
-            <td><strong><code>53</code> (<code>26.0%</code>)</strong></td>
+            <td><code>14.36 / 12.85</code></td>
+            <td><strong><code>98.44%</code></strong></td>
+            <td><strong><code>16</code> (<code>2.11%</code>)</strong></td>
+            <td><strong><code>204</code> (<code>26.55%</code>)</strong></td>
           </tr>
           <tr class="hl">
-            <td><strong>C-step (Ep 6)</strong></td>
+            <td><strong>C-Ep6 (ckpt-1230)</strong></td>
             <td><code>1024</code>, <code>3,275</code> clean</td>
-            <td><strong><code>16.07 / 14.04</code></strong></td>
-            <td><code>97.13%</code></td>
-            <td><code>9</code> (<code>4.5%</code>)</td>
-            <td><code>108</code> (<code>40.5%</code>)</td>
+            <td><code>15.12 / 13.29</code></td>
+            <td><code>97.26%</code></td>
+            <td><code>33</code> (<code>4.10%</code>)</td>
+            <td><code>391</code> (<code>38.04%</code>)</td>
           </tr>
         </tbody>
       </table>
       <div class="box soft" style="margin-top:26px;">
-        <p class="small"><strong>Key takeaway:</strong> <code>1024</code> context alone (<strong>B</strong>) leaves <code>60.0%</code> prior hallucinations; clean grounded data (<strong>C-step</strong>) cuts unsupported entities (<code>34 → 3–9</code>) and priors (<code>241 → 53–108</code>) while reaching our highest ROUGE-L (<code>14.04</code>).</p>
+        <p class="small"><strong>Key takeaway:</strong> <code>1024</code> context alone (<strong>B</strong>) gets highest ROUGE (<code>13.81</code> RL) but still hallucinates priors in <code>60.63%</code> of summaries. Clean grounded training cuts unsupported entities by <strong>68–85%</strong> and priors by <strong>46–72%</strong> (<code>p &lt; 0.05</code>, paired bootstrap)—with <strong>C-Ep2</strong> maximizing faithfulness (<code>98.44%</code>) and <strong>C-Ep6</strong> balancing ROUGE (<code>13.29</code> RL).</p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Validation set (n=200, 50/50 clean+ASR, canonical_equiv=True) · Final held-out test (n=757) pending</span><span class="num"></span></div>
+  <div class="foot"><span>XL-Sum Oromo test (n=757, 50/50 clean+ASR, canonical_equiv=True) · 2,000-resample paired bootstrap CIs</span><span class="num"></span></div>
   <aside class="notes">
     <ul>
-      <li>Be explicit that these are validation results (n=200) and that final confirmation on the untouched 757-article test set is next.</li>
+      <li>Highlight the honest ROUGE-vs-faithfulness trade-off on the 757-doc test set: B matches ungrounded XL-Sum references slightly better on ROUGE, while C-Ep2/C-Ep6 cut unsupported entities by 68–85% and priors by 46–72%.</li>
     </ul>
   </aside>
 </section>
@@ -709,7 +709,7 @@
       <h3>Stage 2 (Summarization) Limitations</h3>
       <ul>
         <li><strong>Limited architectures:</strong> Tested <code>mBART-50</code> (<code>sw_KE</code> proxy) and <code>AfriTeVa V2 Base</code>; larger Oromo models (<code>AfriTeVa V2 Large</code>) were not tested.</li>
-        <li><strong>Validation-only Phase 6:</strong> Grounding-aware <code>1024</code>-token gains (<strong>C-step</strong>) are on <code>200</code> validation docs; held-out test (<code>757</code>) evaluation is pending.</li>
+        <li><strong>Remaining priors:</strong> Grounding-aware training cuts leader priors sharply (<code>65.9% → 26.6%–38.0%</code>), but does not eliminate them without decoding guards.</li>
       </ul>
     </div>
   </div>
@@ -730,7 +730,7 @@
       <h3 class="blue">Future Work &amp; Improvements</h3>
       <ul class="small">
         <li><strong>Real broadcast benchmark:</strong> Curate verified BBC/VOA audio clips to measure end-to-end WER and faithfulness on noisy broadcasts.</li>
-        <li><strong>Finish grounding evaluation:</strong> Evaluate <strong>C-step</strong> on the untouched <code>757</code>-article test set and pair it with source-gated entity decoding to push priors toward zero.</li>
+        <li><strong>Zero-prior decoding:</strong> Pair grounded <strong>C-Ep2 / C-Ep6</strong> checkpoints with source-gated entity decoding to push remaining priors toward zero.</li>
         <li><strong>Stronger ASR &amp; Stage 2 scaling:</strong> Multi-epoch full fine-tuning + Oromo LM rescoring for vowel length / <em>hin-</em> errors, plus scaling to <code>AfriTeVa V2 Large</code>.</li>
       </ul>
     </div>
