@@ -140,7 +140,7 @@ def _decode_batch(
             feats,
             num_beams=num_beams,
             num_return_sequences=num_beams,
-            max_new_tokens=225,
+            max_new_tokens=128,
             return_dict_in_generate=True,
             output_scores=True,
         )
