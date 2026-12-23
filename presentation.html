@@ -106,7 +106,7 @@
     <div class="col center" style="max-width:1360px;">
       <ol style="font-size:32px; line-height:1.5;">
         <li><strong>Motivation &amp; Problem</strong> — Why this matters and why Afaan Oromoo is hard</li>
-        <li><strong>Datasets</strong> — <code>Sagalee</code>, <code>FLEURS</code>, and <code>XL-Sum</code> Oromo</li>
+        <li><strong>Datasets</strong> — <code>Sagalee</code> and <code>XL-Sum</code> Oromo</li>
         <li><strong>EDA &amp; Data Cleaning</strong> — What we found in the data &amp; Qubee normalization</li>
         <li><strong>System Architecture</strong> — Our 2-stage LoRA cascade</li>
         <li><strong>Stage 1: Speech-to-Text (ASR)</strong> — Results &amp; error audit</li>
@@ -175,7 +175,7 @@
 <!-- 5: DATASETS -->
 <section class="slide" data-title="Datasets">
   <div class="kicker">2 · Datasets</div>
-  <h2>Three public datasets power Stage 1 (ASR) and Stage 2 (Summarization)</h2>
+  <h2>Two public datasets power Stage 1 (ASR) and Stage 2 (Summarization)</h2>
   <div class="body">
     <div class="col box soft center">
       <h3 class="blue">Used for Stage 1: Speech-to-Text (ASR)</h3>
@@ -183,8 +183,6 @@
         <li><strong><code>Sagalee</code></strong> <em>(Abu et al., ICASSP 2025)</em> — <strong>53,573 clips (~100 hours)</strong><br>
           <span class="small muted">Crowd-sourced read Oromo speech, built as the first large open Oromo ASR benchmark.<br>
           Splits: <code>50,008</code> train (259 spk) · <code>2,387</code> dev (12 spk) · <code>1,178</code> test (8 spk), speaker-disjoint.</span></li>
-        <li><strong><code>FLEURS om_et</code></strong> <em>(Conneau et al., SLT 2023)</em> — <strong>41 test clips</strong><br>
-          <span class="small muted">Oromo subset of Google's multilingual speech benchmark, used as an independent out-of-domain ASR test.</span></li>
       </ul>
     </div>
     <div class="col box center">
@@ -199,7 +197,7 @@
   <div class="foot"><span>Separate speech and text corpora · No speaker overlap across Sagalee splits</span><span class="num"></span></div>
   <aside class="notes">
     <ul>
-      <li>Point clearly to which dataset powers ASR (Sagalee + FLEURS) and which powers Summarization (XL-Sum Oromo).</li>
+      <li>Point clearly to which dataset powers ASR (Sagalee) and which powers Summarization (XL-Sum Oromo).</li>
     </ul>
   </aside>
 </section>
@@ -418,6 +416,12 @@
             <td>17.42%</td>
           </tr>
           <tr class="ub">
+            <td><strong><code>Whisper-small Full-FT</code> (Ours)</strong></td>
+            <td><strong>Full fine-tuning (<code>244M</code>, 5-beam)</strong></td>
+            <td><code>Sagalee</code> (<code>1,178</code>)</td>
+            <td><strong>22.30%</strong></td>
+          </tr>
+          <tr class="ub">
             <td><strong><code>Whisper-LoRA (3k)</code> (Ours)</strong></td>
             <td><strong>LoRA (<code>3.5M</code> / <code>1.4%</code> trainable)</strong></td>
             <td><code>Sagalee</code> (<code>1,178</code>)</td>
@@ -432,7 +436,7 @@
         </tbody>
       </table>
       <div class="box soft" style="margin-top:28px;">
-        <p class="small"><strong>Efficiency takeaway:</strong> With <strong>~440× fewer trainable parameters</strong> (<code>3.5M</code> vs. <code>1.55B</code>) and a <code>14 MB</code> adapter on free T4 GPUs, <code>Whisper-LoRA</code> reaches <code>23.29%</code> WER—staying competitive with <code>Whisper-small</code> baselines.</p>
+        <p class="small"><strong>Efficiency &amp; ablation takeaway:</strong> <code>Whisper-LoRA</code> (<code>1.4%</code> params, <code>14 MB</code>) reaches <code>23.29%</code>—within 1 point of <code>100%</code> Full-FT (<code>22.30%</code>, <code>4.79%</code> CER). Neither 3-gram word LM rescoring (<code>23.07%</code>) nor $N{=}5$ <code>ByT5-small</code> GER (<code>22.41%</code>) breaks past <code>22.30%</code>.</p>
       </div>
     </div>
   </div>
