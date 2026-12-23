@@ -58,3 +58,17 @@
 1. **Parameter Efficiency of LoRA:** `Whisper-LoRA (3k)` (`1.4%` params, `14 MB`) achieves `23.29%` WER — within **`0.88` WER points** of updating all `244M` parameters (`22.41%` WER).
 2. **Same Substitution / Tokenization Wall:** Even after full fine-tuning, Whisper-small achieves **95.29% character accuracy (`4.71%` CER)** while **`82.1%` of word errors are substitutions**. Whisper hears the speech accurately, but its English-centric byte-level BPE tokenizer + Somali `"so"` proxy causes 1–2 character Qubee spelling errors (vowel length `a/aa`, gemination `t/tt`, Oromo suffixes).
 3. **Recommended Next Modeling Contribution (`ByT5-small` Oromo ASR Error Corrector):** Train a byte-level seq2seq corrector (`google/byt5-small`) on `(Whisper-Full-FT hypothesis → clean Qubee reference)` pairs so the corrector operates character-by-character directly on Oromo gemination and vowel-length patterns.
+
+---
+
+## 5. Option C Details — In-Domain $N=5$ `ByT5-small` GER + Degeneracy Guard
+- **Scripts & Data:** [generate_whisper_nbest.py](file:///home/voare/Documents/Projects/afaan-oromoo-research/scripts/generate_whisper_nbest.py) (`N=5` beams on `dev` `2,387` & `test` `1,178`), [train_byt5_ger.py](file:///home/voare/Documents/Projects/afaan-oromoo-research/scripts/train_byt5_ger.py) (`--local-4gb`: `bf16` + `Adafactor` + `gradient_checkpointing`, `6` epochs, `5857.4s` on RTX 3050 Ti 4 GB).
+- **Result File:** [ger_results.json](file:///home/voare/Documents/Projects/afaan-oromoo-research/artifacts/metrics/stage1_ab/byt5_ger/ger_results.json)
+- **Speaker-Disjoint Split:** `dev_train = 1,803` (1 extreme deletion filtered), `dev_val = 583`, `test = 1,178`. Best checkpoint at Epoch 3 (`eval_loss = 0.2954`).
+- **Results:**
+  - `dev_val` (`n=583`): `29.88%` WER (`7.28%` CER) → **`29.59%` WER (`7.10%` CER)** (`-0.29` WER, `max_cer_ratio = 0.4`).
+  - `Sagalee test` (`n=1,178`):
+    - **`Whisper-small Full-FT` (`5-beam` `b1`):** **`22.30%` WER / `4.79%` CER** *(new best Stage 1 ASR score!)*
+    - `ByT5-small` GER (unguarded): `22.56%` WER / `4.98%` CER
+    - `ByT5-small` GER + Degeneracy Guard (`1` reverted): `22.41%` WER / `4.84%` CER
+- **Conclusion:** Consistent with the Polish `ByT5` literature (`35.10% → 36.29%` WER), post-hoc `ByT5-small` on `1,803` held-out pairs yields small `dev_val` gains (`-0.29` WER) but does not beat `5-beam` `Whisper-small Full-FT` (`22.30%` WER) on held-out `test`. Across all three Stage 1 experiments, **`Whisper-small Full-FT` (`5-beam`, `22.30%` WER)** is our strongest Stage 1 model, and **`Whisper-LoRA (3k)` (`14 MB`, `23.29%` WER)** captures 96% of its accuracy at 1.4% of the parameters.

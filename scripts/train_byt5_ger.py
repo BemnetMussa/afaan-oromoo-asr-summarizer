@@ -126,6 +126,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("/kaggle/working/byt5_ger"))
     parser.add_argument("--epochs", type=int, default=6)
     parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument("--local-4gb", action="store_true", help="Fit in 4GB VRAM using bf16 + adafactor + grad checkpointing.")
     args = parser.parse_args()
 
     set_seed(SEED)
@@ -140,6 +141,9 @@ def main() -> None:
 
     tokenizer = AutoTokenizer.from_pretrained(BYT5_MODEL)
     model = AutoModelForSeq2SeqLM.from_pretrained(BYT5_MODEL).to(device)
+    if args.local_4gb:
+        model.config.use_cache = False
+        model.gradient_checkpointing_enable()
 
     def _to_ds(recs: list[dict[str, Any]]) -> Dataset:
         rows = [{"input_text": format_ger_input(r["beams"]), "target_text": r["reference"]} for r in recs]
@@ -156,13 +160,16 @@ def main() -> None:
 
     train_args = Seq2SeqTrainingArguments(
         output_dir=str(args.out_dir / "ckpt"),
-        per_device_train_batch_size=8,
-        gradient_accumulation_steps=2,
-        per_device_eval_batch_size=16,
+        per_device_train_batch_size=2 if args.local_4gb else 8,
+        gradient_accumulation_steps=8 if args.local_4gb else 2,
+        per_device_eval_batch_size=4 if args.local_4gb else 16,
         learning_rate=args.lr,
         warmup_steps=50,
         num_train_epochs=args.epochs,
         fp16=False,  # ByT5 overflows in fp16
+        bf16=args.local_4gb,
+        gradient_checkpointing=args.local_4gb,
+        optim="adafactor" if args.local_4gb else "adamw_torch",
         eval_strategy="epoch",
         save_strategy="epoch",
         save_total_limit=2,
@@ -188,9 +195,13 @@ def main() -> None:
     trainer.train()
     train_wall_s = round(time.time() - t0, 1)
 
+    if args.local_4gb:
+        trainer.model.config.use_cache = True
+    gen_bs = 8 if args.local_4gb else 16
+
     val_refs = [r["reference"] for r in dev_val]
     val_b1 = [r["beams"][0] for r in dev_val]
-    val_raw_preds = generate_corrections(trainer.model, tokenizer, dev_val, device=device)
+    val_raw_preds = generate_corrections(trainer.model, tokenizer, dev_val, batch_size=gen_bs, device=device)
 
     val_base = score_preds(val_refs, val_b1)
     best_thr = 1.0
@@ -208,7 +219,7 @@ def main() -> None:
 
     test_refs = [r["reference"] for r in test_records]
     test_b1 = [r["beams"][0] for r in test_records]
-    test_raw_preds = generate_corrections(trainer.model, tokenizer, test_records, device=device)
+    test_raw_preds = generate_corrections(trainer.model, tokenizer, test_records, batch_size=gen_bs, device=device)
     test_guarded, test_reverted = apply_guard(test_b1, test_raw_preds, best_thr)
 
     results = {

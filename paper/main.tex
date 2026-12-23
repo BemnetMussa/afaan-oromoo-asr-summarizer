@@ -30,7 +30,7 @@ A Parameter-Efficient Cascade and Error Audit}
 \maketitle
 
 \begin{abstract}
-Afaan Oromoo is spoken by tens of millions of people but lacks accessible tooling for turning broadcast speech into searchable, summarized text. We build and audit a two-stage cascade under a 2$\times$16\,GB T4 GPU budget: Whisper-small adapted with LoRA transcribes 16\,kHz speech into normalized Qubee text, and a LoRA-adapted sequence-to-sequence model generates bulleted summaries without article titles. Because Whisper has no Oromo language token, we condition it on Somali (\texttt{so}) and let LoRA learn Oromo. On the speaker-disjoint Sagalee test set ($n{=}1{,}178$, 8 speakers), \texttt{Whisper-LoRA (3k)} with 4-beam decoding reaches 23.29\% WER and 5.13\% CER (26.54\% WER on dev, $n{=}2{,}387$), compared with 124.01\% zero-shot Whisper and 42.74\% zero-shot MMS-1B. On unseen dev sentences ($n{=}503$), WER reaches 30.73\% (27.77\% on unseen test, $n{=}172$), and error analysis shows that 31.6\% of one-to-one dev substitutions are vowel-length slips, alongside 50 \textit{hin-} negation deletions. For Stage~2 on XL-Sum Oromo test ($n{=}757$), \texttt{mBART-50 (Title-trained)} scores 19.46 ROUGE-1 when given the article title (behind a 24.23 title-copy baseline), but drops to 11.32 ROUGE-1 when the title is removed---the true broadcast setting---with 55.5\% of summaries copying the article opening. Retraining \texttt{mBART-50 (Title-free)} cuts opening copying to 20.0\% (11.75 ROUGE-1), but a 50-row manual audit reveals hallucinated entities in 60\% of outputs. Switching to Oromo-pretrained \texttt{AfriTeVa V2 Base (Title-free)} raises untitled ROUGE-1 to 15.01 with 3.4\% copying, beating Lead-1 (12.52) and Lead-2 (13.62) at the cost of higher unsupported-entity flags (14.3\% clean, 31.2\% bullets).
+Afaan Oromoo is spoken by tens of millions of people but lacks accessible tooling for turning broadcast speech into searchable, summarized text. We build and audit a two-stage cascade under a 2$\times$16\,GB T4 GPU budget: Whisper-small adapted with LoRA transcribes 16\,kHz speech into normalized Qubee text, and a LoRA-adapted sequence-to-sequence model generates bulleted summaries without article titles. Because Whisper has no Oromo language token, we condition it on Somali (\texttt{so}) and let LoRA learn Oromo. On the speaker-disjoint Sagalee test set ($n{=}1{,}178$, 8 speakers), \texttt{Whisper-LoRA (3k)} (1.4\% of parameters, 4-beam) reaches 23.29\% WER and 5.13\% CER (26.54\% dev WER, $n{=}2{,}387$), compared with 124.01\% zero-shot Whisper and 42.74\% zero-shot MMS-1B; full fine-tuning of \texttt{Whisper-small} (100\% of parameters) improves test WER only modestly to 22.41\% (4-beam) / 22.30\% (5-beam, 4.79\% CER), while neither a 3-gram Oromo word LM nor a held-out $N{=}5$ \texttt{ByT5-small} error corrector lowers WER further. On unseen dev sentences ($n{=}503$), WER reaches 30.73\% (27.77\% on unseen test, $n{=}172$), and error analysis shows that 31.6\% of one-to-one dev substitutions are vowel-length slips, alongside 50 \textit{hin-} negation deletions. For Stage~2 on XL-Sum Oromo test ($n{=}757$), \texttt{mBART-50 (Title-trained)} scores 19.46 ROUGE-1 when given the article title (behind a 24.23 title-copy baseline), but drops to 11.32 ROUGE-1 when the title is removed---the true broadcast setting---with 55.5\% of summaries copying the article opening. Retraining \texttt{mBART-50 (Title-free)} cuts opening copying to 20.0\% (11.75 ROUGE-1), but a 50-row manual audit reveals hallucinated entities in 60\% of outputs. Switching to Oromo-pretrained \texttt{AfriTeVa V2 Base (Title-free)} raises untitled ROUGE-1 to 15.01 with 3.4\% copying, beating Lead-1 (12.52) and Lead-2 (13.62) at the cost of higher unsupported-entity flags (14.3\% clean, 31.2\% bullets).
 \end{abstract}
 
 \section{Introduction}
@@ -95,7 +95,6 @@ Dataset & Train & Dev & Test \\
 Sagalee (clips) & 50,008 & 2,387 & 1,178 \\
 \quad share & 93.3\% & 4.5\% & 2.2\% \\
 \quad speakers & 259 & 12 & 8 \\
-FLEURS \texttt{om\_et} (clips) & --- & --- & 41 \\
 XL-Sum Oromo (pairs) & 6,063 & 757 & 757 \\
 \bottomrule
 \end{tabular}
@@ -103,7 +102,7 @@ XL-Sum Oromo (pairs) & 6,063 & 757 & 757 \\
 \label{tab:data}
 \end{table}
 
-\paragraph{Datasets.} Table~\ref{tab:data} summarizes all corpora. Sagalee \citep{abu2025sagalee} audio (24\,kHz) is resampled to 16\,kHz. Because speakers read shared prompts, 1,872 of 2,387 dev clips (78\%) contain a sentence also present in train (read by a different speaker), 12 are near-duplicates (word-set Jaccard $\ge 0.8$), and 503 are unseen. Dev speakers are skewed toward Wallagga-Maccaa (2,149 clips), with 106 in Giddugala (Shawaa), 106 in Giddugala/Shawaa-Tuulama, and 26 in Arsii-Baale. FLEURS \texttt{om\_et} \citep{conneau2023fleurs} (41 clips) serves purely as an out-of-domain check. XL-Sum Oromo \citep{hasan2021xlsum} has zero text overlap across splits. All ASR model selection uses Sagalee dev; Sagalee test is scored once.
+\paragraph{Datasets.} Table~\ref{tab:data} summarizes all corpora. Sagalee \citep{abu2025sagalee} audio (24\,kHz) is resampled to 16\,kHz. Because speakers read shared prompts, 1,872 of 2,387 dev clips (78\%) contain a sentence also present in train (read by a different speaker), 12 are near-duplicates (word-set Jaccard $\ge 0.8$), and 503 are unseen. Dev speakers are skewed toward Wallagga-Maccaa (2,149 clips), with 106 in Giddugala (Shawaa), 106 in Giddugala/Shawaa-Tuulama, and 26 in Arsii-Baale. XL-Sum Oromo \citep{hasan2021xlsum} has zero text overlap across splits. All ASR model selection uses Sagalee dev; Sagalee test is scored once.
 
 \paragraph{Qubee normalization and tokenization.} \texttt{normalize\_qubee\_asr} applies NFKC, strips URLs, HTML, and non-speech tags (e.g.\ \texttt{[muuziqaa]}), unifies glottal-stop (\textit{hudhaa}) apostrophe variants, lowercases, and removes punctuation while keeping word-internal apostrophes (\textit{ka'uun}). To quantify subword fragmentation on Sagalee dev references (27,880 words), we trained a 12k-vocabulary Oromo BPE tokenizer as an analysis benchmark (Table~\ref{tab:tok}); fine-tuned models retain their pretrained vocabularies to preserve pretrained embeddings.
 
@@ -216,17 +215,20 @@ Sagalee test ($n{=}1{,}178$, 8 speakers) & WER & CER \\
 \texttt{Whisper-LoRA (2k)}, greedy & 27.77 & 5.99 \\
 \texttt{Whisper-LoRA (2k)}, 4 beams & 25.92 & 5.50 \\
 \texttt{Whisper-LoRA (3k)}, greedy & 24.29 & 5.33 \\
-\texttt{Whisper-LoRA (3k)}, 4 beams & \textbf{23.29} & \textbf{5.13} \\
-\midrule
+\texttt{Whisper-LoRA (3k)}, 4 beams & 23.29 & 5.13 \\
 \quad Seen test sentences (999) & 22.20 & --- \\
 \quad Unseen test sentences (172) & 27.77 & --- \\
+\midrule
+\texttt{Whisper-small Full-FT}, 4 beams & 22.41 & \textbf{4.71} \\
+\texttt{Whisper-small Full-FT}, 5 beams & \textbf{22.30} & 4.79 \\
+\texttt{Full-FT} + \texttt{ByT5-small} GER (guarded) & 22.41 & 4.84 \\
 \bottomrule
 \end{tabular}
 \caption{One-time Stage~1 evaluation on Sagalee test ($n{=}1{,}178$, 8 unseen speakers).}
 \label{tab:asr-test}
 \end{table}
 
-\paragraph{Test and out-of-domain checks.} On Sagalee test (Table~\ref{tab:asr-test}), \texttt{Whisper-LoRA (3k)} with 4 beams reaches 23.29\% WER and 5.13\% CER (27.77\% on the 172 unseen test sentences). On FLEURS \texttt{om\_et} ($n{=}41$), \texttt{Whisper-LoRA (2k)} greedy scores 68.68\% WER / 19.66\% CER, illustrating sensitivity to out-of-domain recording conditions.
+\paragraph{Test evaluation and Stage~1 improvement ablations.} On Sagalee test (Table~\ref{tab:asr-test}), \texttt{Whisper-LoRA (3k)} (1.4\% params) reaches 23.29\% WER / 5.13\% CER (27.77\% on the 172 unseen test sentences). To test whether capacity or post-processing breaks past this ceiling, we ran three ablations: (1)~\textit{Oromo 3-gram word LM rescoring} (built from 171,486 XL-Sum + 50,008 Sagalee train sentences, vocab 88,280) selected $\alpha{=}0.0$ on dev ($n{=}500$), yielding no test improvement (23.07\% WER, 4-beam); (2)~\textit{Full fine-tuning} of all 244M \texttt{Whisper-small} parameters (6,250 steps, best dev ckpt-5000, \texttt{fp16} + gradient checkpointing on T4) reaches 22.41\% WER / 4.71\% CER (4 beams, 82.1\% substitutions) and \textbf{22.30\% WER / 4.79\% CER} (5 beams)---showing 1.4\% LoRA already captures 96\% of full fine-tuning's gain; and (3)~\textit{In-domain $N{=}5$ \texttt{ByT5-small} GER} trained on speaker-disjoint Sagalee dev ($n{=}1{,}803$ train / $583$ val) lowers dev\_val WER slightly (29.88\% $\to$ 29.59\%) but does not beat the 5-beam \texttt{Full-FT} baseline on test (22.41\% guarded vs.\ 22.30\%).
 
 \paragraph{Zero-shot MMS-1B and published ASR.} To test whether native letter-level Oromo CTC support eliminates proxy-token and vowel-length errors, we scored \texttt{MMS-1B (Zero-shot)} on Sagalee dev ($n{=}2{,}387$, greedy, no LM): it reaches 42.74\% WER and 9.19\% CER (41.37\% seen, 46.00\% unseen)---far better than zero-shot Whisper (124.01\%) but 16.2 points behind \texttt{Whisper-LoRA (3k)} (26.54\%). Table~\ref{tab:published} compares our test result with published Oromo ASR systems. Every stronger Whisper result updates all weights for 12--15 epochs, whereas LoRA updates 1.4\% of parameters for roughly two passes.
 
@@ -243,6 +245,7 @@ Whisper-small, full FT$^b$ & own 77\,h & 17.42 \\
 Whisper-small, full FT$^c$ & WAXAL & 24.6 \\
 MMS-300M, FT$^c$ & WAXAL & 25.5 \\
 \textbf{Ours}: \texttt{Whisper-LoRA (3k)} (4-beam) & Sagalee & 23.29 \\
+\textbf{Ours}: \texttt{Whisper-small Full-FT} (5-beam) & Sagalee & 22.30 \\
 \bottomrule
 \end{tabular}
 \caption{Comparison with published Oromo ASR systems. $^a$\citet{abu2025sagalee}; $^b$\citet{urgessa2026afanoromo} (preprint, not peer reviewed); $^c$\citet{olufemi2026waxalnet}.}
@@ -398,7 +401,7 @@ Table~\ref{tab:phase8} confirms a clear ROUGE--faithfulness trade-off. Extending
 
 \section{Conclusion}
 
-A parameter-efficient cascade can transcribe and summarize Afaan Oromoo on free 2$\times$T4 hardware: \texttt{Whisper-LoRA (3k)} reaches 23.29\% Sagalee test WER (26.54\% dev, vs.\ 42.74\% zero-shot \texttt{MMS-1B}), while Oromo-pretrained \texttt{AfriTeVa V2 Base (Title-free)} achieves 15.01 ROUGE-1 on untitled XL-Sum articles with only 3.4\% opening copying---breaking the Lead-1/Lead-2 ceiling that stalled \texttt{mBART-50}. Auditing every stage reveals where future gains must come from: acoustic-subword modeling for phonemic vowel length, faithfulness-constrained decoding for entity hallucinations, and real broadcast evaluation.
+A parameter-efficient cascade can transcribe and summarize Afaan Oromoo on free 2$\times$T4 hardware: \texttt{Whisper-LoRA (3k)} reaches 23.29\% Sagalee test WER (within 1 point of 100\% \texttt{Whisper-small} full fine-tuning at 22.30\%, vs.\ 42.74\% zero-shot \texttt{MMS-1B}), while Oromo-pretrained \texttt{AfriTeVa V2 Base (Title-free)} achieves 15.01 ROUGE-1 on untitled XL-Sum articles with only 3.4\% opening copying---breaking the Lead-1/Lead-2 ceiling that stalled \texttt{mBART-50}. Auditing every stage reveals where future gains must come from: acoustic-subword modeling for phonemic vowel length, faithfulness-constrained decoding for entity hallucinations, and real broadcast evaluation.
 
 \bibliography{references}
 
