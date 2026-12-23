@@ -1,0 +1,8 @@
+{
+  "smoke_test": false,
+  "max_steps": 6250,
+  "best_checkpoint": "/kaggle/working/option_b_full_ft/checkpoint-5000",
+  "best_dev_wer": 30.16,
+  "train_wall_s": 16025.0,
+  "peak_gpu_mb": 5275.1
+}

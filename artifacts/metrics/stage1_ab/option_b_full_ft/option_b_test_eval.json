@@ -1,0 +1,15 @@
+{
+  "model_dir": "/kaggle/input/notebooks/bemnetmussa/afaan-oromoo-option-b-full-ft/option_b_full_ft/best_model",
+  "split": "test",
+  "n_clips": 1178,
+  "num_beams": 4,
+  "wer_pct": 22.41,
+  "cer_pct": 4.71,
+  "substitutions": 2379,
+  "deletions": 264,
+  "insertions": 255,
+  "sub_share_pct": 82.1,
+  "del_share_pct": 9.1,
+  "ins_share_pct": 8.8,
+  "wall_s": 471.4
+}

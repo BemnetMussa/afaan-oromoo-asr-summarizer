@@ -1,0 +1,17 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-stage1-byt5-ger",
+  "title": "afaan-oromoo-stage1-byt5-ger",
+  "code_file": "35_stage1_byt5_ger.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "bemnetmussa/afaan-oromoo-option-b-full-ft"
+  ],
+  "model_sources": []
+}
