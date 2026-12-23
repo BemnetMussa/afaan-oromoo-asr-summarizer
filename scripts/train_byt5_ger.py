@@ -160,7 +160,7 @@ def main() -> None:
         gradient_accumulation_steps=2,
         per_device_eval_batch_size=16,
         learning_rate=args.lr,
-        warmup_ratio=0.1,
+        warmup_steps=50,
         num_train_epochs=args.epochs,
         fp16=False,  # ByT5 overflows in fp16
         eval_strategy="epoch",
