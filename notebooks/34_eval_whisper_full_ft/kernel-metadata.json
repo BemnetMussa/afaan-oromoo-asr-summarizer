@@ -1,0 +1,17 @@
+{
+  "id": "bemnetmussa/afaan-oromoo-eval-option-b",
+  "title": "afaan-oromoo-eval-option-b",
+  "code_file": "34_eval_whisper_full_ft.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "bemnetmussa/afaan-oromoo-option-b-full-ft"
+  ],
+  "model_sources": []
+}
